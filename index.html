@@ -6,482 +6,934 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JHSR Reunion Finance</title>
 <style>
-:root{--navy:#142d4e;--blue:#245b89;--gold:#d8ad55;--bg:#f3f6fa}
+:root {
+  --navy:#142d4e;
+  --blue:#245b91;
+  --green:#16834b;
+  --red:#c0392b;
+  --bg:#f3f6fa;
+  --white:#fff;
+  --text:#243247;
+  --muted:#68788d;
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#243247}
-header{background:linear-gradient(120deg,#142d4e,#315b7c);color:white;padding:24px 16px;text-align:center}
-header h1{margin:0 0 7px;font-size:25px}
-header p{margin:0;color:#e7edf5}
-main{max-width:1150px;margin:20px auto;padding:0 14px}
-button{border:0;border-radius:7px;padding:10px 15px;background:var(--blue);color:white;cursor:pointer;font-weight:600}
-button:hover{opacity:.88}
-button.danger{background:#b83c3c}
-button.secondary{background:#65758a}
-button.gold{background:#a87920}
-input,select{width:100%;padding:11px;border:1px solid #ccd5df;border-radius:7px;margin:5px 0 12px;background:white}
-label{font-size:13px;font-weight:bold}
-.card{background:white;border-radius:12px;padding:17px;margin-bottom:16px;box-shadow:0 2px 10px #142d4e12}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 10px #142d4e12}
-.stat small{color:#68778a}
-.stat strong{display:block;font-size:23px;margin-top:8px;color:var(--navy)}
-h2{font-size:19px;color:var(--navy);margin:0 0 14px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  background:linear-gradient(120deg,#142d4e,#315b7c);
+  color:white;text-align:center;padding:27px 15px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0;color:#e3eaf3}
+.container{max-width:1150px;margin:20px auto;padding:0 14px}
+.card{
+  background:white;border-radius:12px;padding:18px;
+  box-shadow:0 2px 10px #142d4e12;margin-bottom:16px;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:12px;margin-bottom:16px;
+}
+.stat{
+  background:white;border-radius:12px;padding:18px;
+  box-shadow:0 2px 10px #142d4e12;
+}
+.stat small{color:var(--muted);display:block;margin-bottom:8px}
+.stat strong{font-size:23px;color:var(--navy)}
+h2{font-size:19px;margin:0 0 15px;color:var(--navy)}
 h3{font-size:16px;color:var(--navy)}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.row>*{flex:1}
-.filters button{margin:3px}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:10px;border-bottom:1px solid #e7ebf0;font-size:13px}
-th{background:#edf2f7;color:#30445c}
-.tablewrap{overflow-x:auto}
-.pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:bold}
-.paid{background:#d9f4e3;color:#176b39}
-.partial{background:#fff0cc;color:#8a5b00}
-.unpaid{background:#ffe0e0;color:#a22}
-.muted{color:#718096;font-size:13px}
+button{
+  border:0;border-radius:7px;padding:10px 15px;
+  cursor:pointer;font-weight:bold;background:var(--blue);color:white;
+}
+button:hover{opacity:.9}
+button.danger{background:var(--red)}
+button.success{background:var(--green)}
+button.secondary{background:#64748b}
+input,select,textarea{
+  width:100%;padding:11px;border:1px solid #ccd5df;
+  border-radius:7px;font-size:14px;margin:5px 0 12px;
+  background:white;
+}
+label{font-size:13px;font-weight:bold;color:#45566c}
+.form-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.tab.active{background:var(--navy)}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:650px}
+th,td{padding:11px 9px;border-bottom:1px solid #e5eaf0;text-align:left;font-size:13px}
+th{background:#f1f5f9;color:#34445a}
+.status{
+  display:inline-block;border-radius:20px;padding:5px 10px;
+  font-size:12px;font-weight:bold;
+}
+.paid{background:#dcfce7;color:#166534}
+.unpaid{background:#fee2e2;color:#991b1b}
+.muted{color:var(--muted);font-size:13px}
 .hidden{display:none!important}
-#loginPanel{max-width:420px;margin:35px auto}
-#adminPanel{border:2px solid #d9e4ef}
-.section{margin-top:22px}
-.notice{background:#fff7df;padding:12px;border-radius:8px;color:#72520d;font-size:13px}
-footer{text-align:center;padding:25px;color:#718096;font-size:12px}
-@media(max-width:600px){header h1{font-size:21px}.stat strong{font-size:20px}.card{padding:13px}}
+.notice{
+  padding:11px;border-radius:7px;background:#eff6ff;
+  color:#1e40af;font-size:13px;margin-bottom:12px;
+}
+footer{text-align:center;color:#738196;padding:25px;font-size:12px}
+#message{margin:10px 0;font-size:13px}
+.login-box{max-width:440px;margin:20px auto}
+hr{border:0;border-top:1px solid #e5eaf0;margin:18px 0}
+@media(max-width:750px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .form-grid{grid-template-columns:1fr}
+ header h1{font-size:22px}
+ .stat strong{font-size:19px}
+}
 @media print{
  body{background:white}
- #adminLoginBtn,#loginPanel,#adminPanel,.no-print,footer{display:none!important}
- main{max-width:100%;margin:0}
- .card,.stat{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+ .no-print,button,.tabs,#adminPanel{display:none!important}
+ .card,.stat{box-shadow:none;border:1px solid #ddd}
+ .container{max-width:100%}
 }
 </style>
 </head>
 <body>
 
 <header>
- <h1>JHSR REUNION FEAST 2026</h1>
- <p>Janata High School, Ruguda | 2004–2007 Batch</p>
- <p style="margin-top:8px;color:#f5d58e">Collection & Expense Management</p>
+  <h1>JHSR 04–07</h1>
+  <p>Reunion Feast 2026 | Collection & Expense Management</p>
+  <p>20 December 2026 | Amarahuli, Jangla</p>
 </header>
 
-<main>
- <div class="row no-print" style="margin-bottom:15px">
-  <div class="muted" id="connectionStatus">Connecting to finance database...</div>
-  <button id="adminLoginBtn" class="gold" style="flex:0 0 auto" onclick="showLogin()">Admin Login</button>
-  <button onclick="window.print()" class="secondary" style="flex:0 0 auto">Print / Save PDF</button>
- </div>
+<div class="container">
 
- <section id="loginPanel" class="card hidden">
-  <h2>Administrator Login</h2>
-  <label>Email address</label>
-  <input id="loginEmail" type="email" placeholder="Admin email">
-  <label>Password</label>
-  <input id="loginPassword" type="password" placeholder="Admin password">
-  <div class="row">
-   <button onclick="login()">Login</button>
-   <button class="secondary" onclick="hideLogin()">Cancel</button>
-  </div>
-  <p id="loginMessage" class="muted"></p>
- </section>
+  <div id="message"></div>
 
- <div class="cards">
-  <div class="stat"><small>Total Collection</small><strong id="totalCollection">₹0</strong></div>
-  <div class="stat"><small>Total Expenses</small><strong id="totalExpenses">₹0</strong></div>
-  <div class="stat"><small>Remaining Balance</small><strong id="balance">₹0</strong></div>
-  <div class="stat"><small>Expected Collection</small><strong id="expected">₹0</strong></div>
- </div>
-
- <div class="cards">
-  <div class="stat"><small>Total Members</small><strong id="totalMembers">0</strong></div>
-  <div class="stat"><small>Fully Paid</small><strong id="paidCount">0</strong></div>
-  <div class="stat"><small>Partially Paid</small><strong id="partialCount">0</strong></div>
-  <div class="stat"><small>Not Paid</small><strong id="unpaidCount">0</strong></div>
-  <div class="stat"><small>Pending Collection</small><strong id="pending">₹0</strong></div>
- </div>
-
- <section class="card">
-  <h2>Member Payment Status</h2>
-  <div class="filters no-print">
-   <button onclick="setFilter('All')">All Members</button>
-   <button onclick="setFilter('Paid')">Paid</button>
-   <button onclick="setFilter('Partial')">Partially Paid</button>
-   <button onclick="setFilter('Unpaid')">Not Paid</button>
-  </div>
-  <input id="memberSearch" placeholder="Search member name..." oninput="render()">
-  <div class="tablewrap">
-   <table>
-    <thead><tr><th>Sl.</th><th>Member Name</th><th>Amount Paid</th><th>Balance Due</th><th>Status</th></tr></thead>
-    <tbody id="memberTable"></tbody>
-   </table>
-  </div>
-  <p class="muted">Tap a status filter to view the respective members.</p>
- </section>
-
- <section class="card">
-  <h2>Complete Payment Register</h2>
-  <div class="tablewrap">
-   <table>
-    <thead><tr><th>Date</th><th>Member</th><th>Amount</th><th>Mode</th><th>Note</th></tr></thead>
-    <tbody id="paymentTable"></tbody>
-   </table>
-  </div>
- </section>
-
- <section class="card">
-  <h2>Complete Expense Register</h2>
-  <div class="tablewrap">
-   <table>
-    <thead><tr><th>Date</th><th>Expense Item</th><th>Quantity</th><th>Rate</th><th>Amount</th><th>Details</th></tr></thead>
-    <tbody id="expenseTable"></tbody>
-   </table>
-  </div>
- </section>
-
- <section id="adminPanel" class="card hidden">
-  <div class="row">
-   <h2>Administrator Dashboard</h2>
-   <button class="danger" style="flex:0 0 auto" onclick="logout()">Logout</button>
-  </div>
-  <div class="notice">Administrator access is restricted to your authorized Firebase account.</div>
-
-  <div class="section">
-   <h3>Contribution Settings</h3>
-   <label>Contribution per member (₹)</label>
-   <div class="row">
-    <input id="feeInput" type="number" min="0" placeholder="600">
-    <button onclick="saveFee()" style="flex:0 0 auto">Save Contribution</button>
-   </div>
+  <div class="stats">
+    <div class="stat">
+      <small>Total Collection</small>
+      <strong id="totalCollection">₹0</strong>
+    </div>
+    <div class="stat">
+      <small>Total Expenses</small>
+      <strong id="totalExpenses">₹0</strong>
+    </div>
+    <div class="stat">
+      <small>Remaining Balance</small>
+      <strong id="balance">₹0</strong>
+    </div>
+    <div class="stat">
+      <small>Expected Collection</small>
+      <strong id="expectedCollection">₹0</strong>
+    </div>
   </div>
 
-  <div class="section">
-   <h3>Add New Member</h3>
-   <label>Member Name</label>
-   <input id="newMember" placeholder="Enter member name">
-   <button onclick="addMember()">Add Member</button>
+  <div class="stats">
+    <div class="stat">
+      <small>Total Members</small>
+      <strong id="totalMembers">0</strong>
+    </div>
+    <div class="stat">
+      <small>Paid Members</small>
+      <strong id="paidMembers">0</strong>
+    </div>
+    <div class="stat">
+      <small>Not Paid Members</small>
+      <strong id="unpaidMembers">0</strong>
+    </div>
+    <div class="stat">
+      <small>Contribution Per Member</small>
+      <strong>₹600</strong>
+    </div>
   </div>
 
-  <div class="section">
-   <h3>Manage Members</h3>
-   <div class="tablewrap">
-    <table>
-     <thead><tr><th>Member</th><th>Action</th></tr></thead>
-     <tbody id="adminMemberTable"></tbody>
-    </table>
-   </div>
+  <div class="card">
+    <div class="actions no-print" style="justify-content:space-between">
+      <h2>Member Payment Status</h2>
+      <button onclick="window.print()" class="secondary">Print / Save PDF</button>
+    </div>
+
+    <input id="memberSearch" placeholder="Search member name..." oninput="renderMembers()">
+
+    <div class="tabs no-print">
+      <button class="tab active" id="filterAll" onclick="setFilter('all')">All Members</button>
+      <button class="tab" id="filterPaid" onclick="setFilter('paid')">Paid</button>
+      <button class="tab" id="filterUnpaid" onclick="setFilter('unpaid')">Not Paid</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sl.</th>
+            <th>Member Name</th>
+            <th>Amount Paid</th>
+            <th>Payment Status</th>
+            <th>Payment Date</th>
+          </tr>
+        </thead>
+        <tbody id="memberTable">
+          <tr><td colspan="5">Loading members...</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
-  <div class="section">
-   <h3>Record a Payment</h3>
-   <label>Member</label>
-   <select id="paymentMember"></select>
-   <label>Payment Amount (₹)</label>
-   <input id="paymentAmount" type="number" min="1" placeholder="Enter amount">
-   <label>Payment Date</label>
-   <input id="paymentDate" type="date">
-   <label>Payment Mode</label>
-   <select id="paymentMode"><option>Online</option><option>Offline</option></select>
-   <label>Note (optional)</label>
-   <input id="paymentNote" placeholder="UPI / Cash / other note">
-   <button onclick="addPayment()">Save Payment</button>
+  <div class="card">
+    <h2>Complete Payment Register</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sl.</th>
+            <th>Member Name</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Payment Mode</th>
+          </tr>
+        </thead>
+        <tbody id="paymentTable">
+          <tr><td colspan="5">Loading payment records...</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
-  <div class="section">
-   <h3>Manage Payments</h3>
-   <div class="tablewrap">
-    <table>
-     <thead><tr><th>Date</th><th>Member</th><th>Amount</th><th>Action</th></tr></thead>
-     <tbody id="adminPaymentTable"></tbody>
-    </table>
-   </div>
+  <div class="card">
+    <h2>Complete Expense Register</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sl.</th>
+            <th>Date</th>
+            <th>Expense Item</th>
+            <th>Quantity</th>
+            <th>Rate</th>
+            <th>Amount</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="expenseTable">
+          <tr><td colspan="7">Loading expenses...</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
-  <div class="section">
-   <h3>Add an Expense</h3>
-   <label>Expense Item</label>
-   <input id="expenseName" placeholder="e.g. Chicken, Rice, Decoration">
-   <div class="row">
-    <div><label>Quantity</label><input id="expenseQty" type="number" min="0" step="any" placeholder="Quantity"></div>
-    <div><label>Unit</label><input id="expenseUnit" placeholder="kg, packet, piece"></div>
-   </div>
-   <div class="row">
-    <div><label>Rate (₹)</label><input id="expenseRate" type="number" min="0" step="any" placeholder="Rate"></div>
-    <div><label>Total Amount (₹)</label><input id="expenseAmount" type="number" min="0" step="any" placeholder="Amount"></div>
-   </div>
-   <label>Expense Date</label>
-   <input id="expenseDate" type="date">
-   <label>Details (optional)</label>
-   <input id="expenseDetails" placeholder="Shop name / additional details">
-   <button onclick="addExpense()">Save Expense</button>
+  <div class="card no-print" id="loginSection">
+    <h2>Administrator Login</h2>
+    <p class="muted">Only the authorised administrator can manage the finance records.</p>
+    <div class="login-box">
+      <label>Admin Email</label>
+      <input id="adminEmail" type="email" placeholder="Enter admin email">
+      <label>Password</label>
+      <input id="adminPassword" type="password" placeholder="Enter password">
+      <button onclick="adminLogin()">Admin Login</button>
+    </div>
   </div>
 
-  <div class="section">
-   <h3>Manage Expenses</h3>
-   <div class="tablewrap">
-    <table>
-     <thead><tr><th>Date</th><th>Item</th><th>Amount</th><th>Action</th></tr></thead>
-     <tbody id="adminExpenseTable"></tbody>
-    </table>
-   </div>
-  </div>
- </section>
-</main>
+  <div id="adminPanel" class="hidden">
 
-<footer>JHSR 04–07 Reunion | Friends Forever</footer>
+    <div class="card no-print">
+      <div class="actions" style="justify-content:space-between;align-items:center">
+        <h2>Administrator Panel</h2>
+        <button class="danger" onclick="adminLogout()">Logout</button>
+      </div>
+      <p class="muted">You are logged in as the authorised administrator.</p>
+    </div>
+
+    <div class="card no-print">
+      <h2>Add New Member</h2>
+      <label>Member Name</label>
+      <input id="newMemberName" placeholder="Enter member name">
+      <button class="success" onclick="addMember()">Add Member</button>
+    </div>
+
+    <div class="card no-print">
+      <h2>Record Member Payment</h2>
+      <div class="notice">
+        Each member can have only one payment record. The contribution is fixed at ₹600.
+        A member becomes Paid after the administrator records the payment.
+      </div>
+
+      <label>Select Member</label>
+      <select id="paymentMember">
+        <option value="">Select a not-paid member</option>
+      </select>
+
+      <div class="form-grid">
+        <div>
+          <label>Amount (₹)</label>
+          <input id="paymentAmount" type="number" value="600" min="600" max="600" step="1">
+        </div>
+        <div>
+          <label>Payment Date</label>
+          <input id="paymentDate" type="date">
+        </div>
+      </div>
+
+      <label>Payment Mode</label>
+      <select id="paymentMode">
+        <option value="Online">Online</option>
+        <option value="Offline">Offline</option>
+      </select>
+
+      <button class="success" onclick="recordPayment()">Save Payment ₹600</button>
+    </div>
+
+    <div class="card no-print">
+      <h2>Manage Payment Records</h2>
+      <p class="muted">Delete a payment only if it was recorded incorrectly. The member will then become Not Paid.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Member</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Mode</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminPaymentTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <h2>Add Expense</h2>
+      <div class="form-grid">
+        <div>
+          <label>Expense Date</label>
+          <input id="expenseDate" type="date">
+        </div>
+        <div>
+          <label>Expense Item</label>
+          <input id="expenseName" placeholder="e.g. Chicken">
+        </div>
+        <div>
+          <label>Quantity</label>
+          <input id="expenseQuantity" placeholder="e.g. 4.5 kg">
+        </div>
+        <div>
+          <label>Rate (₹)</label>
+          <input id="expenseRate" type="number" min="0" step="0.01" placeholder="Rate">
+        </div>
+        <div>
+          <label>Amount (₹)</label>
+          <input id="expenseAmount" type="number" min="0" step="0.01" placeholder="Total amount">
+        </div>
+        <div>
+          <label>Details</label>
+          <input id="expenseDetails" placeholder="Additional details">
+        </div>
+      </div>
+      <button class="success" onclick="addExpense()">Save Expense</button>
+    </div>
+
+    <div class="card no-print">
+      <h2>Manage Expenses</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Item</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminExpenseTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card no-print">
+      <h2>Manage Members</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Member Name</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminMemberTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  JHSR 04–07 Reunion Feast 2026<br>
+  Finance information is displayed for transparency.
+</footer>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
 import {
- getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
 import {
- getDatabase, ref, onValue, push, set, update, remove
+  getDatabase,
+  ref,
+  onValue,
+  push,
+  set,
+  update,
+  remove
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyATJwlk0G4Ex0xZdZi84yDraHfdPSFv0dc",
- authDomain:"jhsr-reunion-finance.firebaseapp.com",
- databaseURL:"https://jhsr-reunion-finance-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId:"jhsr-reunion-finance",
- storageBucket:"jhsr-reunion-finance.firebasestorage.app",
- messagingSenderId:"1026374223197",
- appId:"1:1026374223197:web:03912a5504f5ac5f6cd4b4"
+/* FIREBASE CONFIGURATION */
+const firebaseConfig = {
+  apiKey: "AIzaSyATJwlk0G4Ex0xZdZi84yDraHfdPSFv0dc",
+  authDomain: "jhsr-reunion-finance.firebaseapp.com",
+  databaseURL: "https://jhsr-reunion-finance-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "jhsr-reunion-finance",
+  storageBucket: "jhsr-reunion-finance.firebasestorage.app",
+  messagingSenderId: "1026374223197",
+  appId: "1:1026374223197:web:03912a5504f5ac5f6cd4b4"
 };
 
-const ADMIN_UID="hEPl6PEVdIQDcYss4ViG9vh1qbR2";
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getDatabase(app);
-const base="jhsr-feast-finance";
+/* AUTHORISED ADMIN UID */
+const ADMIN_UID = "hEPl6PEVdIQDcYss4ViG9vh1qbR2";
 
-let members={},payments={},expenses={},fee=600;
-let currentFilter="All",isAdmin=false;
+/* FIXED CONTRIBUTION */
+const CONTRIBUTION = 600;
 
-const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const today=new Date().toISOString().slice(0,10);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
 
-document.getElementById("paymentDate").value=today;
-document.getElementById("expenseDate").value=today;
+const base = "jhsr-feast-finance";
 
-function dbRef(path){return ref(db,base+"/"+path)}
-function totalPaid(id){
- return Object.values(payments).filter(p=>p.memberId===id).reduce((s,p)=>s+Number(p.amount||0),0);
+const membersRef = ref(db, base + "/members");
+const paymentsRef = ref(db, base + "/payments");
+const expensesRef = ref(db, base + "/expenses");
+
+let members = {};
+let payments = {};
+let expenses = {};
+let isAdmin = false;
+let currentFilter = "all";
+
+const $ = id => document.getElementById(id);
+
+function money(value) {
+  return "₹" + Number(value || 0).toLocaleString("en-IN", {
+    maximumFractionDigits: 2
+  });
 }
-function memberName(id){return members[id]?.name||"Deleted member"}
-function status(id){
- const p=totalPaid(id);
- if(p>=fee && fee>0)return "Paid";
- if(p>0)return "Partial";
- return "Unpaid";
-}
-function statusPill(s){
- if(s==="Paid")return '<span class="pill paid">Paid</span>';
- if(s==="Partial")return '<span class="pill partial">Partially Paid</span>';
- return '<span class="pill unpaid">Not Paid</span>';
-}
-function notify(msg){alert(msg)}
 
-window.showLogin=()=>{document.getElementById("loginPanel").classList.remove("hidden")};
-window.hideLogin=()=>{document.getElementById("loginPanel").classList.add("hidden")};
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
 
-window.login=async()=>{
- const email=document.getElementById("loginEmail").value.trim();
- const password=document.getElementById("loginPassword").value;
- const msg=document.getElementById("loginMessage");
- try{
-  const result=await signInWithEmailAndPassword(auth,email,password);
-  if(result.user.uid!==ADMIN_UID){
-   await signOut(auth);
-   msg.textContent="This account is not authorized as administrator.";
-   return;
+function showMessage(message, error=false) {
+  $("message").textContent = message;
+  $("message").style.color = error ? "#c0392b" : "#16834b";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function dateToday() {
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset()*60000);
+  return local.toISOString().slice(0,10);
+}
+
+$("paymentDate").value = dateToday();
+$("expenseDate").value = dateToday();
+
+/* LIVE DATABASE LISTENERS */
+onValue(membersRef, snapshot => {
+  members = snapshot.val() || {};
+  renderAll();
+}, error => showMessage(error.message, true));
+
+onValue(paymentsRef, snapshot => {
+  payments = snapshot.val() || {};
+  renderAll();
+}, error => showMessage(error.message, true));
+
+onValue(expensesRef, snapshot => {
+  expenses = snapshot.val() || {};
+  renderAll();
+}, error => showMessage(error.message, true));
+
+/* AUTHENTICATION */
+window.adminLogin = async function() {
+  const email = $("adminEmail").value.trim();
+  const password = $("adminPassword").value;
+
+  if (!email || !password) {
+    showMessage("Enter admin email and password.", true);
+    return;
   }
-  hideLogin();
- }catch(e){msg.textContent=e.message}
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+  } catch(error) {
+    showMessage("Login failed: " + error.message, true);
+  }
 };
 
-window.logout=()=>signOut(auth);
+window.adminLogout = async function() {
+  await signOut(auth);
+};
 
-onAuthStateChanged(auth,user=>{
- isAdmin=!!user && user.uid===ADMIN_UID;
- document.getElementById("adminPanel").classList.toggle("hidden",!isAdmin);
- document.getElementById("adminLoginBtn").classList.toggle("hidden",isAdmin);
- if(user && !isAdmin)signOut(auth);
- render();
+onAuthStateChanged(auth, async user => {
+  if (user && user.uid === ADMIN_UID) {
+    isAdmin = true;
+  } else {
+    isAdmin = false;
+
+    if (user) {
+      await signOut(auth);
+      showMessage("This account is not authorised as administrator.", true);
+    }
+  }
+
+  $("adminPanel").classList.toggle("hidden", !isAdmin);
+  $("loginSection").classList.toggle("hidden", isAdmin);
+
+  renderAll();
 });
 
-function listen(path,callback){
- onValue(dbRef(path),snap=>callback(snap.val()||{}),err=>{
-  document.getElementById("connectionStatus").textContent="Database error: "+err.message;
- });
+/* DASHBOARD */
+function renderAll() {
+  const memberList = Object.entries(members);
+  const paymentList = Object.entries(payments);
+  const expenseList = Object.entries(expenses);
+
+  const totalCollection = paymentList.reduce(
+    (sum, [,payment]) => sum + Number(payment.amount || 0), 0
+  );
+
+  const totalExpense = expenseList.reduce(
+    (sum, [,expense]) => sum + Number(expense.amount || 0), 0
+  );
+
+  const paidCount = memberList.filter(([id]) => !!payments[id]).length;
+  const unpaidCount = memberList.length - paidCount;
+
+  $("totalCollection").textContent = money(totalCollection);
+  $("totalExpenses").textContent = money(totalExpense);
+  $("balance").textContent = money(totalCollection - totalExpense);
+  $("expectedCollection").textContent = money(memberList.length * CONTRIBUTION);
+
+  $("totalMembers").textContent = memberList.length;
+  $("paidMembers").textContent = paidCount;
+  $("unpaidMembers").textContent = unpaidCount;
+
+  renderMembers();
+  renderPayments();
+  renderExpenses();
+
+  if (isAdmin) {
+    renderAdminPayments();
+    renderAdminMembers();
+    renderAdminExpenses();
+    updatePaymentMemberOptions();
+  }
 }
-listen("members",v=>{members=v;render()});
-listen("payments",v=>{payments=v;render()});
-listen("expenses",v=>{expenses=v;render()});
-listen("settings",v=>{fee=Number(v.fee||600);document.getElementById("feeInput").value=fee;render()});
 
-window.setFilter=f=>{currentFilter=f;render()};
+/* MEMBER STATUS */
+window.setFilter = function(filter) {
+  currentFilter = filter;
 
-window.render=()=>{
- const memberIds=Object.keys(members);
- const paymentList=Object.entries(payments).sort((a,b)=>(b[1].date||"").localeCompare(a[1].date||""));
- const expenseList=Object.entries(expenses).sort((a,b)=>(b[1].date||"").localeCompare(a[1].date||""));
- const collection=Object.values(payments).reduce((s,p)=>s+Number(p.amount||0),0);
- const expenditure=Object.values(expenses).reduce((s,e)=>s+Number(e.amount||0),0);
- const expected=memberIds.length*fee;
- const paid=memberIds.filter(id=>status(id)==="Paid").length;
- const partial=memberIds.filter(id=>status(id)==="Partial").length;
- const unpaid=memberIds.filter(id=>status(id)==="Unpaid").length;
+  ["All","Paid","Unpaid"].forEach(name => {
+    $("filter" + name).classList.remove("active");
+  });
 
- document.getElementById("totalCollection").textContent=money(collection);
- document.getElementById("totalExpenses").textContent=money(expenditure);
- document.getElementById("balance").textContent=money(collection-expenditure);
- document.getElementById("expected").textContent=money(expected);
- document.getElementById("totalMembers").textContent=memberIds.length;
- document.getElementById("paidCount").textContent=paid;
- document.getElementById("partialCount").textContent=partial;
- document.getElementById("unpaidCount").textContent=unpaid;
- document.getElementById("pending").textContent=money(Math.max(0,expected-collection));
- document.getElementById("connectionStatus").textContent="Live database connected";
+  const id = filter === "all" ? "filterAll" :
+             filter === "paid" ? "filterPaid" : "filterUnpaid";
 
- const search=(document.getElementById("memberSearch").value||"").toLowerCase();
- const filtered=memberIds.filter(id=>{
-  const s=status(id);
-  const match=currentFilter==="All" ||
-   (currentFilter==="Paid"&&s==="Paid") ||
-   (currentFilter==="Partial"&&s==="Partial") ||
-   (currentFilter==="Unpaid"&&s==="Unpaid");
-  return match&&(members[id].name||"").toLowerCase().includes(search);
- }).sort((a,b)=>(members[a].name||"").localeCompare(members[b].name||""));
-
- document.getElementById("memberTable").innerHTML=filtered.map((id,i)=>{
-  const p=totalPaid(id),due=Math.max(0,fee-p),s=status(id);
-  return `<tr><td>${i+1}</td><td>${esc(members[id].name)}</td><td>${money(p)}</td><td>${money(due)}</td><td>${statusPill(s)}</td></tr>`;
- }).join("")||'<tr><td colspan="5">No members found.</td></tr>';
-
- document.getElementById("paymentTable").innerHTML=paymentList.map(([id,p])=>
- `<tr><td>${esc(p.date)}</td><td>${esc(memberName(p.memberId))}</td><td>${money(p.amount)}</td><td>${esc(p.mode)}</td><td>${esc(p.note||"-")}</td></tr>`
- ).join("")||'<tr><td colspan="5">No payments recorded.</td></tr>';
-
- document.getElementById("expenseTable").innerHTML=expenseList.map(([id,e])=>
- `<tr><td>${esc(e.date)}</td><td>${esc(e.name)}</td><td>${esc(e.qty||"-")} ${esc(e.unit||"")}</td><td>${money(e.rate)}</td><td>${money(e.amount)}</td><td>${esc(e.details||"-")}</td></tr>`
- ).join("")||'<tr><td colspan="6">No expenses recorded.</td></tr>';
-
- const select=document.getElementById("paymentMember");
- const old=select.value;
- select.innerHTML=memberIds.sort((a,b)=>(members[a].name||"").localeCompare(members[b].name||""))
- .map(id=>`<option value="${id}">${esc(members[id].name)}</option>`).join("");
- if(memberIds.includes(old))select.value=old;
-
- if(isAdmin){
-  document.getElementById("adminMemberTable").innerHTML=memberIds.map(id=>
-   `<tr><td>${esc(members[id].name)}</td><td>
-   <button class="secondary" onclick="editMember('${id}')">Edit</button>
-   <button class="danger" onclick="deleteMember('${id}')">Delete</button></td></tr>`
-  ).join("")||'<tr><td colspan="2">No members yet.</td></tr>';
-
-  document.getElementById("adminPaymentTable").innerHTML=paymentList.map(([id,p])=>
-   `<tr><td>${esc(p.date)}</td><td>${esc(memberName(p.memberId))}</td><td>${money(p.amount)}</td>
-   <td><button class="secondary" onclick="editPayment('${id}')">Edit</button>
-   <button class="danger" onclick="deletePayment('${id}')">Delete</button></td></tr>`
-  ).join("")||'<tr><td colspan="4">No payments.</td></tr>';
-
-  document.getElementById("adminExpenseTable").innerHTML=expenseList.map(([id,e])=>
-   `<tr><td>${esc(e.date)}</td><td>${esc(e.name)}</td><td>${money(e.amount)}</td>
-   <td><button class="secondary" onclick="editExpense('${id}')">Edit</button>
-   <button class="danger" onclick="deleteExpense('${id}')">Delete</button></td></tr>`
-  ).join("")||'<tr><td colspan="4">No expenses.</td></tr>';
- }
+  $(id).classList.add("active");
+  renderMembers();
 };
 
-window.addMember=async()=>{
- const name=document.getElementById("newMember").value.trim();
- if(!name)return notify("Enter member name.");
- if(Object.values(members).some(m=>(m.name||"").toLowerCase()===name.toLowerCase()))
-  return notify("This member is already listed.");
- await set(push(dbRef("members")),{name});
- document.getElementById("newMember").value="";
- notify("Member added.");
+window.renderMembers = function() {
+  const search = $("memberSearch").value.toLowerCase();
+
+  let list = Object.entries(members).sort((a,b) =>
+    String(a[1].name || "").localeCompare(String(b[1].name || ""))
+  );
+
+  list = list.filter(([id,member]) => {
+    const paid = !!payments[id];
+    const matchesSearch = String(member.name || "").toLowerCase().includes(search);
+
+    if (currentFilter === "paid" && !paid) return false;
+    if (currentFilter === "unpaid" && paid) return false;
+
+    return matchesSearch;
+  });
+
+  $("memberTable").innerHTML = list.length ? list.map(([id,member],index) => {
+    const payment = payments[id];
+    const paid = !!payment;
+
+    return `
+      <tr>
+        <td>${index+1}</td>
+        <td>${safe(member.name)}</td>
+        <td>${paid ? money(payment.amount) : "₹0"}</td>
+        <td><span class="status ${paid ? "paid" : "unpaid"}">${paid ? "Paid" : "Not Paid"}</span></td>
+        <td>${paid ? safe(payment.date || "-") : "-"}</td>
+      </tr>
+    `;
+  }).join("") : `<tr><td colspan="5">No members found.</td></tr>`;
 };
 
-window.editMember=async id=>{
- const name=prompt("Edit member name:",members[id].name);
- if(name===null||!name.trim())return;
- await update(dbRef("members/"+id),{name:name.trim()});
+/* PAYMENT REGISTER */
+function renderPayments() {
+  const list = Object.entries(payments).sort((a,b) =>
+    String(b[1].date || "").localeCompare(String(a[1].date || ""))
+  );
+
+  $("paymentTable").innerHTML = list.length ? list.map(([id,payment],index) => {
+    const name = members[id]?.name || "Deleted Member";
+
+    return `
+      <tr>
+        <td>${index+1}</td>
+        <td>${safe(name)}</td>
+        <td>${money(payment.amount)}</td>
+        <td>${safe(payment.date || "-")}</td>
+        <td>${safe(payment.mode || "-")}</td>
+      </tr>
+    `;
+  }).join("") : `<tr><td colspan="5">No payment records yet.</td></tr>`;
+}
+
+/* EXPENSE REGISTER */
+function renderExpenses() {
+  const list = Object.entries(expenses).sort((a,b) =>
+    String(b[1].date || "").localeCompare(String(a[1].date || ""))
+  );
+
+  $("expenseTable").innerHTML = list.length ? list.map(([id,item],index) => `
+    <tr>
+      <td>${index+1}</td>
+      <td>${safe(item.date || "-")}</td>
+      <td>${safe(item.name || "-")}</td>
+      <td>${safe(item.quantity || "-")}</td>
+      <td>${item.rate ? money(item.rate) : "-"}</td>
+      <td>${money(item.amount)}</td>
+      <td>${safe(item.details || "-")}</td>
+    </tr>
+  `).join("") : `<tr><td colspan="7">No expenses recorded yet.</td></tr>`;
+}
+
+/* ADMIN: ADD MEMBER */
+window.addMember = async function() {
+  if (!isAdmin) return;
+
+  const name = $("newMemberName").value.trim();
+
+  if (!name) {
+    showMessage("Enter member name.", true);
+    return;
+  }
+
+  const duplicate = Object.values(members).some(member =>
+    String(member.name || "").trim().toLowerCase() === name.toLowerCase()
+  );
+
+  if (duplicate) {
+    showMessage("This member already exists.", true);
+    return;
+  }
+
+  try {
+    await set(push(membersRef), {
+      name,
+      createdAt: new Date().toISOString()
+    });
+
+    $("newMemberName").value = "";
+    showMessage("Member added successfully.");
+  } catch(error) {
+    showMessage(error.message, true);
+  }
 };
 
-window.deleteMember=async id=>{
- if(!confirm("Delete this member? Their payment records will remain in the payment register."))return;
- await remove(dbRef("members/"+id));
+/* PAYMENT MEMBER SELECT */
+function updatePaymentMemberOptions() {
+  const select = $("paymentMember");
+  const previous = select.value;
+
+  const unpaid = Object.entries(members)
+    .filter(([id]) => !payments[id])
+    .sort((a,b) => String(a[1].name || "").localeCompare(String(b[1].name || "")));
+
+  select.innerHTML = `<option value="">Select a not-paid member</option>` +
+    unpaid.map(([id,member]) =>
+      `<option value="${safe(id)}">${safe(member.name)}</option>`
+    ).join("");
+
+  if (unpaid.some(([id]) => id === previous)) {
+    select.value = previous;
+  }
+}
+
+/* ADMIN: RECORD ONE PAYMENT PER MEMBER */
+window.recordPayment = async function() {
+  if (!isAdmin) return;
+
+  const memberId = $("paymentMember").value;
+  const amount = Number($("paymentAmount").value);
+  const date = $("paymentDate").value;
+  const mode = $("paymentMode").value;
+
+  if (!memberId) {
+    showMessage("Select a member.", true);
+    return;
+  }
+
+  if (!members[memberId]) {
+    showMessage("Selected member does not exist.", true);
+    return;
+  }
+
+  if (payments[memberId]) {
+    showMessage("This member has already been marked Paid.", true);
+    return;
+  }
+
+  if (amount !== CONTRIBUTION) {
+    showMessage("The payment amount must be exactly ₹600.", true);
+    return;
+  }
+
+  if (!date) {
+    showMessage("Select the payment date.", true);
+    return;
+  }
+
+  try {
+    /* Payment key is the member ID: only one record per member. */
+    await set(ref(db, base + "/payments/" + memberId), {
+      memberId,
+      amount: CONTRIBUTION,
+      date,
+      mode,
+      createdAt: new Date().toISOString()
+    });
+
+    $("paymentMember").value = "";
+    $("paymentAmount").value = CONTRIBUTION;
+    $("paymentDate").value = dateToday();
+
+    showMessage("₹600 payment recorded. Member status is now Paid.");
+  } catch(error) {
+    showMessage(error.message, true);
+  }
 };
 
-window.saveFee=async()=>{
- const value=Number(document.getElementById("feeInput").value);
- if(!Number.isFinite(value)||value<0)return notify("Enter a valid contribution amount.");
- await set(dbRef("settings"),{fee:value});
- notify("Contribution amount saved.");
+/* ADMIN: PAYMENT MANAGEMENT */
+function renderAdminPayments() {
+  const list = Object.entries(payments);
+
+  $("adminPaymentTable").innerHTML = list.length ? list.map(([id,payment]) => `
+    <tr>
+      <td>${safe(members[id]?.name || "Deleted Member")}</td>
+      <td>${money(payment.amount)}</td>
+      <td>${safe(payment.date || "-")}</td>
+      <td>${safe(payment.mode || "-")}</td>
+      <td>
+        <button class="danger" onclick="deletePayment('${safe(id)}')">Delete</button>
+      </td>
+    </tr>
+  `).join("") : `<tr><td colspan="5">No payment records.</td></tr>`;
+}
+
+window.deletePayment = async function(id) {
+  if (!isAdmin) return;
+
+  if (!confirm("Delete this payment record? The member will become Not Paid.")) return;
+
+  try {
+    await remove(ref(db, base + "/payments/" + id));
+    showMessage("Payment deleted. Member status is now Not Paid.");
+  } catch(error) {
+    showMessage(error.message, true);
+  }
 };
 
-window.addPayment=async()=>{
- const memberId=document.getElementById("paymentMember").value;
- const amount=Number(document.getElementById("paymentAmount").value);
- const date=document.getElementById("paymentDate").value;
- if(!memberId)return notify("Add a member first.");
- if(!amount||amount<=0||!date)return notify("Enter a valid amount and date.");
- await set(push(dbRef("payments")),{
-  memberId,amount,date,
-  mode:document.getElementById("paymentMode").value,
-  note:document.getElementById("paymentNote").value.trim()
- });
- document.getElementById("paymentAmount").value="";
- document.getElementById("paymentNote").value="";
- notify("Payment recorded.");
+/* ADMIN: ADD EXPENSE */
+window.addExpense = async function() {
+  if (!isAdmin) return;
+
+  const date = $("expenseDate").value;
+  const name = $("expenseName").value.trim();
+  const quantity = $("expenseQuantity").value.trim();
+  const rate = Number($("expenseRate").value || 0);
+  const amount = Number($("expenseAmount").value);
+  const details = $("expenseDetails").value.trim();
+
+  if (!date || !name || !Number.isFinite(amount) || amount <= 0) {
+    showMessage("Enter expense date, item and a valid amount.", true);
+    return;
+  }
+
+  try {
+    await set(push(expensesRef), {
+      date,name,quantity,rate,amount,details,
+      createdAt:new Date().toISOString()
+    });
+
+    $("expenseName").value = "";
+    $("expenseQuantity").value = "";
+    $("expenseRate").value = "";
+    $("expenseAmount").value = "";
+    $("expenseDetails").value = "";
+    $("expenseDate").value = dateToday();
+
+    showMessage("Expense added successfully.");
+  } catch(error) {
+    showMessage(error.message, true);
+  }
 };
 
-window.editPayment=async id=>{
- const p=payments[id];
- const amount=prompt("Enter corrected payment amount:",p.amount);
- if(amount===null)return;
- const date=prompt("Enter payment date (YYYY-MM-DD):",p.date);
- if(date===null)return;
- const mode=prompt("Enter payment mode (Online or Offline):",p.mode);
- if(mode===null)return;
- if(Number(amount)<=0||!date)return notify("Invalid payment details.");
- await update(dbRef("payments/"+id),{amount:Number(amount),date,mode});
+/* ADMIN: EXPENSE MANAGEMENT */
+function renderAdminExpenses() {
+  const list = Object.entries(expenses).sort((a,b) =>
+    String(b[1].date || "").localeCompare(String(a[1].date || ""))
+  );
+
+  $("adminExpenseTable").innerHTML = list.length ? list.map(([id,item]) => `
+    <tr>
+      <td>${safe(item.date || "-")}</td>
+      <td>${safe(item.name || "-")}</td>
+      <td>${money(item.amount)}</td>
+      <td>
+        <button class="secondary" onclick="editExpense('${safe(id)}')">Edit</button>
+        <button class="danger" onclick="deleteExpense('${safe(id)}')">Delete</button>
+      </td>
+    </tr>
+  `).join("") : `<tr><td colspan="4">No expenses recorded.</td></tr>`;
+}
+
+window.editExpense = async function(id) {
+  if (!isAdmin) return;
+
+  const item = expenses[id];
+  if (!item) return;
+
+  const name = prompt("Expense item:", item.name || "");
+  if (name === null) return;
+
+  const amountText = prompt("Expense amount:", item.amount || "");
+  if (amountText === null) return;
+
+  const amount = Number(amountText);
+  if (!name.trim() || !Number.isFinite(amount) || amount <= 0) {
+    showMessage("Enter a valid item and amount.", true);
+    return;
+  }
+
+  try {
+    await update(ref(db, base + "/expenses/" + id), {
+      name:name.trim(),
+      amount
+    });
+    showMessage("Expense updated.");
+  } catch(error) {
+    showMessage(error.message, true);
+  }
 };
 
-window.deletePayment=async id=>{
- if(confirm("Delete this payment record?"))await remove(dbRef("payments/"+id));
+window.deleteExpense = async function(id) {
+  if (!isAdmin) return;
+  if (!confirm("Delete this expense?")) return;
+
+  try {
+    await remove(ref(db, base + "/expenses/" + id));
+    showMessage("Expense deleted.");
+  } catch(error) {
+    showMessage(error.message, true);
+  }
 };
 
-window.addExpense=async()=>{
- const name=document.getElementById("expenseName").value.trim();
- const qty=Number(document.getElementById("expenseQty").value||0);
- const unit=document.getElementById("expenseUnit").value.trim();
- const rate=Number(document.getElementById("expenseRate").value||0);
- const amountInput=document.getElementById("expenseAmount").value;
- const amount=amountInput===""?qty*rate:Number(amountInput);
- const date=document.getElementById("expenseDate").value;
- if(!name||amount<0||!date)return notify("Enter a valid expense item, amount and date.");
- await set(push(dbRef("expenses")),{
-  name,qty,unit,rate,amount,date,
-  details:document.getElementById("expenseDetails").value.trim()
- });
- ["expenseName","expenseQty","expenseUnit","expenseRate","expenseAmount","expenseDetails"].forEach(id=>document.getElementById(id).value="");
- notify("Expense recorded.");
+/* ADMIN: MEMBER MANAGEMENT */
+function renderAdminMembers() {
+  const list = Object.entries(members).sort((a,b) =>
+    String(a[1].name || "").localeCompare(String(b[1].name || ""))
+  );
+
+  $("adminMemberTable").innerHTML = list.length ? list.map(([id,member]) => `
+    <tr>
+      <td>${safe(member.name)}</td>
+      <td>
+        <span class="status ${payments[id] ? "paid" : "unpaid"}">
+          ${payments[id] ? "Paid" : "Not Paid"}
+        </span>
+      </td>
+      <td>
+        <button class="secondary" onclick="editMember('${safe(id)}')">Edit</button>
+        <button class="danger" onclick="deleteMember('${safe(id)}')">Delete</button>
+      </td>
+    </tr>
+  `).join("") : `<tr><td colspan="3">No members.</td></tr>`;
+}
+
+window.editMember = async function(id) {
+  if (!isAdmin) return;
+
+  const member = members[id];
+  if (!member) return;
+
+  const name = prompt("Member name:", member.name || "");
+  if (name === null) return;
+
+  if (!name.trim()) {
+    showMessage("Member name cannot be empty.", true);
+    return;
+  }
+
+  try {
+    await update(ref(db, base + "/members/" + id), {
+      name:name.trim()
+    });
+    showMessage("Member updated.");
+  } catch(error) {
+    showMessage(error.message, true);
+  }
 };
 
-window.editExpense=async id=>{
- const e=expenses[id];
- const name=prompt("Expense item:",e.name);
- if(name===null)return;
- const amount=prompt("Amount:",e.amount);
- if(amount===null)return;
- const date=prompt("Date (YYYY-MM-DD):",e.date);
- if(date===null)return;
- if(!name.trim()||Number(amount)<0||!date)return notify("Invalid expense details.");
- await update(dbRef("expenses/"+id),{name:name.trim(),amount:Number(amount),date});
-};
+window.deleteMember = async function(id) {
+  if (!isAdmin) return;
 
-window.deleteExpense=async id=>{
- if(confirm("Delete this expense record?"))await remove(dbRef("expenses/"+id));
+  if (payments[id]) {
+    showMessage("Delete this member's payment record first, before deleting the member.", true);
+    return;
+  }
+
+  if (!confirm("Delete this member?")) return;
+
+  try {
+    await remove(ref(db, base + "/members/" + id));
+    showMessage("Member deleted.");
+  } catch(error) {
+    showMessage(error.message, true);
+  }
 };
 </script>
 </body>
