@@ -1,1 +1,489 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JHSR Reunion Finance</title>
+<style>
+:root{--navy:#142d4e;--blue:#245b89;--gold:#d8ad55;--bg:#f3f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#243247}
+header{background:linear-gradient(120deg,#142d4e,#315b7c);color:white;padding:24px 16px;text-align:center}
+header h1{margin:0 0 7px;font-size:25px}
+header p{margin:0;color:#e7edf5}
+main{max-width:1150px;margin:20px auto;padding:0 14px}
+button{border:0;border-radius:7px;padding:10px 15px;background:var(--blue);color:white;cursor:pointer;font-weight:600}
+button:hover{opacity:.88}
+button.danger{background:#b83c3c}
+button.secondary{background:#65758a}
+button.gold{background:#a87920}
+input,select{width:100%;padding:11px;border:1px solid #ccd5df;border-radius:7px;margin:5px 0 12px;background:white}
+label{font-size:13px;font-weight:bold}
+.card{background:white;border-radius:12px;padding:17px;margin-bottom:16px;box-shadow:0 2px 10px #142d4e12}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 10px #142d4e12}
+.stat small{color:#68778a}
+.stat strong{display:block;font-size:23px;margin-top:8px;color:var(--navy)}
+h2{font-size:19px;color:var(--navy);margin:0 0 14px}
+h3{font-size:16px;color:var(--navy)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.filters button{margin:3px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #e7ebf0;font-size:13px}
+th{background:#edf2f7;color:#30445c}
+.tablewrap{overflow-x:auto}
+.pill{display:inline-block;border-radius:20px;padding:4px 9px;font-size:11px;font-weight:bold}
+.paid{background:#d9f4e3;color:#176b39}
+.partial{background:#fff0cc;color:#8a5b00}
+.unpaid{background:#ffe0e0;color:#a22}
+.muted{color:#718096;font-size:13px}
+.hidden{display:none!important}
+#loginPanel{max-width:420px;margin:35px auto}
+#adminPanel{border:2px solid #d9e4ef}
+.section{margin-top:22px}
+.notice{background:#fff7df;padding:12px;border-radius:8px;color:#72520d;font-size:13px}
+footer{text-align:center;padding:25px;color:#718096;font-size:12px}
+@media(max-width:600px){header h1{font-size:21px}.stat strong{font-size:20px}.card{padding:13px}}
+@media print{
+ body{background:white}
+ #adminLoginBtn,#loginPanel,#adminPanel,.no-print,footer{display:none!important}
+ main{max-width:100%;margin:0}
+ .card,.stat{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>JHSR REUNION FEAST 2026</h1>
+ <p>Janata High School, Ruguda | 2004–2007 Batch</p>
+ <p style="margin-top:8px;color:#f5d58e">Collection & Expense Management</p>
+</header>
+
+<main>
+ <div class="row no-print" style="margin-bottom:15px">
+  <div class="muted" id="connectionStatus">Connecting to finance database...</div>
+  <button id="adminLoginBtn" class="gold" style="flex:0 0 auto" onclick="showLogin()">Admin Login</button>
+  <button onclick="window.print()" class="secondary" style="flex:0 0 auto">Print / Save PDF</button>
+ </div>
+
+ <section id="loginPanel" class="card hidden">
+  <h2>Administrator Login</h2>
+  <label>Email address</label>
+  <input id="loginEmail" type="email" placeholder="Admin email">
+  <label>Password</label>
+  <input id="loginPassword" type="password" placeholder="Admin password">
+  <div class="row">
+   <button onclick="login()">Login</button>
+   <button class="secondary" onclick="hideLogin()">Cancel</button>
+  </div>
+  <p id="loginMessage" class="muted"></p>
+ </section>
+
+ <div class="cards">
+  <div class="stat"><small>Total Collection</small><strong id="totalCollection">₹0</strong></div>
+  <div class="stat"><small>Total Expenses</small><strong id="totalExpenses">₹0</strong></div>
+  <div class="stat"><small>Remaining Balance</small><strong id="balance">₹0</strong></div>
+  <div class="stat"><small>Expected Collection</small><strong id="expected">₹0</strong></div>
+ </div>
+
+ <div class="cards">
+  <div class="stat"><small>Total Members</small><strong id="totalMembers">0</strong></div>
+  <div class="stat"><small>Fully Paid</small><strong id="paidCount">0</strong></div>
+  <div class="stat"><small>Partially Paid</small><strong id="partialCount">0</strong></div>
+  <div class="stat"><small>Not Paid</small><strong id="unpaidCount">0</strong></div>
+  <div class="stat"><small>Pending Collection</small><strong id="pending">₹0</strong></div>
+ </div>
+
+ <section class="card">
+  <h2>Member Payment Status</h2>
+  <div class="filters no-print">
+   <button onclick="setFilter('All')">All Members</button>
+   <button onclick="setFilter('Paid')">Paid</button>
+   <button onclick="setFilter('Partial')">Partially Paid</button>
+   <button onclick="setFilter('Unpaid')">Not Paid</button>
+  </div>
+  <input id="memberSearch" placeholder="Search member name..." oninput="render()">
+  <div class="tablewrap">
+   <table>
+    <thead><tr><th>Sl.</th><th>Member Name</th><th>Amount Paid</th><th>Balance Due</th><th>Status</th></tr></thead>
+    <tbody id="memberTable"></tbody>
+   </table>
+  </div>
+  <p class="muted">Tap a status filter to view the respective members.</p>
+ </section>
+
+ <section class="card">
+  <h2>Complete Payment Register</h2>
+  <div class="tablewrap">
+   <table>
+    <thead><tr><th>Date</th><th>Member</th><th>Amount</th><th>Mode</th><th>Note</th></tr></thead>
+    <tbody id="paymentTable"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>Complete Expense Register</h2>
+  <div class="tablewrap">
+   <table>
+    <thead><tr><th>Date</th><th>Expense Item</th><th>Quantity</th><th>Rate</th><th>Amount</th><th>Details</th></tr></thead>
+    <tbody id="expenseTable"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section id="adminPanel" class="card hidden">
+  <div class="row">
+   <h2>Administrator Dashboard</h2>
+   <button class="danger" style="flex:0 0 auto" onclick="logout()">Logout</button>
+  </div>
+  <div class="notice">Administrator access is restricted to your authorized Firebase account.</div>
+
+  <div class="section">
+   <h3>Contribution Settings</h3>
+   <label>Contribution per member (₹)</label>
+   <div class="row">
+    <input id="feeInput" type="number" min="0" placeholder="600">
+    <button onclick="saveFee()" style="flex:0 0 auto">Save Contribution</button>
+   </div>
+  </div>
+
+  <div class="section">
+   <h3>Add New Member</h3>
+   <label>Member Name</label>
+   <input id="newMember" placeholder="Enter member name">
+   <button onclick="addMember()">Add Member</button>
+  </div>
+
+  <div class="section">
+   <h3>Manage Members</h3>
+   <div class="tablewrap">
+    <table>
+     <thead><tr><th>Member</th><th>Action</th></tr></thead>
+     <tbody id="adminMemberTable"></tbody>
+    </table>
+   </div>
+  </div>
+
+  <div class="section">
+   <h3>Record a Payment</h3>
+   <label>Member</label>
+   <select id="paymentMember"></select>
+   <label>Payment Amount (₹)</label>
+   <input id="paymentAmount" type="number" min="1" placeholder="Enter amount">
+   <label>Payment Date</label>
+   <input id="paymentDate" type="date">
+   <label>Payment Mode</label>
+   <select id="paymentMode"><option>Online</option><option>Offline</option></select>
+   <label>Note (optional)</label>
+   <input id="paymentNote" placeholder="UPI / Cash / other note">
+   <button onclick="addPayment()">Save Payment</button>
+  </div>
+
+  <div class="section">
+   <h3>Manage Payments</h3>
+   <div class="tablewrap">
+    <table>
+     <thead><tr><th>Date</th><th>Member</th><th>Amount</th><th>Action</th></tr></thead>
+     <tbody id="adminPaymentTable"></tbody>
+    </table>
+   </div>
+  </div>
+
+  <div class="section">
+   <h3>Add an Expense</h3>
+   <label>Expense Item</label>
+   <input id="expenseName" placeholder="e.g. Chicken, Rice, Decoration">
+   <div class="row">
+    <div><label>Quantity</label><input id="expenseQty" type="number" min="0" step="any" placeholder="Quantity"></div>
+    <div><label>Unit</label><input id="expenseUnit" placeholder="kg, packet, piece"></div>
+   </div>
+   <div class="row">
+    <div><label>Rate (₹)</label><input id="expenseRate" type="number" min="0" step="any" placeholder="Rate"></div>
+    <div><label>Total Amount (₹)</label><input id="expenseAmount" type="number" min="0" step="any" placeholder="Amount"></div>
+   </div>
+   <label>Expense Date</label>
+   <input id="expenseDate" type="date">
+   <label>Details (optional)</label>
+   <input id="expenseDetails" placeholder="Shop name / additional details">
+   <button onclick="addExpense()">Save Expense</button>
+  </div>
+
+  <div class="section">
+   <h3>Manage Expenses</h3>
+   <div class="tablewrap">
+    <table>
+     <thead><tr><th>Date</th><th>Item</th><th>Amount</th><th>Action</th></tr></thead>
+     <tbody id="adminExpenseTable"></tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer>JHSR 04–07 Reunion | Friends Forever</footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+ getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+ getDatabase, ref, onValue, push, set, update, remove
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyATJwlk0G4Ex0xZdZi84yDraHfdPSFv0dc",
+ authDomain:"jhsr-reunion-finance.firebaseapp.com",
+ databaseURL:"https://jhsr-reunion-finance-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"jhsr-reunion-finance",
+ storageBucket:"jhsr-reunion-finance.firebasestorage.app",
+ messagingSenderId:"1026374223197",
+ appId:"1:1026374223197:web:03912a5504f5ac5f6cd4b4"
+};
+
+const ADMIN_UID="hEPl6PEVdIQDcYss4ViG9vh1qbR2";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+const base="jhsr-feast-finance";
+
+let members={},payments={},expenses={},fee=600;
+let currentFilter="All",isAdmin=false;
+
+const money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=new Date().toISOString().slice(0,10);
+
+document.getElementById("paymentDate").value=today;
+document.getElementById("expenseDate").value=today;
+
+function dbRef(path){return ref(db,base+"/"+path)}
+function totalPaid(id){
+ return Object.values(payments).filter(p=>p.memberId===id).reduce((s,p)=>s+Number(p.amount||0),0);
+}
+function memberName(id){return members[id]?.name||"Deleted member"}
+function status(id){
+ const p=totalPaid(id);
+ if(p>=fee && fee>0)return "Paid";
+ if(p>0)return "Partial";
+ return "Unpaid";
+}
+function statusPill(s){
+ if(s==="Paid")return '<span class="pill paid">Paid</span>';
+ if(s==="Partial")return '<span class="pill partial">Partially Paid</span>';
+ return '<span class="pill unpaid">Not Paid</span>';
+}
+function notify(msg){alert(msg)}
+
+window.showLogin=()=>{document.getElementById("loginPanel").classList.remove("hidden")};
+window.hideLogin=()=>{document.getElementById("loginPanel").classList.add("hidden")};
+
+window.login=async()=>{
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ const msg=document.getElementById("loginMessage");
+ try{
+  const result=await signInWithEmailAndPassword(auth,email,password);
+  if(result.user.uid!==ADMIN_UID){
+   await signOut(auth);
+   msg.textContent="This account is not authorized as administrator.";
+   return;
+  }
+  hideLogin();
+ }catch(e){msg.textContent=e.message}
+};
+
+window.logout=()=>signOut(auth);
+
+onAuthStateChanged(auth,user=>{
+ isAdmin=!!user && user.uid===ADMIN_UID;
+ document.getElementById("adminPanel").classList.toggle("hidden",!isAdmin);
+ document.getElementById("adminLoginBtn").classList.toggle("hidden",isAdmin);
+ if(user && !isAdmin)signOut(auth);
+ render();
+});
+
+function listen(path,callback){
+ onValue(dbRef(path),snap=>callback(snap.val()||{}),err=>{
+  document.getElementById("connectionStatus").textContent="Database error: "+err.message;
+ });
+}
+listen("members",v=>{members=v;render()});
+listen("payments",v=>{payments=v;render()});
+listen("expenses",v=>{expenses=v;render()});
+listen("settings",v=>{fee=Number(v.fee||600);document.getElementById("feeInput").value=fee;render()});
+
+window.setFilter=f=>{currentFilter=f;render()};
+
+window.render=()=>{
+ const memberIds=Object.keys(members);
+ const paymentList=Object.entries(payments).sort((a,b)=>(b[1].date||"").localeCompare(a[1].date||""));
+ const expenseList=Object.entries(expenses).sort((a,b)=>(b[1].date||"").localeCompare(a[1].date||""));
+ const collection=Object.values(payments).reduce((s,p)=>s+Number(p.amount||0),0);
+ const expenditure=Object.values(expenses).reduce((s,e)=>s+Number(e.amount||0),0);
+ const expected=memberIds.length*fee;
+ const paid=memberIds.filter(id=>status(id)==="Paid").length;
+ const partial=memberIds.filter(id=>status(id)==="Partial").length;
+ const unpaid=memberIds.filter(id=>status(id)==="Unpaid").length;
+
+ document.getElementById("totalCollection").textContent=money(collection);
+ document.getElementById("totalExpenses").textContent=money(expenditure);
+ document.getElementById("balance").textContent=money(collection-expenditure);
+ document.getElementById("expected").textContent=money(expected);
+ document.getElementById("totalMembers").textContent=memberIds.length;
+ document.getElementById("paidCount").textContent=paid;
+ document.getElementById("partialCount").textContent=partial;
+ document.getElementById("unpaidCount").textContent=unpaid;
+ document.getElementById("pending").textContent=money(Math.max(0,expected-collection));
+ document.getElementById("connectionStatus").textContent="Live database connected";
+
+ const search=(document.getElementById("memberSearch").value||"").toLowerCase();
+ const filtered=memberIds.filter(id=>{
+  const s=status(id);
+  const match=currentFilter==="All" ||
+   (currentFilter==="Paid"&&s==="Paid") ||
+   (currentFilter==="Partial"&&s==="Partial") ||
+   (currentFilter==="Unpaid"&&s==="Unpaid");
+  return match&&(members[id].name||"").toLowerCase().includes(search);
+ }).sort((a,b)=>(members[a].name||"").localeCompare(members[b].name||""));
+
+ document.getElementById("memberTable").innerHTML=filtered.map((id,i)=>{
+  const p=totalPaid(id),due=Math.max(0,fee-p),s=status(id);
+  return `<tr><td>${i+1}</td><td>${esc(members[id].name)}</td><td>${money(p)}</td><td>${money(due)}</td><td>${statusPill(s)}</td></tr>`;
+ }).join("")||'<tr><td colspan="5">No members found.</td></tr>';
+
+ document.getElementById("paymentTable").innerHTML=paymentList.map(([id,p])=>
+ `<tr><td>${esc(p.date)}</td><td>${esc(memberName(p.memberId))}</td><td>${money(p.amount)}</td><td>${esc(p.mode)}</td><td>${esc(p.note||"-")}</td></tr>`
+ ).join("")||'<tr><td colspan="5">No payments recorded.</td></tr>';
+
+ document.getElementById("expenseTable").innerHTML=expenseList.map(([id,e])=>
+ `<tr><td>${esc(e.date)}</td><td>${esc(e.name)}</td><td>${esc(e.qty||"-")} ${esc(e.unit||"")}</td><td>${money(e.rate)}</td><td>${money(e.amount)}</td><td>${esc(e.details||"-")}</td></tr>`
+ ).join("")||'<tr><td colspan="6">No expenses recorded.</td></tr>';
+
+ const select=document.getElementById("paymentMember");
+ const old=select.value;
+ select.innerHTML=memberIds.sort((a,b)=>(members[a].name||"").localeCompare(members[b].name||""))
+ .map(id=>`<option value="${id}">${esc(members[id].name)}</option>`).join("");
+ if(memberIds.includes(old))select.value=old;
+
+ if(isAdmin){
+  document.getElementById("adminMemberTable").innerHTML=memberIds.map(id=>
+   `<tr><td>${esc(members[id].name)}</td><td>
+   <button class="secondary" onclick="editMember('${id}')">Edit</button>
+   <button class="danger" onclick="deleteMember('${id}')">Delete</button></td></tr>`
+  ).join("")||'<tr><td colspan="2">No members yet.</td></tr>';
+
+  document.getElementById("adminPaymentTable").innerHTML=paymentList.map(([id,p])=>
+   `<tr><td>${esc(p.date)}</td><td>${esc(memberName(p.memberId))}</td><td>${money(p.amount)}</td>
+   <td><button class="secondary" onclick="editPayment('${id}')">Edit</button>
+   <button class="danger" onclick="deletePayment('${id}')">Delete</button></td></tr>`
+  ).join("")||'<tr><td colspan="4">No payments.</td></tr>';
+
+  document.getElementById("adminExpenseTable").innerHTML=expenseList.map(([id,e])=>
+   `<tr><td>${esc(e.date)}</td><td>${esc(e.name)}</td><td>${money(e.amount)}</td>
+   <td><button class="secondary" onclick="editExpense('${id}')">Edit</button>
+   <button class="danger" onclick="deleteExpense('${id}')">Delete</button></td></tr>`
+  ).join("")||'<tr><td colspan="4">No expenses.</td></tr>';
+ }
+};
+
+window.addMember=async()=>{
+ const name=document.getElementById("newMember").value.trim();
+ if(!name)return notify("Enter member name.");
+ if(Object.values(members).some(m=>(m.name||"").toLowerCase()===name.toLowerCase()))
+  return notify("This member is already listed.");
+ await set(push(dbRef("members")),{name});
+ document.getElementById("newMember").value="";
+ notify("Member added.");
+};
+
+window.editMember=async id=>{
+ const name=prompt("Edit member name:",members[id].name);
+ if(name===null||!name.trim())return;
+ await update(dbRef("members/"+id),{name:name.trim()});
+};
+
+window.deleteMember=async id=>{
+ if(!confirm("Delete this member? Their payment records will remain in the payment register."))return;
+ await remove(dbRef("members/"+id));
+};
+
+window.saveFee=async()=>{
+ const value=Number(document.getElementById("feeInput").value);
+ if(!Number.isFinite(value)||value<0)return notify("Enter a valid contribution amount.");
+ await set(dbRef("settings"),{fee:value});
+ notify("Contribution amount saved.");
+};
+
+window.addPayment=async()=>{
+ const memberId=document.getElementById("paymentMember").value;
+ const amount=Number(document.getElementById("paymentAmount").value);
+ const date=document.getElementById("paymentDate").value;
+ if(!memberId)return notify("Add a member first.");
+ if(!amount||amount<=0||!date)return notify("Enter a valid amount and date.");
+ await set(push(dbRef("payments")),{
+  memberId,amount,date,
+  mode:document.getElementById("paymentMode").value,
+  note:document.getElementById("paymentNote").value.trim()
+ });
+ document.getElementById("paymentAmount").value="";
+ document.getElementById("paymentNote").value="";
+ notify("Payment recorded.");
+};
+
+window.editPayment=async id=>{
+ const p=payments[id];
+ const amount=prompt("Enter corrected payment amount:",p.amount);
+ if(amount===null)return;
+ const date=prompt("Enter payment date (YYYY-MM-DD):",p.date);
+ if(date===null)return;
+ const mode=prompt("Enter payment mode (Online or Offline):",p.mode);
+ if(mode===null)return;
+ if(Number(amount)<=0||!date)return notify("Invalid payment details.");
+ await update(dbRef("payments/"+id),{amount:Number(amount),date,mode});
+};
+
+window.deletePayment=async id=>{
+ if(confirm("Delete this payment record?"))await remove(dbRef("payments/"+id));
+};
+
+window.addExpense=async()=>{
+ const name=document.getElementById("expenseName").value.trim();
+ const qty=Number(document.getElementById("expenseQty").value||0);
+ const unit=document.getElementById("expenseUnit").value.trim();
+ const rate=Number(document.getElementById("expenseRate").value||0);
+ const amountInput=document.getElementById("expenseAmount").value;
+ const amount=amountInput===""?qty*rate:Number(amountInput);
+ const date=document.getElementById("expenseDate").value;
+ if(!name||amount<0||!date)return notify("Enter a valid expense item, amount and date.");
+ await set(push(dbRef("expenses")),{
+  name,qty,unit,rate,amount,date,
+  details:document.getElementById("expenseDetails").value.trim()
+ });
+ ["expenseName","expenseQty","expenseUnit","expenseRate","expenseAmount","expenseDetails"].forEach(id=>document.getElementById(id).value="");
+ notify("Expense recorded.");
+};
+
+window.editExpense=async id=>{
+ const e=expenses[id];
+ const name=prompt("Expense item:",e.name);
+ if(name===null)return;
+ const amount=prompt("Amount:",e.amount);
+ if(amount===null)return;
+ const date=prompt("Date (YYYY-MM-DD):",e.date);
+ if(date===null)return;
+ if(!name.trim()||Number(amount)<0||!date)return notify("Invalid expense details.");
+ await update(dbRef("expenses/"+id),{name:name.trim(),amount:Number(amount),date});
+};
+
+window.deleteExpense=async id=>{
+ if(confirm("Delete this expense record?"))await remove(dbRef("expenses/"+id));
+};
+</script>
+</body>
+</html>
+
