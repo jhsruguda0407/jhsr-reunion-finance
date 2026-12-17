@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,9 +27,8 @@ header{background:var(--navy);color:white;padding:18px 4%;display:flex;align-ite
 .stat .number{font-size:25px;font-weight:800;margin:8px 0 4px}
 .stat .label{font-size:13px;font-weight:700}
 .s1{background:#e2f1fa;color:#14536c}.s2{background:#fff0df;color:#874819}
-.s3{background:#ddf5e6;color:#12643a}.s4{background:#eee8ff;color:#514080}
-.s5{background:#e4ecfa;color:#244775}.s6{background:#ddf5e6;color:#12643a}
-.s7{background:#fce5e5;color:#a52d23}.s8{background:#e9edf2;color:#39495b}
+.s3{background:#ddf5e6;color:#12643a}.s5{background:#e4ecfa;color:#244775}
+.s6{background:#ddf5e6;color:#12643a}.s7{background:#fce5e5;color:#a52d23}
 .tabs{display:flex;gap:10px;margin-bottom:18px}
 .tab{flex:1;border:1px solid var(--border);background:white;color:#34445b;padding:13px;border-radius:9px;font-weight:700}
 .tab.active{background:var(--blue);color:white;border-color:var(--blue)}
@@ -41,7 +41,7 @@ header{background:var(--navy);color:white;padding:18px 4%;display:flex;align-ite
 input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;background:white;color:#26364b;outline:none}
 input:focus,select:focus{border-color:#3b82c4}
 .table-wrap{width:100%;overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:760px}
+table{border-collapse:collapse;width:100%;min-width:680px}
 th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f4;font-size:13px}
 th{background:#f7f9fc;color:#526176;font-size:12px;white-space:nowrap}
 .status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
@@ -145,8 +145,10 @@ footer{text-align:center;background:var(--navy);color:#d5e2ef;padding:20px;font-
  <h3>Complete Expense Register</h3>
  <div class="table-wrap">
   <table>
-   <thead><tr><th>Sl. No.</th><th>Date</th><th>Item</th><th>Quantity</th><th>Rate</th><th>Amount</th><th>Details</th></tr></thead>
-   <tbody id="expenseRows"><tr><td colspan="7" class="empty">Loading expenses...</td></tr></tbody>
+   <thead>
+    <tr><th>SI No.</th><th>Item</th><th>Quantity</th><th>Price (₹)</th><th>Purchase Date</th></tr>
+   </thead>
+   <tbody id="expenseRows"><tr><td colspan="5" class="empty">Loading expenses...</td></tr></tbody>
   </table>
  </div>
 </section>
@@ -185,19 +187,17 @@ footer{text-align:center;background:var(--navy);color:#d5e2ef;padding:20px;font-
    <div class="field"><label>Payment Mode</label><select id="paymentMode"><option value="">Select mode</option><option>Online</option><option>Offline</option></select></div>
   </div>
   <button class="primary" id="recordPaymentBtn">Record Payment</button>
-  <div class="notice">Enter the amount actually received. One payment record is allowed per member; partial amounts are accepted.</div>
+  <div class="notice">Enter the amount actually received. No fixed contribution amount is imposed.</div>
  </div>
 
  <div class="admin-box">
   <h4>🧾 Add / Edit Expense</h4>
   <input type="hidden" id="expenseEditId">
   <div class="form-grid">
-   <div class="field"><label>Date</label><input type="date" id="expenseDate"></div>
-   <div class="field"><label>Item Name</label><input id="expenseName" placeholder="e.g. Chicken"></div>
-   <div class="field"><label>Quantity</label><input id="expenseQuantity" placeholder="e.g. 4.5 kg"></div>
-   <div class="field"><label>Rate (₹)</label><input type="number" id="expenseRate" min="0" step="0.01"></div>
-   <div class="field"><label>Amount (₹)</label><input type="number" id="expenseAmount" min="0" step="0.01"></div>
-   <div class="field"><label>Details</label><input id="expenseDetails" placeholder="Additional details"></div>
+   <div class="field"><label>Item</label><input id="expenseName" placeholder="e.g. Chicken"></div>
+   <div class="field"><label>Quantity</label><input id="expenseQuantity" placeholder="e.g. 25 kg"></div>
+   <div class="field"><label>Price (₹)</label><input type="number" id="expenseAmount" min="0" step="0.01" placeholder="Enter price"></div>
+   <div class="field"><label>Purchase Date</label><input type="date" id="expenseDate"></div>
   </div>
   <div class="action-row"><button class="primary" id="saveExpenseBtn">Save Expense</button><button class="secondary hidden" id="cancelExpenseEdit">Cancel Edit</button></div>
  </div>
@@ -212,7 +212,7 @@ footer{text-align:center;background:var(--navy);color:#d5e2ef;padding:20px;font-
  </div>
  <div class="admin-box">
   <h4>🧾 Manage Expenses</h4>
-  <div class="table-wrap"><table><thead><tr><th>Item</th><th>Amount</th><th>Actions</th></tr></thead><tbody id="adminExpenseRows"></tbody></table></div>
+  <div class="table-wrap"><table><thead><tr><th>SI No.</th><th>Item</th><th>Quantity</th><th>Price (₹)</th><th>Purchase Date</th><th>Actions</th></tr></thead><tbody id="adminExpenseRows"></tbody></table></div>
  </div>
 </section>
 </main>
@@ -322,9 +322,13 @@ function renderCollection(){
  }).join(""):`<tr><td colspan="6" class="empty">No members found.</td></tr>`;
 }
 
+function sortedExpenses(){
+ return Object.entries(expenses).sort((a,b)=>String(a[1].date||"").localeCompare(String(b[1].date||"")));
+}
+
 function renderExpenses(){
- const rows=Object.entries(expenses).sort((a,b)=>String(b[1].date||"").localeCompare(String(a[1].date||"")));
- $("expenseRows").innerHTML=rows.length?rows.map(([id,e],i)=>`<tr><td>${i+1}</td><td>${esc(dateText(e.date))}</td><td>${esc(e.name)}</td><td>${esc(dateText(e.quantity))}</td><td>${e.rate!==undefined&&e.rate!==""?money(e.rate):"—"}</td><td>${money(e.amount)}</td><td>${esc(dateText(e.details))}</td></tr>`).join(""):`<tr><td colspan="7" class="empty">No expenses have been added yet.</td></tr>`;
+ const rows=sortedExpenses();
+ $("expenseRows").innerHTML=rows.length?rows.map(([id,e],i)=>`<tr><td>${i+1}</td><td>${esc(e.name)}</td><td>${esc(dateText(e.quantity))}</td><td>${money(e.amount)}</td><td>${esc(dateText(e.date))}</td></tr>`).join(""):`<tr><td colspan="5" class="empty">No expenses have been added yet.</td></tr>`;
 }
 
 function renderAdmin(){
@@ -340,8 +344,8 @@ function renderAdmin(){
   return `<tr><td>${esc(memberName(id))}</td><td>${money(p.amount)}</td><td>${esc(dateText(p.date))}</td><td>${esc(dateText(p.mode))}</td><td><button class="small-btn delete-btn" data-action="delete-payment" data-id="${esc(id)}">Delete Payment</button></td></tr>`;
  }).join(""):`<tr><td colspan="5" class="empty">No payments recorded.</td></tr>`;
 
- const expenseEntries=Object.entries(expenses);
- $("adminExpenseRows").innerHTML=expenseEntries.length?expenseEntries.map(([id,e])=>`<tr><td>${esc(e.name)}</td><td>${money(e.amount)}</td><td><div class="action-row"><button class="small-btn edit-btn" data-action="edit-expense" data-id="${esc(id)}">Edit</button><button class="small-btn delete-btn" data-action="delete-expense" data-id="${esc(id)}">Delete</button></div></td></tr>`).join(""):`<tr><td colspan="3" class="empty">No expenses added.</td></tr>`;
+ const expenseEntries=sortedExpenses();
+ $("adminExpenseRows").innerHTML=expenseEntries.length?expenseEntries.map(([id,e],i)=>`<tr><td>${i+1}</td><td>${esc(e.name)}</td><td>${esc(dateText(e.quantity))}</td><td>${money(e.amount)}</td><td>${esc(dateText(e.date))}</td><td><div class="action-row"><button class="small-btn edit-btn" data-action="edit-expense" data-id="${esc(id)}">Edit</button><button class="small-btn delete-btn" data-action="delete-expense" data-id="${esc(id)}">Delete</button></div></td></tr>`).join(""):`<tr><td colspan="6" class="empty">No expenses added.</td></tr>`;
 }
 
 function setMainTab(tab){
@@ -386,21 +390,13 @@ $("loginBtn").addEventListener("click",async()=>{
 
 $("loginPassword").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
 
-/* LOGIN STATE AND HEADER LOGOUT */
 auth.onAuthStateChanged(user=>{
  adminUser=user&&user.uid===ADMIN_UID?user:null;
  $("adminPanel").classList.toggle("hidden",!adminUser);
  $("headerLogout").classList.toggle("hidden",!adminUser);
  $("openLogin").classList.toggle("hidden",!!adminUser);
-
- if(user&&!adminUser){
-  auth.signOut();
-  return;
- }
- if(adminUser){
-  renderAll();
-  showMessage("Administrator login successful.","success");
- }
+ if(user&&!adminUser){auth.signOut();return;}
+ if(adminUser){renderAll();showMessage("Administrator login successful.","success");}
 });
 
 async function logoutAdmin(){
@@ -411,34 +407,24 @@ async function logoutAdmin(){
   $("openLogin").classList.remove("hidden");
   $("loginEmail").value="";
   $("loginPassword").value="";
-  showMessage("You have logged out successfully.","success");
  }catch(error){showMessage(error.message,"error");}
 }
-
 $("headerLogout").addEventListener("click",logoutAdmin);
 $("logoutBtn").addEventListener("click",logoutAdmin);
 
-/* REUNION DETAILS MANAGEMENT */
+/* EDIT REUNION DETAILS */
 $("saveEventDetailsBtn").addEventListener("click",async()=>{
  if(!adminUser)return;
  const name=$("eventNameInput").value.trim();
  const date=$("eventDateInput").value;
  const place=$("eventPlaceInput").value.trim();
-
- if(!name||!date||!place){
-  showMessage("Enter the reunion name, event date and venue.","error");
-  return;
- }
-
+ if(!name||!date||!place){showMessage("Enter the reunion name, event date and venue.","error");return;}
  try{
   const updated={name,date,place,updatedAt:Date.now()};
   await rootRef.child("eventDetails").set(updated);
-  eventDetails=updated;
-  renderEventDetails();
+  eventDetails=updated;renderEventDetails();
   showMessage("Reunion name, date and place updated successfully.");
- }catch(error){
-  showMessage(error.message,"error");
- }
+ }catch(error){showMessage(error.message,"error");}
 });
 
 /* MEMBER MANAGEMENT */
@@ -446,7 +432,6 @@ $("saveMemberBtn").addEventListener("click",async()=>{
  if(!adminUser)return;
  const name=$("newMemberName").value.trim();
  if(!name){showMessage("Enter a member name.","error");return;}
-
  try{
   if(editingMemberId){
    await rootRef.child("members/"+editingMemberId).update({name});
@@ -460,9 +445,7 @@ $("saveMemberBtn").addEventListener("click",async()=>{
    showMessage("Member added successfully.");
   }
   $("newMemberName").value="";
- }catch(e){
-  showMessage(e.message,"error");
- }
+ }catch(e){showMessage(e.message,"error");}
 });
 
 $("cancelMemberEdit").addEventListener("click",()=>{
@@ -473,113 +456,71 @@ $("cancelMemberEdit").addEventListener("click",()=>{
  $("cancelMemberEdit").classList.add("hidden");
 });
 
-/* PAYMENT MANAGEMENT */
+/* RECORD MEMBER PAYMENT */
 $("recordPaymentBtn").addEventListener("click",async()=>{
  if(!adminUser)return;
-
  const id=$("paymentMember").value;
  const date=$("paymentDate").value;
  const mode=$("paymentMode").value;
  const amountValue=$("paymentAmount").value;
  const amount=Number(amountValue);
 
- if(!id||!date||!mode||amountValue===""){
-  showMessage("Select a member, enter the amount, date and payment mode.","error");
-  return;
- }
-
- if(!Number.isFinite(amount)||amount<=0){
-  showMessage("Enter a valid amount greater than ₹0.","error");
-  return;
- }
-
- if(!members[id]){
-  showMessage("Please select a valid member.","error");
-  return;
- }
+ if(!id||!date||!mode||amountValue===""){showMessage("Select a member, enter the amount, date and payment mode.","error");return;}
+ if(!Number.isFinite(amount)||amount<=0){showMessage("Enter a valid amount greater than ₹0.","error");return;}
+ if(!members[id]){showMessage("Please select a valid member.","error");return;}
 
  try{
   const existing=await rootRef.child("payments").get();
   const records=existing.val()||{};
   const duplicate=Object.entries(records).some(([key,p])=>key===id||p.memberId===id);
+  if(duplicate){showMessage("This member already has a payment record. Delete the old record first if it was entered by mistake.","error");return;}
 
-  if(duplicate){
-   showMessage("This member already has a payment record. Delete the old record first if it was entered by mistake.","error");
-   return;
-  }
-
-  await rootRef.child("payments/"+id).set({
-   memberId:id,
-   amount,
-   date,
-   mode,
-   createdAt:Date.now()
-  });
-
+  await rootRef.child("payments/"+id).set({memberId:id,amount,date,mode,createdAt:Date.now()});
   $("paymentMember").value="";
   $("paymentAmount").value="";
   $("paymentDate").value="";
   $("paymentMode").value="";
   showMessage("Payment of "+money(amount)+" recorded successfully.");
- }catch(e){
-  showMessage(e.message,"error");
- }
+ }catch(e){showMessage(e.message,"error");}
 });
 
-/* EXPENSE MANAGEMENT */
+/* ADD / EDIT EXPENSE */
 $("saveExpenseBtn").addEventListener("click",async()=>{
  if(!adminUser)return;
-
  const id=$("expenseEditId").value;
  const name=$("expenseName").value.trim();
- const date=$("expenseDate").value;
  const quantity=$("expenseQuantity").value.trim();
- const rate=$("expenseRate").value;
- const amount=$("expenseAmount").value;
- const details=$("expenseDetails").value.trim();
+ const amountValue=$("expenseAmount").value;
+ const date=$("expenseDate").value;
+ const amount=Number(amountValue);
 
- if(!name||amount===""||Number(amount)<0){
-  showMessage("Enter an item name and a valid amount.","error");
-  return;
+ if(!name||!quantity||amountValue===""||!date||!Number.isFinite(amount)||amount<0){
+  showMessage("Enter the item, quantity, valid price and purchase date.","error");return;
  }
 
- const data={
-  name,
-  date,
-  quantity,
-  rate:rate===""?"":Number(rate),
-  amount:Number(amount),
-  details,
-  updatedAt:Date.now()
- };
-
+ const data={name,quantity,amount,date,updatedAt:Date.now()};
  try{
   if(id){
    await rootRef.child("expenses/"+id).update(data);
   }else{
    await rootRef.child("expenses").push({...data,createdAt:Date.now()});
   }
-
   resetExpenseForm();
   showMessage(id?"Expense updated.":"Expense added successfully.");
- }catch(e){
-  showMessage(e.message,"error");
- }
+ }catch(e){showMessage(e.message,"error");}
 });
 
 function resetExpenseForm(){
- ["expenseEditId","expenseDate","expenseName","expenseQuantity","expenseRate","expenseAmount","expenseDetails"].forEach(id=>$(id).value="");
+ ["expenseEditId","expenseDate","expenseName","expenseQuantity","expenseAmount"].forEach(id=>$(id).value="");
  $("saveExpenseBtn").textContent="Save Expense";
  $("cancelExpenseEdit").classList.add("hidden");
 }
-
 $("cancelExpenseEdit").addEventListener("click",resetExpenseForm);
 
 /* ADMIN ACTIONS */
 $("adminPanel").addEventListener("click",async e=>{
  const btn=e.target.closest("[data-action]");
  if(!btn||!adminUser)return;
-
  const id=btn.dataset.id;
  const action=btn.dataset.action;
 
@@ -594,11 +535,7 @@ $("adminPanel").addEventListener("click",async e=>{
   }
 
   if(action==="delete-member"){
-   if(isPaid(id)){
-    showMessage("Delete this member's payment record first, then delete the member.","error");
-    return;
-   }
-
+   if(isPaid(id)){showMessage("Delete this member's payment record first, then delete the member.","error");return;}
    if(confirm("Delete member "+memberName(id)+"?")){
     await rootRef.child("members/"+id).remove();
     showMessage("Member deleted.");
@@ -606,29 +543,21 @@ $("adminPanel").addEventListener("click",async e=>{
   }
 
   if(action==="delete-payment"){
-   if(confirm("Delete the payment record for "+memberName(id)+"? The member will become Not Paid.")){
-    const keys=Object.entries(payments)
-     .filter(([key,p])=>key===id||p.memberId===id)
-     .map(([key])=>key);
-
-    const updates={};
-    keys.forEach(key=>updates[key]=null);
+   if(confirm("Delete the payment record for "+memberName(id)+"?")){
+    const keys=Object.entries(payments).filter(([key,p])=>key===id||p.memberId===id).map(([key])=>key);
+    const updates={};keys.forEach(key=>updates[key]=null);
     await rootRef.child("payments").update(updates);
     showMessage("Payment record deleted.");
    }
   }
 
   if(action==="edit-expense"){
-   const x=expenses[id];
-   if(!x)return;
-
+   const x=expenses[id];if(!x)return;
    $("expenseEditId").value=id;
-   $("expenseDate").value=x.date||"";
    $("expenseName").value=x.name||"";
    $("expenseQuantity").value=x.quantity||"";
-   $("expenseRate").value=x.rate??"";
    $("expenseAmount").value=x.amount??"";
-   $("expenseDetails").value=x.details||"";
+   $("expenseDate").value=x.date||"";
    $("saveExpenseBtn").textContent="Update Expense";
    $("cancelExpenseEdit").classList.remove("hidden");
    $("expenseName").focus();
@@ -638,25 +567,20 @@ $("adminPanel").addEventListener("click",async e=>{
    await rootRef.child("expenses/"+id).remove();
    showMessage("Expense deleted.");
   }
- }catch(error){
-  showMessage(error.message,"error");
- }
+ }catch(error){showMessage(error.message,"error");}
 });
 
 /* LIVE FIREBASE DATA */
 rootRef.child("members").on("value",snapshot=>{
- members=snapshot.val()||{};
- renderAll();
+ members=snapshot.val()||{};renderAll();
 },error=>showMessage(error.message,"error"));
 
 rootRef.child("payments").on("value",snapshot=>{
- payments=snapshot.val()||{};
- renderAll();
+ payments=snapshot.val()||{};renderAll();
 },error=>showMessage(error.message,"error"));
 
 rootRef.child("expenses").on("value",snapshot=>{
- expenses=snapshot.val()||{};
- renderAll();
+ expenses=snapshot.val()||{};renderAll();
 },error=>showMessage(error.message,"error"));
 
 rootRef.child("eventDetails").on("value",snapshot=>{
