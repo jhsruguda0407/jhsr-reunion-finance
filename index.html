@@ -1,382 +1,1242 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#174f37">
-<title>RPC Ganesh Puja 2026 | Royal Puja Committee</title>
-<style>
-:root{--green:#174f37;--green2:#245a3b;--gold:#f5d66f;--pale:#edf5e9;--ink:#20352a;--muted:#68796e;--line:#e2e9e1;--bg:#f6f8f4;--red:#a83b36}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:600}.hidden{display:none!important}.shell{max-width:1100px;margin:auto;min-height:100vh;background:#fff;box-shadow:0 0 28px #163d2510}.header{background:var(--green);color:#fff;padding:16px 20px;display:flex;align-items:center;gap:14px}.logo{width:56px;height:56px;object-fit:contain;background:#f7e8b1;border-radius:12px;padding:5px;color:var(--green);font-weight:800}.brand{flex:1;min-width:0}.brand h1{font-size:19px;letter-spacing:.5px;margin:0 0 5px}.brand p{margin:0;color:#f2d989;font-size:13px;font-weight:700;letter-spacing:1px}.navbtn{background:var(--gold);color:#24583c;white-space:nowrap}.page{padding:20px}.section-title{font-size:19px;color:var(--green2);margin:2px 0 14px}.balance{background:linear-gradient(120deg,#edf5e9,#fbf5e4);border:1px solid #dce9d6;border-radius:16px;padding:20px;margin-bottom:12px}.balance small,.stat small{color:var(--muted)}.balance strong{display:block;font-size:32px;color:var(--green2);margin:7px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{background:#f4f8f1;border-radius:13px;padding:15px}.stat:nth-child(2){background:#f9f3e9}.stat strong{display:block;font-size:22px;color:var(--green2);margin-top:7px}.stat small{font-size:12px}.section{margin:22px 0}.stream{background:#17251e;color:#fff;border-radius:14px;padding:28px 16px;text-align:center}.stream p{color:#d3ddd5;margin-bottom:0}.stream iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}.tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:8px}.tabs button{background:#edf1eb;color:#526b59;white-space:nowrap}.tabs button.active{background:var(--green);color:#fff}.filters{display:flex;gap:7px;margin:12px 0}.filters button{background:#edf1eb;color:#526b59}.filters button.active{background:var(--green);color:#fff}.filters button.paid.active{background:#237747}.filters button.unpaid.active{background:#a83b36}.search{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:4px 0 12px}.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:620px;font-size:13px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid #edf0ec;white-space:nowrap;font-weight:400}th{background:#eaf1e9;color:#526c55}tr:last-child td{border-bottom:0}.status{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;background:#e3f2e6;color:#24663b}.status.unpaid{background:#f8e5e3;color:#9b3530}.login-row{display:flex;gap:10px;margin:16px 0 20px}.login-row button{flex:1;background:var(--green);color:white;padding:13px 8px}.summary{background:#edf5e9;border-radius:14px;padding:17px}.summary-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.summary-card{background:#fff;border:1px solid #dce8d8;border-radius:12px;padding:14px;min-width:0}.summary-card small{display:block;color:var(--muted);margin-bottom:7px}.summary-card b{font-size:22px;color:var(--green2);overflow-wrap:anywhere}.summary-remaining{margin-top:12px;padding:14px;background:#fff;border-radius:12px}.big-number{font-size:27px;color:var(--green2);font-weight:700}.event{background:#f8f3e7;border-radius:14px;padding:18px}.record-tabs{display:flex;gap:8px}.record-tabs button{flex:1;background:#edf1eb;color:#526b59}.record-tabs button.active{background:var(--green);color:#fff}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.menu-card{border:1px solid var(--line);border-radius:12px;background:white;text-align:left;padding:14px;color:var(--ink)}.menu-card b{display:block;margin:7px 0}.menu-card small{color:var(--muted);font-weight:400}.socials{display:flex;gap:9px;flex-wrap:wrap}.socials a{color:var(--green2);text-decoration:none;background:#edf5e9;padding:9px 12px;border-radius:9px;font-size:13px}.footer{background:var(--green);color:#fff;text-align:center;padding:16px;font-size:13px}.muted{color:var(--muted);font-size:12px}.panel{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0}.panel h3{margin:0 0 12px;color:var(--green2)}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0;background:#fff}.primary{background:var(--green);color:#fff}.secondary{background:#edf1eb;color:var(--green2)}.danger{background:#f8e5e3;color:#9b3530}.action-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.notice{padding:11px;border-radius:9px;background:#fff6df;color:#775a1d;font-size:13px;margin:10px 0}.modal-backdrop{position:fixed;inset:0;background:#071b10a8;display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.modal{background:#fff;width:min(430px,100%);padding:22px;border-radius:16px}.modal h2{margin-top:0;color:var(--green2)}.modal input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin:6px 0 12px}.modal-actions{display:flex;gap:8px}.modal-actions button{flex:1}.admin-tools{background:#f7faf5}.small-btn{padding:6px 9px;font-size:11px}.empty{text-align:center;color:var(--muted);padding:20px}.file-label{display:inline-block;background:#edf1eb;color:var(--green2);padding:9px 12px;border-radius:9px;font-size:13px;cursor:pointer}
-@media(max-width:600px){.summary-card b{font-size:19px}.header{padding:13px}.brand h1{font-size:15px}.brand p{font-size:11px}.logo{width:48px;height:48px}.page{padding:14px}.section-title{font-size:17px}.balance strong{font-size:28px}.stat strong{font-size:20px}.form-grid{grid-template-columns:1fr}.login-row button{font-size:13px}.menu-grid{gap:8px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JHSR 04–07 Alumni Batch Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    .nav-link.active {
+      color: #fbbf24;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+    .finance-tab.active {
+      background-color: #0f172a;
+      color: #fbbf24;
+      border-color: #0f172a;
+    }
+    /* Custom scrollbar & smooth touch scrolling for tables */
+    .table-scroll {
+      -webkit-overflow-scrolling: touch;
+    }
+    .table-scroll::-webkit-scrollbar { height: 6px; }
+    .table-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 999px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+    /* Horizontal scrollable pill nav on mobile */
+    .mobile-pill-scroll {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-pill-scroll::-webkit-scrollbar { display: none; }
+  </style>
 </head>
-<body>
-<div class="shell">
-  <header class="header">
-    <img id="rpcLogo" class="logo" alt="RPC logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23f7e8b1'/%3E%3Ctext x='50' y='58' text-anchor='middle' font-size='31' font-family='Arial' font-weight='bold' fill='%23174f37'%3ERPC%3C/text%3E%3C/svg%3E">
-    <div class="brand"><h1>ROYAL PUJA COMMITTEE</h1><p id="eventHeading">GANESH PUJA 2026</p></div>
-    <button id="navButton" class="navbtn" type="button">☰ Menu</button>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4"></div>
+
+  <!-- Header / Top Navigation -->
+  <header class="sticky top-0 z-40 bg-navy-900 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#home" onclick="navigate('home'); return false;" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-extrabold text-sm shadow-md group-hover:scale-105 transition">
+            JHSR
+          </div>
+          <div class="leading-tight">
+            <div class="font-bold text-base sm:text-lg tracking-tight">JHSR <span class="text-gold-400">04–07</span></div>
+            <div class="text-[10px] text-slate-400 uppercase tracking-wider hidden sm:block">Alumni Batch Portal</div>
+          </div>
+        </a>
+        <!-- Right Controls: Home + Admin Login + Mobile Menu -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 sm:gap-2 bg-white/5 border border-white/10 rounded-xl p-1">
+            <button onclick="navigate('home')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition flex items-center gap-1.5 min-h-[34px]">
+              <i class="fa-solid fa-house text-gold-400"></i> <span class="hidden sm:inline">Home</span>
+            </button>
+            <div id="admin-controls" class="flex items-center gap-1.5 sm:gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition min-h-[40px] min-w-[40px] flex items-center justify-center" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Horizontal Scrollable Pill Navigation -->
+    <div class="xl:hidden border-t border-slate-800/80 bg-navy-950/60 px-3 py-2 flex items-center gap-1.5 overflow-x-auto mobile-pill-scroll">
+      <button onclick="navigate('home')" data-nav="home" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Home</button>
+      <button onclick="navigate('classmates')" data-nav="classmates" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Classmates</button>
+      <button onclick="navigate('teachers')" data-nav="teachers" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Teachers</button>
+      <button onclick="navigate('events')" data-nav="events" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Events</button>
+      <button onclick="navigate('finance')" data-nav="finance" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition flex items-center gap-1">
+        <i class="fa-solid fa-lock text-[10px] text-gold-400"></i> Finance
+      </button>
+      <button onclick="navigate('notices')" data-nav="notices" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Notices</button>
+      <button onclick="navigate('memories')" data-nav="memories" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Memories</button>
+      <button onclick="navigate('poll')" data-nav="poll" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Poll</button>
+      <button onclick="navigate('payment')" data-nav="payment" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Payment</button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-navy-950 border-t border-slate-800 px-4 py-3 space-y-1">
+      <button onclick="navigate('home'); toggleMobileMenu(false)" data-nav="home" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Home</button>
+      <button onclick="navigate('classmates'); toggleMobileMenu(false)" data-nav="classmates" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Classmates</button>
+      <button onclick="navigate('teachers'); toggleMobileMenu(false)" data-nav="teachers" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Teachers</button>
+      <button onclick="navigate('events'); toggleMobileMenu(false)" data-nav="events" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Reunion & Events</button>
+      <button onclick="navigate('finance'); toggleMobileMenu(false)" data-nav="finance" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 flex items-center gap-2">
+        <i class="fa-solid fa-lock text-xs text-gold-400"></i> Financial Details
+      </button>
+      <button onclick="navigate('notices'); toggleMobileMenu(false)" data-nav="notices" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Notice & Announcements</button>
+      <button onclick="navigate('memories'); toggleMobileMenu(false)" data-nav="memories" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Memories</button>
+      <button onclick="navigate('suggestions'); toggleMobileMenu(false)" data-nav="suggestions" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Suggestions</button>
+      <button onclick="navigate('poll'); toggleMobileMenu(false)" data-nav="poll" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Poll</button>
+      <button onclick="navigate('payment'); toggleMobileMenu(false)" data-nav="payment" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Payment Link</button>
+    </div>
   </header>
 
-  <main id="homePage" class="page">
-    <section class="section">
-      <h2 class="section-title">💰 Finance Overview</h2>
-      <div class="balance"><small>Remaining Balance</small><strong id="homeRemaining">₹0</strong><small>Total Collection − Total Expenses</small></div>
-      <div class="grid">
-        <div class="stat"><small>Total Collection</small><strong id="totalCollection">₹0</strong></div>
-        <div class="stat"><small>Total Expenses</small><strong id="totalExpenses">₹0</strong></div>
-        <div class="stat"><small>Member Collection</small><strong id="memberCollection">₹0</strong></div>
-        <div class="stat"><small>Ward Collection</small><strong id="wardCollection">₹0</strong></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">📺 Puja Live Streaming</h2>
-      <div id="liveArea" class="stream">No live streaming now<p>Live video will appear here when Admin adds a YouTube Live link.</p></div>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">📒 Collection &amp; Expense Register</h2>
-      <div class="tabs" id="registerTabs">
-        <button class="active" data-section="members">👥 Member</button>
-        <button data-section="wards">🏘️ Ward</button>
-        <button data-section="expenses">🧾 Expenses</button>
-      </div>
-      <div id="filterArea" class="filters">
-        <button class="active" data-filter="All">All</button><button class="paid" data-filter="Paid">Paid</button><button class="unpaid" data-filter="Unpaid">Unpaid</button>
-      </div>
-      <input id="tableSearch" class="search" placeholder="Search Members" aria-label="Search records">
-      <div class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"><tr><td class="empty">Loading records…</td></tr></tbody></table></div>
-    </section>
-  </main>
-
-  <main id="menuPage" class="page hidden">
-    <div class="login-row"><button type="button" id="adminLoginBtn">🔐 Admin Login</button><button type="button" id="deoLoginBtn">📝 DEO Login</button></div>
-    <section class="section">
-      <h2 class="section-title">📊 Collection Statistics</h2>
-      <div class="grid">
-        <div class="stat"><small>Total Members</small><strong id="statTotalMembers">0</strong></div>
-        <div class="stat"><small>Paid Members</small><strong id="statPaidMembers">0</strong></div>
-        <div class="stat"><small>Not Paid Members</small><strong id="statUnpaidMembers">0</strong></div>
-        <div class="stat"><small>Ward Persons Paid</small><strong id="statWardPaid">0</strong></div>
-      </div>
-    </section>
-    <section class="section">
-      <h2 class="section-title">💰 Balance Summary</h2>
-      <div class="summary">
-        <div class="summary-cards">
-          <div class="summary-card"><small>Previous Years Balance</small><b id="previousBalance">₹0</b></div>
-          <div class="summary-card"><small>This Year Balance</small><b id="totalBalance">₹0</b></div>
-        </div>
-        <div class="summary-remaining"><small style="color:#55765a">Total Balance Remaining</small><div class="big-number" id="totalRemaining">₹0</div></div>
-      </div>
-      <p class="muted">This Year Balance = Member Collection + Ward Collection − Expenses. Total Balance Remaining = Previous Years Balance + This Year Balance.</p>
-    </section>
-    <section class="section">
-      <h2 class="section-title">📅 Event Details &amp; Countdown</h2>
-      <div class="event"><b id="eventTitle">🙏 Ganesh Puja 2026</b><p id="eventDescription">Royal Puja Committee</p><div class="muted" id="eventDate">Event date will be announced.</div><div class="muted" id="eventPlace">Event place will be announced.</div><h3 id="countdown" style="color:#795d2a">Countdown</h3></div>
-    </section>
-    <section class="section">
-      <h2 class="section-title">📚 Previous Records</h2>
-      <div class="record-tabs"><button class="active" data-record="money">💵 Previous Years Money Kept By</button><button data-record="property">🏠 Property Kept By</button></div>
-      <div class="table-wrap" style="margin-top:10px"><table><thead id="previousHead"></thead><tbody id="previousBody"></tbody></table></div>
-    </section>
-    <section class="section">
-      <h2 class="section-title">📌 Other Menu Options</h2>
-      <div class="menu-grid">
-        <button class="menu-card" data-menu="pdf">📂<b>Previous Record PDF</b><small>View earlier records</small></button>
-        <button class="menu-card" data-menu="notifications">🔔<b>Notifications</b><small>Latest committee updates</small></button>
-        <button class="menu-card" data-menu="poll">📊<b>Poll</b><small>Vote and share opinions</small></button>
-        <button class="menu-card" data-menu="roles">📋<b>Roles &amp; Responsibility</b><small>Committee duties</small></button>
-        <button class="menu-card" data-menu="about">🏛️<b>About RPC</b><small>About our committee</small></button>
-        <button class="menu-card" data-menu="payment">💳<b>Payment Link</b><small>Donation payment details</small></button>
-      </div>
-      <div id="menuDetail" class="panel hidden"></div>
-    </section>
-    <section class="section">
-      <h2 class="section-title">🌐 Connect With Us</h2>
-      <div class="socials" id="socialLinks"><a href="#" target="_blank">📸 Instagram</a><a href="#" target="_blank">🧵 Threads</a><a href="#" target="_blank">▶️ YouTube</a><a href="mailto:">✉️ Mail</a></div>
-    </section>
-    <section id="rolePanel" class="panel admin-tools hidden">
-      <h3 id="roleHeading">Management</h3>
-      <div id="roleMessage" class="muted"></div>
-      <div id="entryFormArea"></div>
-      <div id="adminSettingsArea"></div>
-      <div class="action-row"><button id="logoutBtn" class="danger" type="button">Logout</button></div>
-    </section>
-  </main>
-  <footer class="footer">© 2026 Royal Puja Committee</footer>
-</div>
-
-<div id="loginModal" class="modal-backdrop hidden">
-  <div class="modal">
-    <h2 id="loginTitle">Admin Login</h2>
-    <p class="muted">Sign in with your authorized committee account.</p>
-    <form id="loginForm"><label class="muted" for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="username" required><label class="muted" for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required><div class="modal-actions"><button class="secondary" type="button" id="closeLogin">Cancel</button><button class="primary" type="submit">Login</button></div></form>
-    <p id="loginError" class="muted" role="alert"></p>
+  <!-- Admin Mode Banner -->
+  <div id="admin-banner" class="hidden bg-amber-100 border-b border-amber-300 text-amber-950 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    <i class="fa-solid fa-shield-halved mr-1.5 text-amber-700"></i>
+    <strong>Admin Mode Active</strong> — You can now Add, Edit, and Delete all batch records. Financial Details are automatically unlocked.
   </div>
-</div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getDatabase, ref, onValue, push, set, update, remove, get } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
-import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCY3a_V_3txub5ikSdQpuuKqV8CXTKugaE",
-  authDomain: "rpc-website-288aa.firebaseapp.com",
-  databaseURL: "https://rpc-website-288aa-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "rpc-website-288aa",
-  storageBucket: "rpc-website-288aa.firebasestorage.app",
-  messagingSenderId: "449931937112",
-  appId: "1:449931937112:web:975c9ab181901a4025d12d"
-};
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getDatabase(app), storage=getStorage(app);
-// A separate Firebase app creates DEO users without signing the Admin out.
-const deoApp=initializeApp(firebaseConfig,"deoAccountCreator"), deoAuth=getAuth(deoApp);
-// Primary Admin Firebase Authentication UID
-const ADMIN_UID="PkVOVGWffafIKfKCYHZFsvaR22y1";
-const $=id=>document.getElementById(id), money=n=>"₹"+Number(n||0).toLocaleString("en-IN"), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let currentUser=null, role=null, loginRole="admin", activeSection="members", activeFilter="All", activeRecord="money";
-let data={members:{},memberList:{},wards:{},expenses:{},previousMoney:{},properties:{},settings:{},roles:{},notifications:[]};
-const paths=["members","memberList","wards","expenses","previousMoney","properties","settings","roles"];
-function values(obj){return Object.entries(obj||{}).map(([id,v])=>({id,...v}));}
-function sum(list){return list.reduce((a,x)=>a+Number(x.amount||0),0);}
-function paid(x){return String(x.status||"").toLowerCase()==="paid";}
-function setPage(page){$("homePage").classList.toggle("hidden",page!=="home");$("menuPage").classList.toggle("hidden",page!=="menu");$("navButton").textContent=page==="home"?"☰ Menu":"⌂ Home";$("navButton").dataset.page=page==="home"?"menu":"home";window.scrollTo({top:0,behavior:"smooth"});}
-$("navButton").addEventListener("click",()=>setPage($("navButton").dataset.page));
-function memberRegisterRows(){
- const payments=values(data.members), list=values(data.memberList);
- return list.map(m=>{const payment=payments.find(p=>p.memberId===m.id || String(p.name||'').toLowerCase()===String(m.name||'').toLowerCase());return {id:payment?.id||m.id,memberId:m.id,name:m.name,amount:payment?.amount||0,paymentDate:payment?.paymentDate||"—",paymentMode:payment?.paymentMode||"—",status:payment?"Paid":"Unpaid",hasPayment:!!payment};});
-}
-function render(){
- const members=values(data.members), memberStatusRows=memberRegisterRows(), wards=values(data.wards), expenses=values(data.expenses);
- // Count only recorded/paid collections; expenses include every expense record.
- const memberCollection=sum(members.filter(paid));
- const wardCollection=sum(wards.filter(paid));
- const totalExpenses=sum(expenses);
- const totalCollection=memberCollection+wardCollection;
- const thisYearBalance=memberCollection+wardCollection-totalExpenses;
- // Previous Years Money Kept By records store the amount in the `amount` field.
- const previousYearsBalance=sum(values(data.previousMoney));
- const totalBalanceRemaining=previousYearsBalance+thisYearBalance;
- $("homeRemaining").textContent=money(thisYearBalance);$("totalCollection").textContent=money(totalCollection);$("totalExpenses").textContent=money(totalExpenses);$("memberCollection").textContent=money(memberCollection);$("wardCollection").textContent=money(wardCollection);
- $("statTotalMembers").textContent=memberStatusRows.length;$("statPaidMembers").textContent=memberStatusRows.filter(x=>x.hasPayment).length;$("statUnpaidMembers").textContent=memberStatusRows.filter(x=>!x.hasPayment).length;$("statWardPaid").textContent=wards.filter(paid).length;
- $("previousBalance").textContent=money(previousYearsBalance);$("totalBalance").textContent=money(thisYearBalance);$("totalRemaining").textContent=money(totalBalanceRemaining);
- renderRegister();renderPrevious();renderSettings();
-}
-function renderRegister(){
- const config={
- members:{title:["SI No.","Member Name","Amount","Payment Date","Payment Mode","Status"],rows:memberRegisterRows(),name:"name"},
- wards:{title:["SI No.","Person Name","Amount","Payment Date","Status"],rows:values(data.wards),name:"name"},
- expenses:{title:["SI No.","Item","Quantity","Price","Purchase Date"],rows:values(data.expenses),name:"item"}
- }[activeSection];
- $("filterArea").classList.toggle("hidden",activeSection==="expenses");
- $("tableSearch").placeholder=activeSection==="members"?"Search Members":activeSection==="wards"?"Search Persons":"Search Expenses";
- $("tableHead").innerHTML="<tr>"+config.title.map(x=>`<th>${x}</th>`).join("")+"</tr>";
- let sourceRows=(activeSection==="members"||activeSection==="wards")?config.rows.slice().sort((a,b)=>String(a.name||"").localeCompare(String(b.name||""),undefined,{sensitivity:"base"})):config.rows;
- let rows=sourceRows.filter(x=>(activeSection==="expenses"||activeFilter==="All"||(activeFilter==="Paid"?paid(x):!paid(x)))&&String(x[config.name]||"").toLowerCase().includes($("tableSearch").value.toLowerCase()));
- if(!rows.length){$("tableBody").innerHTML=`<tr><td colspan="${config.title.length}" class="empty">No records found.</td></tr>`;return;}
- $("tableBody").innerHTML=rows.map((x,i)=>{
- let cols=activeSection==="members"?[i+1,esc(x.name),x.hasPayment?money(x.amount):"—",x.paymentDate||"—",x.paymentMode||"—",status(x.status)]:
- activeSection==="wards"?[i+1,x.name,money(x.amount),x.paymentDate||"—",status(x.status)]:
- [i+1,esc(x.item),esc(x.quantity||"—"),money(x.amount),esc(x.purchaseDate||"—")];
- return "<tr>"+cols.map(c=>`<td>${c}</td>`).join("")+"</tr>";
- }).join("");
-}
-function status(s){return `<span class="status ${String(s).toLowerCase()==="paid"?"":"unpaid"}">${esc(s||"Unpaid")}</span>`;}
-$("registerTabs").addEventListener("click",e=>{const b=e.target.closest("button[data-section]");if(!b)return;activeSection=b.dataset.section;activeFilter="All";$("registerTabs").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));$("filterArea").querySelectorAll("button").forEach((x,i)=>x.classList.toggle("active",i===0));renderRegister();});
-$("filterArea").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;activeFilter=b.dataset.filter;$("filterArea").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));renderRegister();});
-$("tableSearch").addEventListener("input",renderRegister);
-function renderPrevious(){
- const canManage=role==="admin";
- if(activeRecord==="money"){
-  $("previousHead").innerHTML=`<tr><th>Sl No.</th><th>Person Name</th><th>Amount Kept</th>${canManage?"<th>Actions</th>":""}</tr>`;
-  let rows=values(data.previousMoney);
-  $("previousBody").innerHTML=rows.length?rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${money(x.amount)}</td>${canManage?`<td><button class="small-btn secondary" data-prev-edit="${esc(x.id)}">Edit</button> <button class="small-btn danger" data-prev-delete="${esc(x.id)}">Delete</button></td>`:""}</tr>`).join(""):`<tr><td colspan="${canManage?4:3}" class="empty">No previous balance records.</td></tr>`;
- } else {
-  $("previousHead").innerHTML=`<tr><th>Sl No.</th><th>Person Name</th><th>Property Name</th><th>Quantity</th>${canManage?"<th>Actions</th>":""}</tr>`;
-  let rows=values(data.properties);
-  $("previousBody").innerHTML=rows.length?rows.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td>${esc(x.propertyName)}</td><td>${esc(x.quantity)}</td>${canManage?`<td><button class="small-btn secondary" data-prop-edit="${esc(x.id)}">Edit</button> <button class="small-btn danger" data-prop-delete="${esc(x.id)}">Delete</button></td>`:""}</tr>`).join(""):`<tr><td colspan="${canManage?5:4}" class="empty">No property records.</td></tr>`;
- }
-}
-$("previousBody").addEventListener("click",async e=>{
- const editMoney=e.target.closest("[data-prev-edit]"),delMoney=e.target.closest("[data-prev-delete]"),editProp=e.target.closest("[data-prop-edit]"),delProp=e.target.closest("[data-prop-delete]");
- if(role!=="admin")return;
- try{
-  if(delMoney||delProp){const b=delMoney||delProp, type=delMoney?"previousMoney":"properties", id=b.dataset.prevDelete||b.dataset.propDelete;if(confirm("Permanently delete this record?")){await remove(ref(db,type+"/"+id));alert("Record deleted.");}}
-  if(editMoney||editProp){const b=editMoney||editProp,type=editMoney?"previousMoney":"properties",id=editMoney?b.dataset.prevEdit:b.dataset.propEdit, snap=await get(ref(db,type+"/"+id));if(!snap.exists()){alert("Record not found. Refresh and try again.");return;}const old=snap.val(),updated={...old};
-   const name=prompt("Person Name",old.name||"");if(name===null)return;if(!name.trim()){alert("Person name is required.");return;}updated.name=name.trim();
-   if(type==="previousMoney"){const amount=prompt("Amount Kept (₹)",old.amount??"");if(amount===null)return;if(amount.trim()===""||!Number.isFinite(Number(amount))||Number(amount)<0){alert("Enter a valid amount.");return;}updated.amount=Number(amount);}
-   else{const propertyName=prompt("Property Name",old.propertyName||"");if(propertyName===null)return;if(!propertyName.trim()){alert("Property name is required.");return;}const quantity=prompt("Quantity",old.quantity||"");if(quantity===null)return;updated.propertyName=propertyName.trim();updated.quantity=quantity.trim();}
-   await update(ref(db,type+"/"+id),updated);alert("Record updated successfully.");
-  }
- }catch(err){alert("Could not complete action: "+err.message);}
-});
-document.querySelector(".record-tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-record]");if(!b)return;activeRecord=b.dataset.record;document.querySelectorAll("[data-record]").forEach(x=>x.classList.toggle("active",x===b));renderPrevious();});
-function renderSettings(){
- const s=data.settings||{};if(s.logoUrl)$("rpcLogo").src=s.logoUrl;
- if(s.youtubeUrl){const id=extractYoutubeId(s.youtubeUrl);$("liveArea").innerHTML=id?`<div style="color:#ff7770;font-weight:bold;margin-bottom:10px">🔴 Live Streaming Online Now</div><iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}" allowfullscreen title="Puja live stream"></iframe>`:'No live streaming now';}
- $("eventHeading").textContent=(s.eventTitle||"Ganesh Puja 2026").replace(/^🙏\s*/,"").toUpperCase();$("eventTitle").textContent=s.eventTitle||"🙏 Ganesh Puja 2026";$("eventDescription").textContent=s.eventDescription||"Royal Puja Committee";$("eventDate").textContent=s.eventDate?new Date(s.eventDate+"T00:00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"Event date will be announced.";$("eventPlace").textContent=s.eventPlace?"📍 "+s.eventPlace:"Event place will be announced.";
- const social=[["📸 Instagram",s.instagram],["🧵 Threads",s.threads],["▶️ YouTube",s.youtube],["✉️ Mail",s.email?s.email.startsWith("mailto:")?s.email:"mailto:"+s.email:""]];
- $("socialLinks").innerHTML=social.filter(x=>x[1]).map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${x[0]}</a>`).join("")||'<span class="muted">Social links will be added by Admin.</span>';
- const pdf=s.previousPdfUrl;const pdfButton=document.querySelector('[data-menu="pdf"]');if(pdfButton)pdfButton.dataset.url=pdf||"";
-}
-function extractYoutubeId(url){try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1);if(u.searchParams.get("v"))return u.searchParams.get("v");const m=u.pathname.match(/\/(embed|live|shorts)\/([^/?]+)/);return m?m[2]:null;}catch{return null;}}
-function updateCountdown(){
- const date=data.settings?.eventDate;
- if(!date){$("countdown").textContent="Countdown date not set";return;}
- const target=new Date(date+"T00:00:00").getTime(), diff=target-Date.now();
- if(diff<=0){$("countdown").textContent="🎉 Event day has arrived!";return;}
- const days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000),secs=Math.floor(diff%60000/1000);
- $("countdown").textContent=`${days} Days · ${hours} Hours · ${mins} Minutes · ${secs} Seconds`;
-}
-setInterval(updateCountdown,1000);
-function showLogin(which){loginRole=which;$("loginTitle").textContent=which==="admin"?"Admin Login":"DEO Login";$("loginError").textContent="";$("loginModal").classList.remove("hidden");}
-$("adminLoginBtn").onclick=()=>showLogin("admin");$("deoLoginBtn").onclick=()=>showLogin("deo");$("closeLogin").onclick=()=>$("loginModal").classList.add("hidden");
-$("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginError").textContent="Signing in…";try{const cred=await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);const rs=await get(ref(db,"roles/"+cred.user.uid));const actual=cred.user.uid===ADMIN_UID?"admin":(rs.exists()?rs.val().role:null);if(actual!==loginRole){await signOut(auth);throw new Error("This account is not authorized for "+loginRole.toUpperCase()+" login.");}$("loginModal").classList.add("hidden");}catch(err){$("loginError").textContent=err.message;}});
-onAuthStateChanged(auth,async user=>{
- currentUser=user;role=null;
- if(!user){$("rolePanel").classList.add("hidden");return;}
- try{const snap=await get(ref(db,"roles/"+user.uid));role=snap.exists()?snap.val().role:null;}catch(e){console.error("Could not read user role:",e);}
- if(user.uid===ADMIN_UID) role="admin";
- // Recognize the designated Admin UID. The Realtime Database rules must still protect write access.
- if(!["admin","deo"].includes(role)){alert("This account has no RPC Admin/DEO role. Contact the website Admin.");await signOut(auth);return;}
- $("rolePanel").classList.remove("hidden");$("roleHeading").textContent=role==="admin"?"🔐 Admin Management":"📝 DEO Data Entry";$("roleMessage").textContent=role==="admin"?"Admin access: manage member list, records, website settings and DEO accounts.":"DEO access: enter member payments and edit saved member payments. Website settings, member list and DEO accounts are Admin-managed.";
- renderRoleTools();
-});
-$("logoutBtn").onclick=()=>signOut(auth);
-function renderRoleTools(){
- $("entryFormArea").innerHTML=`<div class="panel"><h3>${role==="admin"?"Add / Manage Records":"DEO Data Entry"}</h3>${role==="deo"?"<p class=\"muted\">Each member can have one payment record. After saving, that member disappears from the unpaid dropdown. You can edit saved member payments below.</p>":""}<div class="field"><label>Record Type</label><select id="entryType"><option value="members">Member Collection</option><option value="wards">Ward Collection</option><option value="expenses">Expenses</option><option value="previousMoney">Previous Years Money Kept By</option><option value="properties">Property Kept By</option></select></div><div id="entryFields" class="form-grid" style="margin-top:10px"></div><div class="action-row"><button class="primary" id="saveEntry" type="button">Save Record</button></div><div id="entryFeedback" class="muted"></div></div><div id="manageExisting"></div>`;
- $("entryType").addEventListener("change",renderEntryFields);renderEntryFields();
- if(role==="admin")renderAdminSettings();
-}
-function memberOptions(selected=""){
- const payments=values(data.members);
- const list=values(data.memberList).filter(m=>!payments.some(p=>p.memberId===m.id || String(p.name||"").toLowerCase()===String(m.name||"").toLowerCase())).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
- return '<option value="">Select an unpaid member</option>'+list.map(x=>`<option value="${esc(x.id)}" ${x.id===selected?"selected":""}>${esc(x.name)}</option>`).join("");
-}
-function memberNameOptions(selected=""){
- const list=values(data.memberList).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
- return '<option value="">Select member</option>'+list.map(x=>`<option value="${esc(x.name)}" ${x.name===selected?"selected":""}>${esc(x.name)}</option>`).join("");
-}
-function renderEntryFields(){
- const type=$("entryType").value;
- let defs;
- if(type==="members") defs=[["name","Select Unpaid Member","member"],["amount","Amount (₹)","number"],["paymentDate","Payment Date","date"],["paymentMode","Payment Mode","select"]];
- else if(type==="wards") defs=[["name","Person Name","text"],["amount","Amount (₹)","number"],["paymentDate","Payment Date","date"],["paymentMode","Payment Mode","select"],["status","Status","select"]];
- else if(type==="expenses") defs=[["item","Item","text"],["quantity","Quantity","text"],["amount","Price (₹)","number"],["purchaseDate","Purchase Date","date"]];
- else if(type==="previousMoney") defs=[["name","Select Member","memberName"],["amount","Amount Kept (₹)","number"]];
- else defs=[["name","Person Name","text"],["propertyName","Property Name","text"],["quantity","Quantity","text"]];
- $("entryFields").innerHTML=defs.map(([id,label,t])=>`<div class="field"><label>${label}</label>${t==="member"?`<select id="f_${id}" required>${memberOptions()}</select>`:t==="memberName"?`<select id="f_${id}" required>${memberNameOptions()}</select>`:t==="select"?`<select id="f_${id}">${(id==="status"?["Paid","Unpaid"]:["Cash","UPI","Bank Transfer","Other"]).map(x=>`<option>${x}</option>`).join("")}</select>`:`<input id="f_${id}" type="${t}" ${t==="number"?'min="0" step="0.01"':""} ${id==="name"||id==="item"?"required":""}>`}</div>`).join("");
- $("saveEntry").onclick=saveEntry;
- if(role==="admin" || (role==="deo" && type==="members"))renderManageExisting(type);
-}
-async function saveEntry(){
- const type=$("entryType").value, fields=[...$("entryFields").querySelectorAll("input,select")], obj={};
- fields.forEach(f=>{const key=f.id.slice(2);obj[key]=f.type==="number"?Number(f.value||0):f.value.trim();});
- if(type==="members"){
-  const memberId=obj.name, member= data.memberList?.[memberId];
-  if(!memberId || !member){$("entryFeedback").textContent="Please select an unpaid member from the list.";return;}
-  if(!Number.isFinite(obj.amount)||obj.amount<=0){$("entryFeedback").textContent="Enter a payment amount greater than zero.";return;}
-  const duplicate=values(data.members).find(p=>p.memberId===memberId || String(p.name||"").toLowerCase()===String(member.name||"").toLowerCase());
-  if(duplicate){$("entryFeedback").textContent="This member's payment is already recorded. Edit the existing payment below.";return;}
-  obj.memberId=memberId;obj.name=member.name;obj.status="Paid";
- } else {
-  if((["previousMoney","wards","properties"].includes(type)&&!obj.name)||(type==="expenses"&&!obj.item)){ $("entryFeedback").textContent="Please complete the required name or item field.";return; }
-  if(type==="previousMoney"&&!values(data.memberList).some(m=>m.name===obj.name)){ $("entryFeedback").textContent="Please select a member from the Admin-maintained list.";return; }
- }
- obj.createdAt=Date.now();obj.createdBy=currentUser.uid;
- try{
-  if(type==="members") await set(ref(db,"members/"+obj.memberId),obj);
-  else await set(push(ref(db,type)),obj);
-  $("entryFeedback").textContent="Record saved successfully.";
-  fields.forEach(f=>{if(f.tagName==="INPUT")f.value="";else if(f.id==="f_name")f.value="";});
-  if(type==="members")renderEntryFields();
- } catch(e){$("entryFeedback").textContent="Could not save: "+e.message;}
-}
-function renderManageExisting(type){
- const rows=values(data[type]), canEdit=role==="admin" || (role==="deo" && type==="members");
- if(!canEdit){$("manageExisting").innerHTML="";return;}
- $("manageExisting").innerHTML=`<div class="panel"><h3>Existing ${esc(type)} Records</h3>${rows.length?rows.map(x=>`<div class="summary-row"><span>${esc(x.name||x.item||"Record")} · ${money(x.amount)}${x.paymentDate?" · "+esc(x.paymentDate):""}</span><span><button class="small-btn secondary" data-edit="${esc(x.id)}">Edit</button> ${role==="admin"?`<button class="small-btn danger" data-delete="${esc(x.id)}">Delete</button>`:""}</span></div>`).join(""):'<p class="muted">No records yet.</p>'}</div>`;
- $("manageExisting").querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(role!=="admin")return;if(confirm("Delete this record?"))await remove(ref(db,type+"/"+b.dataset.delete));});
- $("manageExisting").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editRecord(type,b.dataset.edit));
-}
-async function editRecord(type,id){
- if(role!=="admin" && !(role==="deo" && type==="members"))return;
- const snap=await get(ref(db,type+"/"+id));if(!snap.exists())return;const old=snap.val();
- if(type==="members"){
-  const amount=prompt("Payment Amount (₹)",old.amount??"");if(amount===null)return;if(amount.trim()===""||!Number.isFinite(Number(amount))||Number(amount)<=0){alert("Enter a valid payment amount greater than zero.");return;}
-  const paymentDate=prompt("Payment Date (YYYY-MM-DD)",old.paymentDate||"");if(paymentDate===null)return;
-  const paymentMode=prompt("Payment Mode (Cash / UPI / Bank Transfer / Other)",old.paymentMode||"Cash");if(paymentMode===null)return;
-  try{await update(ref(db,"members/"+id),{amount:Number(amount),paymentDate:paymentDate.trim(),paymentMode:paymentMode.trim(),status:"Paid",updatedAt:Date.now(),updatedBy:currentUser.uid});alert("Member payment updated successfully.");}catch(e){alert("Could not update payment: "+e.message);}return;
- }
- if(role!=="admin")return;
- const keys=Object.keys(old).filter(k=>!["createdAt","createdBy"].includes(k));const updated={...old};for(const k of keys){const v=prompt("Update "+k,old[k]??"");if(v===null)return;updated[k]=k==="amount"?Number(v):v;}
- await update(ref(db,type+"/"+id),updated);alert("Record updated.");
-}
-function renderAdminSettings(){
- const s=data.settings||{};
- $("adminSettingsArea").innerHTML=`<div class="panel"><h3>👥 Manage Member List</h3><p class="muted">Add committee members here. DEOs select names from this list in Member Collection and Previous Years Money Kept By.</p><div class="form-grid"><div class="field"><label>Member Name</label><input id="newMemberName" type="text" placeholder="Enter member name"></div></div><div class="action-row"><button id="addMemberName" class="primary" type="button">Add Member</button></div><div id="memberListFeedback" class="muted"></div><div id="memberListItems"></div></div><div class="panel"><h3>⚙️ Website Settings</h3><div class="form-grid">
- ${settingField("eventTitle","Event Title",s.eventTitle||"Ganesh Puja 2026")}
- ${settingField("eventDescription","Event Description",s.eventDescription||"Royal Puja Committee")}
- ${settingField("eventDate","Event Date",s.eventDate||"","date")}
- ${settingField("eventPlace","Event Place",s.eventPlace||"")}
- ${settingField("youtubeUrl","YouTube Live URL",s.youtubeUrl||"")}
- ${settingField("instagram","Instagram URL",s.instagram||"")}
- ${settingField("threads","Threads URL",s.threads||"")}
- ${settingField("youtube","YouTube Channel URL",s.youtube||"")}
- ${settingField("email","Committee Email",s.email||"")}
- ${settingField("previousPdfUrl","Previous Record PDF URL",s.previousPdfUrl||"")}
- ${settingField("paymentUrl","Payment URL (optional)",s.paymentUrl||"")}
- </div><div class="action-row"><button id="saveSettings" class="primary">Save Website Settings</button><label class="file-label">Upload RPC Logo<input id="logoUpload" type="file" accept="image/*" hidden></label></div><div id="settingsFeedback" class="muted"></div></div>
- <div class="panel"><h3>👤 Manage DEO Accounts</h3><p class="muted">Create a DEO login with an email address and password. Admin stays signed in. You can send password-reset emails and revoke website access below.</p><div class="form-grid"><div class="field"><label>DEO Email Address</label><input id="deoNewEmail" type="email" autocomplete="off" placeholder="deo@example.com" required></div><div class="field"><label>Temporary Password (minimum 6 characters)</label><input id="deoNewPassword" type="password" autocomplete="new-password" minlength="6" placeholder="Enter password" required></div></div><div class="action-row"><button id="createDeo" class="primary" type="button">Create DEO Account</button></div><div id="roleFeedback" class="muted"></div><div id="deoAccountList"></div></div>`;
- renderAdminMemberList();
- $("addMemberName").onclick=async()=>{const name=$("newMemberName").value.trim();if(!name){$("memberListFeedback").textContent="Enter a member name.";return;}const exists=values(data.memberList).some(x=>x.name.toLowerCase()===name.toLowerCase());if(exists){$("memberListFeedback").textContent="This member is already in the list.";return;}try{await set(push(ref(db,"memberList")),{name,createdAt:Date.now()});$("newMemberName").value="";$("memberListFeedback").textContent="Member added."; renderAdminMemberList(); }catch(e){$("memberListFeedback").textContent="Could not add member: "+e.message+". Check that you are logged in as Admin and that Firebase Rules allow Admin writes to /memberList."; }};
- $("saveSettings").onclick=async()=>{const obj={};$("adminSettingsArea").querySelectorAll("[data-setting]").forEach(i=>obj[i.dataset.setting]=i.value.trim());try{await update(ref(db,"settings"),obj);$("settingsFeedback").textContent="Settings saved.";}catch(e){$("settingsFeedback").textContent=e.message;}};
- $("logoUpload").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const r=storageRef(storage,"rpc/logo-"+Date.now()+"-"+file.name);await uploadBytes(r,file);const url=await getDownloadURL(r);await update(ref(db,"settings"),{logoUrl:url});$("settingsFeedback").textContent="Logo uploaded.";}catch(err){$("settingsFeedback").textContent="Logo upload failed: "+err.message;}};
- $("createDeo").onclick=async()=>{const email=$("deoNewEmail").value.trim().toLowerCase(),password=$("deoNewPassword").value;if(!email||password.length<6){$("roleFeedback").textContent="Enter a valid email and a password of at least 6 characters.";return;}$("createDeo").disabled=true;$("roleFeedback").textContent="Creating account…";let credential;try{credential=await createUserWithEmailAndPassword(deoAuth,email,password);await set(ref(db,"roles/"+credential.user.uid),{role:"deo",email,createdAt:Date.now()});await signOut(deoAuth);$("deoNewPassword").value="";$("roleFeedback").textContent="DEO account created successfully. Share the email and password securely with the DEO.";renderDeoAccounts();}catch(e){if(credential?.user){try{await signOut(deoAuth);}catch{}}$("roleFeedback").textContent="Could not create DEO account: "+e.message;}finally{$("createDeo").disabled=false;}};
- renderDeoAccounts();
-}
-function renderAdminMemberList(){
- const list=$("memberListItems");if(!list)return;
- const members=values(data.memberList).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
- list.innerHTML=members.length?'<h4>Added Members</h4>'+members.map(x=>`<div class="summary-row" style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)"><span>${esc(x.name)}</span><button class="small-btn danger" data-remove-member="${esc(x.id)}" type="button">Remove</button></div>`).join(""):'<p class="muted">No members added yet.</p>';
- list.querySelectorAll("[data-remove-member]").forEach(b=>b.onclick=async()=>{if(!confirm("Remove this name from the member dropdown? Existing records will remain."))return;try{await remove(ref(db,"memberList/"+b.dataset.removeMember));renderAdminMemberList();}catch(e){$("memberListFeedback").textContent="Could not remove member: "+e.message;}});
-}
-function renderDeoAccounts(){
- const list=$("deoAccountList");if(!list)return;
- const deos=values(data.roles).filter(x=>x.role==="deo");
- list.innerHTML='<h4>Current DEO Accounts</h4>'+
- (deos.length?deos.map(x=>`<div class="panel" style="margin:8px 0;padding:10px"><div style="font-weight:600;overflow-wrap:anywhere">${esc(x.email||"Email not saved")}</div><div class="muted">UID: ${esc(x.id)}</div><div class="action-row"><button class="small-btn secondary" data-reset-deo="${esc(x.email||"")}" type="button" ${x.email?"":"disabled"}>Send Password Reset</button><button class="small-btn danger" data-revoke-deo="${esc(x.id)}" type="button">Remove Website Access</button></div></div>`).join(""):'<p class="muted">No DEO accounts found in /roles. Create a DEO account above; older accounts need an email saved in their role record to display it here.</p>')+
- '<p class="muted">Password changes are made through a Firebase password-reset email. Remove Website Access revokes RPC website access. Permanent deletion of a Firebase Authentication account requires a trusted Admin SDK backend or Firebase Console → Authentication → Users.</p>';
- list.querySelectorAll('[data-reset-deo]').forEach(b=>b.onclick=async()=>{
-   const email=b.dataset.resetDeo;if(!email)return;
-   if(!confirm("Send a password-reset email to "+email+"?"))return;
-   try{await sendPasswordResetEmail(auth,email);$("roleFeedback").textContent="Password-reset email sent to "+email+"."; }
-   catch(e){$("roleFeedback").textContent="Could not send reset email: "+e.message;}
- });
- list.querySelectorAll('[data-revoke-deo]').forEach(b=>b.onclick=async()=>{
-   if(!confirm("Remove this DEO's RPC website access? This does not permanently delete the Firebase Authentication account."))return;
-   try{await remove(ref(db,'roles/'+b.dataset.revokeDeo));$("roleFeedback").textContent='DEO website access removed.';renderDeoAccounts();}
-   catch(e){$("roleFeedback").textContent='Could not remove access: '+e.message;}
- });
-}
+    <!-- ==================== 1. HOME ==================== -->
+    <section id="sec-home" class="app-section space-y-8">
+      <!-- Hero -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-indigo-950 text-white p-6 sm:p-10 lg:p-14 shadow-xl">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-gold-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-4">
+            <i class="fa-solid fa-graduation-cap"></i> Official Alumni Portal
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Welcome to the <span class="text-gold-400">JHSR 04–07</span> Batch Family
+          </h1>
+          <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Reconnect with classmates and beloved teachers, relive timeless memories, stay updated on reunions and notices, and transparently track our batch monthly collection starting January 2027.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button onclick="navigate('finance')" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-wallet"></i> Financial Details
+            </button>
+            <button onclick="navigate('events')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-calendar-days"></i> Reunion & Events
+            </button>
+            <button onclick="navigate('payment')" class="px-5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 font-semibold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-qrcode"></i> Pay Monthly (₹100)
+            </button>
+          </div>
+        </div>
+      </div>
 
-function settingField(key,label,value,type="text"){return `<div class="field"><label>${label}</label><input data-setting="${key}" type="${type}" value="${esc(value)}"></div>`;}
-function renderRoleToolsRefresh(){if(role==="admin")renderManageExisting($("entryType").value);}
-$("menuPage").addEventListener("click",e=>{
- const b=e.target.closest("[data-menu]");if(!b)return;const key=b.dataset.menu,detail=$("menuDetail");detail.classList.remove("hidden");
- const s=data.settings||{};
- const content={pdf:s.previousPdfUrl?`<a href="${esc(s.previousPdfUrl)}" target="_blank" rel="noopener">Open Previous Record PDF</a>`:"Previous Record PDF will be added by Admin.",payment:s.paymentUrl?`<a href="${esc(s.paymentUrl)}" target="_blank" rel="noopener">Open Payment Link</a>`:"Pay via QR code shared in Whatsapp RPC group",notifications:"Committee notifications will be displayed here.",poll:"Poll details will be displayed here.",roles:"Committee roles and responsibilities will be displayed here.",about:"Royal Puja Committee — Ganesh Puja 2026."};
- detail.innerHTML=`<b>${b.querySelector("b").textContent}</b><p>${content[key]}</p>`;
-});
-function subscribe(){
- paths.forEach(path=>onValue(ref(db,path),snap=>{data[path]=snap.val()||{};render();if(role==="admin"&&$("entryType")){renderRoleToolsRefresh();renderAdminMemberList();}else if(role==="deo"&&$("entryType"))renderEntryFields();},err=>console.error("Database read error:",path,err)));
-}
-subscribe();render();setPage("home");
-</script>
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="home-stats">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Quick Navigation Grid -->
+      <div>
+        <h2 class="text-lg font-bold text-navy-900 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-compass text-gold-600"></i> Explore Portal
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <button onclick="navigate('classmates')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Classmates</h3>
+            <p class="text-xs text-slate-500 mt-1">Browse the JHSR 04–07 batch directory, locations, and contact info.</p>
+          </button>
+          <button onclick="navigate('teachers')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Teachers</h3>
+            <p class="text-xs text-slate-500 mt-1">Honoring the mentors who guided and shaped our 04–07 journey.</p>
+          </button>
+          <button onclick="navigate('finance')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Financial Details</h3>
+            <p class="text-xs text-slate-500 mt-1">Password-protected reunion accounts, monthly collection & past PDFs.</p>
+          </button>
+          <button onclick="navigate('notices')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Notice & Announcements</h3>
+            <p class="text-xs text-slate-500 mt-1">Latest updates, meeting schedules, and official batch notices.</p>
+          </button>
+          <button onclick="navigate('memories')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-images"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Memories</h3>
+            <p class="text-xs text-slate-500 mt-1">Photo gallery of school days, reunions, and unforgettable moments.</p>
+          </button>
+          <button onclick="navigate('poll')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-square-poll-vertical"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Poll & Suggestions</h3>
+            <p class="text-xs text-slate-500 mt-1">Vote on upcoming reunion dates, venues, and share your ideas.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CLASSMATES ==================== -->
+    <section id="sec-classmates" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Classmates Directory</h2>
+          <p class="text-sm text-slate-500">JHSR 04–07 Batch Members</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="text" id="classmates-search" oninput="renderClassmates()" placeholder="Search classmate..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 bg-white w-full sm:w-56" />
+          <button onclick="openMemberModal('classmate')" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition">
+            <i class="fa-solid fa-plus"></i> Add Classmate
+          </button>
+        </div>
+      </div>
+      <div id="classmates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- ==================== 3. TEACHERS ==================== -->
+    <section id="sec-teachers" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Respected Teachers</h2>
+          <p class="text-sm text-slate-500">Our guiding lights from 2004 to 2007</p>
+        </div>
+        <button onclick="openMemberModal('teacher')" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition w-fit">
+          <i class="fa-solid fa-plus"></i> Add Teacher
+        </button>
+      </div>
+      <div id="teachers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== 4. REUNION & EVENTS ==================== -->
+    <section id="sec-events" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Reunion & Events</h2>
+          <p class="text-sm text-slate-500">Upcoming gatherings and past celebrations</p>
+        </div>
+        <button onclick="openEventModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition w-fit">
+          <i class="fa-solid fa-plus"></i> Add Event
+        </button>
+      </div>
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ==================== 5. FINANCIAL DETAILS (PROTECTED) ==================== -->
+    <section id="sec-finance" class="app-section hidden space-y-6">
+      <!-- Viewer Password Gate -->
+      <div id="finance-gate" class="max-w-md mx-auto my-8 bg-white rounded-3xl border border-slate-200 shadow-lg p-8 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-4 shadow-md">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h2 class="text-xl font-bold text-navy-900">Financial Details Protected</h2>
+        <p class="text-sm text-slate-500 mt-2">Enter the viewer password to inspect Reunion Details, Monthly Collection (Jan 2027 onwards), and Previous Year Reunion PDFs.</p>
+        <form onsubmit="unlockFinance(event)" class="mt-6 space-y-3 text-left">
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Viewer Password</label>
+          <input type="password" id="finance-password-input" placeholder="Enter viewer password" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          <p id="finance-gate-error" class="hidden text-xs text-rose-600 font-medium"></p>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition shadow">
+            <i class="fa-solid fa-lock-open mr-1.5"></i> Unlock Financial Details
+          </button>
+        </form>
+        <p class="text-[11px] text-slate-400 mt-4">Members: use the batch viewer password <code class="bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">Viewer0407</code> (or Admin login).</p>
+      </div>
+
+      <!-- Unlocked Financial Dashboard -->
+      <div id="finance-content" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-navy-900 flex items-center gap-2">
+              <i class="fa-solid fa-file-invoice-dollar text-gold-600"></i> Financial Details
+            </h2>
+            <p class="text-sm text-slate-500">Transparent accounts for JHSR 04–07 • Monthly Collection begins January 2027</p>
+          </div>
+          <button onclick="lockFinance()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1.5 w-fit transition">
+            <i class="fa-solid fa-lock"></i> Lock View
+          </button>
+        </div>
+
+        <!-- Sub-tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button onclick="switchFinanceTab('monthly')" data-ftab="monthly" class="finance-tab active px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold transition">
+            <i class="fa-solid fa-calendar-check mr-1.5"></i> Monthly Collection (Jan 2027+)
+          </button>
+          <button onclick="switchFinanceTab('reunion')" data-ftab="reunion" class="finance-tab px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold transition">
+            <i class="fa-solid fa-champagne-glasses mr-1.5"></i> Reunion Details
+          </button>
+          <button onclick="switchFinanceTab('pdfs')" data-ftab="pdfs" class="finance-tab px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold transition">
+            <i class="fa-solid fa-file-pdf mr-1.5"></i> Previous Year Reunion PDF
+          </button>
+        </div>
+
+        <!-- Sub-tab A: Monthly Collection -->
+        <div id="ftab-monthly" class="finance-panel space-y-6">
+          <!-- Controls Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+            <div class="flex flex-wrap items-center gap-4">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">Monthly Amount / Member</div>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span class="text-xl font-extrabold text-navy-900" id="display-monthly-rate">₹100</span>
+                  <span class="text-xs text-slate-500">/ month (100 = 1 month)</span>
+                </div>
+              </div>
+              <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+              <div>
+                <label for="ref-month-input" class="block text-[11px] uppercase tracking-wider font-semibold text-slate-500">Reference Current Month</label>
+                <input type="month" id="ref-month-input" min="2027-01" onchange="updateReferenceMonth(this.value)" class="mt-0.5 px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="openSetRateModal()" class="admin-only hidden px-3.5 py-2 rounded-xl border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-sliders"></i> Set Monthly Rate
+              </button>
+              <button onclick="openPaymentModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-plus"></i> Record Payment (₹100+)
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3" id="monthly-kpi-cards"></div>
+
+          <!-- Comprehensive Monthly Collection Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-navy-900 text-sm sm:text-base">Member Monthly Collection Tracker</h3>
+                <p class="text-xs text-slate-500">Calculated from <strong>January 2027</strong> up to reference month (<span id="ref-month-label" class="font-semibold text-navy-900"></span>).</p>
+              </div>
+              <input type="text" id="collection-search" oninput="renderMonthlyCollection()" placeholder="Filter member..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500 w-full sm:w-48" />
+            </div>
+            <div class="overflow-x-auto table-scroll">
+              <table class="w-full text-left border-collapse min-w-[980px]">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                    <th class="py-3 px-4 font-bold">Member Name</th>
+                    <th class="py-3 px-3 font-bold">Monthly Rate</th>
+                    <th class="py-3 px-3 font-bold">Latest Payment Date</th>
+                    <th class="py-3 px-3 font-bold">Total Paid (₹)</th>
+                    <th class="py-3 px-3 font-bold">Months Paid</th>
+                    <th class="py-3 px-3 font-bold">Status</th>
+                    <th class="py-3 px-3 font-bold">Not Paid Since (M | Q | Y)</th>
+                    <th class="py-3 px-3 font-bold">Amount Not Paid (₹)</th>
+                    <th class="py-3 px-3 font-bold">Advance Paid</th>
+                    <th class="py-3 px-4 font-bold text-right admin-only hidden">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-collection-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab B: Reunion Details -->
+        <div id="ftab-reunion" class="finance-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-navy-900 text-lg">Reunion Details</h3>
+              <p class="text-xs text-slate-500">Member collection, expenses details with dates, and net balance</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchReunionSubTab('collection')" data-rstab="collection" class="reunion-subtab px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 text-xs font-semibold transition">
+                <i class="fa-solid fa-hand-holding-dollar mr-1"></i> Member Collection
+              </button>
+              <button onclick="switchReunionSubTab('expenses')" data-rstab="expenses" class="reunion-subtab px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold transition">
+                <i class="fa-solid fa-receipt mr-1"></i> Expenses Details
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="reunion-summary-cards"></div>
+
+          <!-- Member Collection Panel -->
+          <div id="rstab-collection" class="reunion-subpanel space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-navy-900 text-sm">Member Collection Details</h4>
+              <button onclick="openReunionEntryModal('Income')" class="admin-only hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-plus"></i> Add Collection
+              </button>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto table-scroll">
+                <table class="w-full text-left border-collapse min-w-[650px]">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                      <th class="py-3 px-4 font-bold">Date</th>
+                      <th class="py-3 px-4 font-bold">Member / Source</th>
+                      <th class="py-3 px-4 font-bold">Mode / Notes</th>
+                      <th class="py-3 px-4 font-bold text-right">Amount (₹)</th>
+                      <th class="py-3 px-4 font-bold text-right admin-only hidden">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reunion-collection-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expenses Details Panel -->
+          <div id="rstab-expenses" class="reunion-subpanel hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-navy-900 text-sm">Reunion Expenses Details</h4>
+              <button onclick="openReunionEntryModal('Expense')" class="admin-only hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-plus"></i> Add Expense
+              </button>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto table-scroll">
+                <table class="w-full text-left border-collapse min-w-[650px]">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                      <th class="py-3 px-4 font-bold">Date</th>
+                      <th class="py-3 px-4 font-bold">Expense Item / Category</th>
+                      <th class="py-3 px-4 font-bold">Paid To / Notes</th>
+                      <th class="py-3 px-4 font-bold text-right">Amount (₹)</th>
+                      <th class="py-3 px-4 font-bold text-right admin-only hidden">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reunion-expenses-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab C: Previous Year Reunion PDF -->
+        <div id="ftab-pdfs" class="finance-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-navy-900 text-lg">Previous Year Reunion PDF Reports</h3>
+              <p class="text-xs text-slate-500">Google Drive archived financial reports & reunion summaries</p>
+            </div>
+            <button onclick="openPdfModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-semibold flex items-center gap-1.5 w-fit transition">
+              <i class="fa-solid fa-plus"></i> Add PDF Link
+            </button>
+          </div>
+          <div id="pdfs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. NOTICES ==================== -->
+    <section id="sec-notices" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Notice & Announcements</h2>
+          <p class="text-sm text-slate-500">Official batch updates and circulars</p>
+        </div>
+        <button onclick="openNoticeModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+          <i class="fa-solid fa-plus"></i> Post Notice
+        </button>
+      </div>
+      <div id="notices-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== 7. MEMORIES ==================== -->
+    <section id="sec-memories" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Memories Gallery</h2>
+          <p class="text-sm text-slate-500">Timeless moments & shared Google Docs from JHSR 04–07</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openDocLinkModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center gap-2 w-fit transition">
+            <i class="fa-brands fa-google-drive"></i> Add Google Doc Link
+          </button>
+          <button onclick="openMemoryModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+            <i class="fa-solid fa-plus"></i> Add Photo
+          </button>
+        </div>
+      </div>
+      <div id="memories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Google Docs Links Area -->
+      <div class="pt-4 border-t border-slate-200 space-y-4">
+        <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+          <i class="fa-solid fa-file-lines text-indigo-600"></i> Google Docs & Memory Links
+        </h3>
+        <div id="memories-docs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. POLL ==================== -->
+    <section id="sec-poll" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Batch Polls</h2>
+          <p class="text-sm text-slate-500">Vote on upcoming decisions and see live results</p>
+        </div>
+        <button onclick="openPollModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+          <i class="fa-solid fa-plus"></i> Create Poll
+        </button>
+      </div>
+      <div id="polls-list" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ==================== 10. PAYMENT LINK ==================== -->
+    <section id="sec-payment" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Payment Link</h2>
+          <p class="text-sm text-slate-500">Pay your monthly contribution (₹100/month) or reunion fee via UPI</p>
+        </div>
+        <button onclick="openPaymentSettingsModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+          <i class="fa-solid fa-pen"></i> Edit Payment Details
+        </button>
+      </div>
+      <div id="payment-card-container" class="max-w-2xl mx-auto"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <div class="font-bold text-white text-base">JHSR <span class="text-gold-400">04–07</span></div>
+        <p class="text-xs mt-1">© <span id="footer-year"></span> JHSR 04–07 Alumni Batch. All rights reserved.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <div id="footer-social-buttons" class="flex flex-wrap items-center justify-center gap-2">
+          <a id="social-btn-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold transition hover:border-pink-400 hover:text-pink-300">
+            <i class="fa-brands fa-instagram text-sm"></i>
+            <span>Instagram</span>
+          </a>
+          <a id="social-btn-threads" href="https://www.threads.net/" target="_blank" rel="noopener" aria-label="Threads" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold transition hover:border-slate-300 hover:text-white">
+            <i class="fa-brands fa-threads text-sm"></i>
+            <span>Threads</span>
+          </a>
+          <a id="social-btn-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold transition hover:border-rose-400 hover:text-rose-300">
+            <i class="fa-brands fa-youtube text-sm"></i>
+            <span>YouTube</span>
+          </a>
+          <a id="social-btn-mail" href="mailto:jhsr0407@gmail.com" aria-label="Mail" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold transition hover:border-gold-400 hover:text-gold-300">
+            <i class="fa-solid fa-envelope text-sm"></i>
+            <span>Mail</span>
+          </a>
+        </div>
+        <div id="footer-social-links" class="flex flex-wrap items-center justify-center gap-2"></div>
+        <button onclick="openSocialLinksModal()" class="admin-only hidden px-3 py-1.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-400 border border-gold-400/40 text-xs font-semibold transition">
+          <i class="fa-solid fa-pen mr-1"></i> Edit Social Links
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Generic Modal Backdrop -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeModal()">
+    <div id="modal-box" class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto p-4 sm:p-6 relative">
+      <button onclick="closeModal()" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Memories -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+    <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Memory" class="max-h-[78vh] mx-auto rounded-xl shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="text-white text-sm mt-3"></p>
+      <button onclick="document.getElementById('lightbox').classList.add('hidden')" class="mt-4 px-4 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIG & DEFAULT SEED DATA (Persisted in localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'jhsr_0407_portal_v1';
+    const VIEWER_PASSWORD = 'Viewer0407';
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = 'admin123';
+    const START_YEAR = 2027;
+    const START_MONTH = 1; // January 2027
+
+    function getDefaultData() {
+      return {
+        settings: {
+          monthlyRate: 100,
+          referenceMonth: '2027-04', // Default preview month so pending/advance states are clearly visible
+          upiId: 'jhsr0407@upi',
+          payeeName: 'JHSR 04-07 Alumni Fund',
+          paymentUrl: 'https://upi.me/pay?pa=jhsr0407@upi&pn=JHSR%2004-07&am=100&cu=INR',
+          paymentNote: 'Please mention your Name & Month (e.g., "Rahul - Jan 2027") in the UPI remark.'
+        },
+        classmates: [
+          { id: 'c1', name: 'Rajesh Kumar', role: 'Software Engineer', location: 'Bengaluru', phone: '9876543210', email: 'rajesh@example.com', photo: 'https://placehold.co/300x300/1e293b/fbbf24?text=RK' },
+          { id: 'c2', name: 'Priya Mohanty', role: 'Bank Manager', location: 'Bhubaneswar', phone: '9876543211', email: 'priya@example.com', photo: 'https://placehold.co/300x300/312e81/fbbf24?text=PM' },
+          { id: 'c3', name: 'Suresh Nayak', role: 'Civil Engineer', location: 'Rourkela', phone: '9876543212', email: 'suresh@example.com', photo: 'https://placehold.co/300x300/0f172a/fbbf24?text=SN' },
+          { id: 'c4', name: 'Anita Das', role: 'Doctor', location: 'Cuttack', phone: '9876543213', email: 'anita@example.com', photo: 'https://placehold.co/300x300/1e3a8a/fbbf24?text=AD' },
+          { id: 'c5', name: 'Deepak Sahoo', role: 'Entrepreneur', location: 'Sambalpur', phone: '9876543214', email: 'deepak@example.com', photo: 'https://placehold.co/300x300/334155/fbbf24?text=DS' },
+          { id: 'c6', name: 'Sunita Behera', role: 'Lecturer', location: 'Berhampur', phone: '9876543215', email: 'sunita@example.com', photo: 'https://placehold.co/300x300/3730a3/fbbf24?text=SB' },
+        ],
+        teachers: [
+          { id: 't1', name: 'Sri B. K. Panda', subject: 'Mathematics', phone: '9437000101', location: 'JHSR Campus', photo: 'https://placehold.co/300x300/78350f/fef3c7?text=BKP' },
+          { id: 't2', name: 'Smt. S. Mishra', subject: 'English Literature', phone: '9437000102', location: 'JHSR Campus', photo: 'https://placehold.co/300x300/92400e/fef3c7?text=SM' },
+          { id: 't3', name: 'Sri R. N. Tripathy', subject: 'Science & Physics', phone: '9437000103', location: 'Bhubaneswar', photo: 'https://placehold.co/300x300/451a03/fef3c7?text=RNT' },
+        ],
+        events: [
+          { id: 'e1', title: 'Grand JHSR 04–07 Reunion 2027', date: '2027-12-26', venue: 'JHSR School Ground & Banquet Hall', status: 'Upcoming', description: 'Celebrating 20 years of friendship! Cultural programs, teacher felicitation, lunch, and evening bonfire.', attendees: [] },
+          { id: 'e2', title: 'Annual Get-Together 2025', date: '2025-12-28', venue: 'Hotel Grand Palace', status: 'Past', description: 'Memorable gathering with classmates and teachers. Group photos and financial review completed.', attendees: ['c1', 'c2', 'c3', 'c4'] },
+        ],
+        // Each payment entry: adding ₹100 counts as 1 month paid (based on monthlyRate)
+        payments: [
+          { id: 'p1', memberId: 'c1', amount: 400, date: '2027-04-02', note: 'Jan–Apr 2027' },
+          { id: 'p2', memberId: 'c2', amount: 600, date: '2027-03-15', note: 'Paid 2 months advance (Jan–Jun)' },
+          { id: 'p3', memberId: 'c3', amount: 200, date: '2027-02-10', note: 'Jan–Feb 2027' },
+          { id: 'p4', memberId: 'c4', amount: 400, date: '2027-04-05', note: 'Jan–Apr 2027' },
+          { id: 'p5', memberId: 'c5', amount: 100, date: '2027-01-12', note: 'Jan 2027' },
+          // c6 has 0 payments to demonstrate pending months/quarters calculation
+        ],
+        reunionEntries: [
+          { id: 'r1', date: '2025-12-20', description: 'Opening Balance from 2025 Reunion', mode: 'Cash / Bank', type: 'Income', amount: 18500 },
+          { id: 'r2', date: '2025-12-28', description: 'Venue & Catering Advance', mode: 'Hotel Grand Palace', type: 'Expense', amount: 12000 },
+          { id: 'r3', date: '2025-12-28', description: 'Teacher Felicitation Mementos', mode: 'Gift Shop UPI', type: 'Expense', amount: 2500 },
+          { id: 'r4', date: '2026-01-05', description: 'Special Alumni Donation (Rajesh)', mode: 'UPI', type: 'Income', amount: 5000 },
+        ],
+        pdfs: [
+          { id: 'pdf1', title: 'Reunion 2025 Financial Report.pdf', year: '2025', url: 'https://drive.google.com/', description: 'Complete income, expense, and bill summary for 2025 reunion.' },
+          { id: 'pdf2', title: 'Reunion 2024 Audit Summary.pdf', year: '2024', url: 'https://drive.google.com/', description: 'Archived Google Drive PDF report of JHSR 04–07 Reunion 2024.' },
+        ],
+        notices: [
+          { id: 'n1', date: '2026-12-20', title: 'Monthly Collection Starts January 2027', message: 'All JHSR 04–07 batch members are requested to contribute ₹100 per month starting January 2027. Every ₹100 added counts as 1 month paid.' },
+          { id: 'n2', date: '2026-12-15', title: 'Confirm Reunion 2027 Attendance', message: 'Please cast your vote in the Poll section regarding preferred dates and venue for our 20th-year reunion.' },
+        ],
+        memories: [
+          { id: 'm1', caption: 'School Farewell Day 2007', url: 'https://placehold.co/600x400/0f172a/fbbf24?text=Farewell+2007' },
+          { id: 'm2', caption: 'Annual Sports Meet Champions', url: 'https://placehold.co/600x400/1e3a8a/ffffff?text=Sports+Meet' },
+          { id: 'm3', caption: 'Reunion 2025 Group Photo', url: 'https://placehold.co/600x400/312e81/fbbf24?text=Reunion+2025' },
+        ],
+        memoryDocs: [
+          { id: 'md1', title: 'JHSR 04–07 Reunion 2025 Album Notes', date: '2025-12-30', description: 'Shared Google Doc containing speeches, stories, and reunion highlights.', url: 'https://docs.google.com/' },
+        ],
+        socialLinks: [
+          { id: 'sl1', name: 'Instagram', icon: 'fa-brands fa-instagram', url: 'https://instagram.com' },
+          { id: 'sl2', name: 'Threads', icon: 'fa-brands fa-threads', url: 'https://threads.net' },
+          { id: 'sl3', name: 'YouTube', icon: 'fa-brands fa-youtube', url: 'https://youtube.com' },
+          { id: 'sl4', name: 'Mail', icon: 'fa-solid fa-envelope', url: 'mailto:jhsr0407@gmail.com' },
+        ],
+        polls: [
+          {
+            id: 'poll1',
+            question: 'Preferred Venue for Grand Reunion 2027?',
+            options: [
+              { id: 'o1', text: 'JHSR School Campus', votes: 14 },
+              { id: 'o2', text: 'Hotel Grand Palace', votes: 9 },
+              { id: 'o3', text: 'Resort Picnic Spot', votes: 6 },
+            ],
+            userVoted: null
+          }
+        ]
+      };
+    }
+
+    let appData = loadData();
+    let isAdmin = sessionStorage.getItem('jhsr_admin') === 'true';
+    let isFinanceUnlocked = sessionStorage.getItem('jhsr_finance_unlocked') === 'true';
+    let currentSection = 'home';
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) { console.error(e); }
+      const def = getDefaultData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(def));
+      return def;
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      renderHomeStats();
+    }
+
+    function uid(prefix = 'id') {
+      return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function formatINR(num) {
+      return '₹' + Number(num || 0).toLocaleString('en-IN');
+    }
+
+    function showToast(msg, type = 'success') {
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-navy-900 text-gold-400 border border-gold-500/40'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${type==='error'?'fa-circle-exclamation':type==='info'?'fa-circle-info':'fa-circle-check'}"></i><span>${msg}</span>`;
+      document.getElementById('toast-container').appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    // =========================================================================
+    // 4. REUNION & EVENTS (with Past Reunion Attendance Dropdown)
+    // =========================================================================
+    function renderEvents() {
+      const grid = document.getElementById('events-grid');
+      grid.innerHTML = appData.events.map(ev => {
+        const attendees = Array.isArray(ev.attendees) ? ev.attendees : [];
+        const attendedChips = attendees.map(mid => {
+          const m = appData.classmates.find(c => c.id === mid);
+          if (!m) return '';
+          return `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-semibold">
+              ${m.name}
+              ${isAdmin ? `<button onclick="removeAttendee('${ev.id}', '${mid}')" class="text-indigo-500 hover:text-rose-600" title="Remove"><i class="fa-solid fa-xmark"></i></button>` : ''}
+            </span>
+          `;
+        }).join('');
+
+        const memberOptions = appData.classmates
+          .filter(c => !attendees.includes(c.id))
+          .map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+        return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm relative flex flex-col justify-between gap-4">
+          <div>
+            ${isAdmin ? `
+              <div class="absolute top-4 right-4 flex gap-1">
+                <button onclick="openEventModal('${ev.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
+                <button onclick="deleteEvent('${ev.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+              </div>` : ''}
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${ev.status==='Upcoming'?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${ev.status}</span>
+            <h3 class="text-lg font-bold text-navy-900 mt-2 pr-14">${ev.title}</h3>
+            <div class="flex flex-wrap gap-4 text-xs text-slate-500 mt-2">
+              <span><i class="fa-regular fa-calendar mr-1 text-gold-600"></i>${ev.date}</span>
+              <span><i class="fa-solid fa-location-dot mr-1 text-gold-600"></i>${ev.venue}</span>
+            </div>
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">${ev.description}</p>
+          </div>
+          ${ev.status === 'Past' ? `
+            <div class="pt-4 border-t border-slate-100 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-navy-900"><i class="fa-solid fa-user-check text-emerald-600 mr-1.5"></i>Attended: ${attendees.length} Member${attendees.length===1?'':'s'}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${attendedChips || '<span class="text-xs text-slate-400">No attendees recorded yet.</span>'}</div>
+              ${isAdmin ? `
+                <div class="flex gap-2 pt-1">
+                  <select id="att-select-${ev.id}" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                    <option value="">-- Select member --</option>
+                    ${memberOptions}
+                  </select>
+                  <button onclick="addAttendee('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-semibold whitespace-nowrap">Add Attendee</button>
+                </div>` : ''}
+            </div>` : ''}
+        </div>`;
+      }).join('');
+    }
+
+    function addAttendee(eventId) {
+      const sel = document.getElementById('att-select-' + eventId);
+      const mid = sel?.value;
+      if (!mid) return showToast('Please select a member from the dropdown.', 'info');
+      const ev = appData.events.find(e => e.id === eventId);
+      if (!ev) return;
+      ev.attendees = Array.isArray(ev.attendees) ? ev.attendees : [];
+      if (!ev.attendees.includes(mid)) {
+        ev.attendees.push(mid);
+        saveData();
+        renderEvents();
+        showToast('Attendee added to reunion');
+      }
+    }
+
+    function removeAttendee(eventId, memberId) {
+      const ev = appData.events.find(e => e.id === eventId);
+      if (!ev || !Array.isArray(ev.attendees)) return;
+      ev.attendees = ev.attendees.filter(id => id !== memberId);
+      saveData();
+      renderEvents();
+      showToast('Attendee removed', 'info');
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      const show = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !show);
+      icon.className = show ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+    }
+
+    function renderAdminControls() {
+      const wrap = document.getElementById('admin-controls');
+      const banner = document.getElementById('admin-banner');
+      if (isAdmin) {
+        wrap.innerHTML = `
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-500/20 text-gold-400 border border-gold-400/40 text-xs font-semibold">
+            <i class="fa-solid fa-shield-halved"></i> Admin
+          </span>
+          <button onclick="adminLogout()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
+            Logout
+          </button>
+        `;
+        banner.classList.remove('hidden');
+        document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+      } else {
+        wrap.innerHTML = `
+          <button onclick="openAdminLoginModal()" class="px-3.5 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-user-shield"></i> <span>Admin Login</span>
+          </button>
+        `;
+        banner.classList.add('hidden');
+        document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
+      }
+      const lockIcon = document.getElementById('nav-finance-lock');
+      if (lockIcon) {
+        lockIcon.className = (isAdmin || isFinanceUnlocked)
+          ? 'fa-solid fa-lock-open text-[10px] text-emerald-400'
+          : 'fa-solid fa-lock text-[10px] text-gold-400';
+      }
+    }
+
+    function openAdminLoginModal() {
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-1">Admin Login</h3>
+        <p class="text-xs text-slate-500 mb-4">Only Admin can add, edit, or delete portal records.</p>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Username</label>
+            <input type="text" id="login-user" required placeholder="admin" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+            <input type="password" id="login-pass" required placeholder="admin123" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <p id="login-error" class="hidden text-xs text-rose-600 font-medium"></p>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition">
+            Sign In as Admin
+          </button>
+        </form>
+        <div class="mt-4 p-3 rounded-xl bg-slate-100 text-[11px] text-slate-600">
+          <strong>Demo Credentials:</strong> Username: <code>admin</code> | Password: <code>admin123</code>
+        </div>
+      `);
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('login-user').value.trim();
+      const p = document.getElementById('login-pass').value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        isAdmin = true;
+        isFinanceUnlocked = true;
+        sessionStorage.setItem('jhsr_admin', 'true');
+        sessionStorage.setItem('jhsr_finance_unlocked', 'true');
+        closeModal();
+        renderAll();
+        showToast('Logged in as Admin');
+      } else {
+        const err = document.getElementById('login-error');
+        err.textContent = 'Invalid credentials. Try admin / admin123';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function adminLogout() {
+      isAdmin = false;
+      sessionStorage.removeItem('jhsr_admin');
+      renderAll();
+      showToast('Logged out of Admin Mode', 'info');
+    }
+
+    // Finance Viewer Gate
+    function updateFinanceGateUI() {
+      const gate = document.getElementById('finance-gate');
+      const content = document.getElementById('finance-content');
+      if (isAdmin || isFinanceUnlocked) {
+        gate.classList.add('hidden');
+        content.classList.remove('hidden');
+        renderMonthlyCollection();
+        renderReunionEntries();
+        renderPdfs();
+      } else {
+        gate.classList.remove('hidden');
+        content.classList.add('hidden');
+      }
+    }
+
+    function unlockFinance(e) {
+      e.preventDefault();
+      const val = document.getElementById('finance-password-input').value;
+      if (val === VIEWER_PASSWORD) {
+        isFinanceUnlocked = true;
+        sessionStorage.setItem('jhsr_finance_unlocked', 'true');
+        document.getElementById('finance-password-input').value = '';
+        document.getElementById('finance-gate-error').classList.add('hidden');
+        renderAdminControls();
+        updateFinanceGateUI();
+        showToast('Financial Details unlocked');
+      } else {
+        const err = document.getElementById('finance-gate-error');
+        err.textContent = 'Incorrect viewer password. Please use Viewer0407.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function lockFinance() {
+      if (isAdmin) {
+        showToast('Logout of Admin mode to re-lock Financial Details.', 'info');
+        return;
+      }
+      isFinanceUnlocked = false;
+      sessionStorage.removeItem('jhsr_finance_unlocked');
+      renderAdminControls();
+      updateFinanceGateUI();
+      showToast('Financial Details locked', 'info');
+    }
+
+    function switchFinanceTab(tab) {
+      document.querySelectorAll('.finance-tab').forEach(b => {
+        const active = b.dataset.ftab === tab;
+        b.classList.toggle('active', active);
+        if (!active) {
+          b.classList.add('bg-white', 'text-slate-700');
+        } else {
+          b.classList.remove('bg-white', 'text-slate-700');
+        }
+      });
+      document.querySelectorAll('.finance-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('ftab-' + tab).classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 5B. REUNION DETAILS (MEMBER COLLECTION & EXPENSES SUB-TABS)
+    // =========================================================================
+    function switchReunionSubTab(tab) {
+      document.querySelectorAll('.reunion-subtab').forEach(b => {
+        const active = b.dataset.rstab === tab;
+        b.className = active
+          ? 'reunion-subtab px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 text-xs font-semibold transition'
+          : 'reunion-subtab px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold transition';
+      });
+      document.querySelectorAll('.reunion-subpanel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('rstab-' + tab)?.classList.remove('hidden');
+    }
+
+    function renderReunionEntries() {
+      const incomes = appData.reunionEntries.filter(r => r.type === 'Income');
+      const expenses = appData.reunionEntries.filter(r => r.type === 'Expense');
+      const income = incomes.reduce((s, r) => s + Number(r.amount), 0);
+      const expense = expenses.reduce((s, r) => s + Number(r.amount), 0);
+      const balance = income - expense;
+
+      document.getElementById('reunion-summary-cards').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Total Member Collection</div>
+          <div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatINR(income)}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Total Expenses</div>
+          <div class="text-2xl font-extrabold text-rose-600 mt-1">${formatINR(expense)}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Net Balance</div>
+          <div class="text-2xl font-extrabold text-navy-900 mt-1">${formatINR(balance)}</div>
+        </div>
+      `;
+
+      const rowHtml = (r, isInc) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${r.date}</td>
+          <td class="py-3 px-4 font-medium text-navy-900">${r.description}</td>
+          <td class="py-3 px-4 text-slate-500">${r.mode || '—'}</td>
+          <td class="py-3 px-4 text-right font-bold ${isInc?'text-emerald-700':'text-rose-700'}">${formatINR(r.amount)}</td>
+          ${isAdmin ? `
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+              <button onclick="openReunionEntryModal('${r.type}', '${r.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-700 text-xs"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteReunionEntry('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+            </td>` : ''}
+        </tr>`;
+
+      document.getElementById('reunion-collection-tbody').innerHTML = incomes.length
+        ? incomes.map(r => rowHtml(r, true)).join('')
+        : `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-xs">No collection entries yet.</td></tr>`;
+
+      document.getElementById('reunion-expenses-tbody').innerHTML = expenses.length
+        ? expenses.map(r => rowHtml(r, false)).join('')
+        : `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-xs">No expense entries yet.</td></tr>`;
+    }
+
+    function openReunionEntryModal(defaultType = 'Income', id = null) {
+      const today = new Date().toISOString().slice(0, 10);
+      const item = id ? appData.reunionEntries.find(x => x.id === id) : {};
+      const typeVal = item.type || defaultType;
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} ${typeVal === 'Income' ? 'Member Collection' : 'Expense'}</h3>
+        <form onsubmit="saveReunionEntry(event, '${id || ''}')" class="space-y-3">
+          <input type="date" id="re-date" required value="${item.date || today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="re-desc" required value="${item.description || ''}" placeholder="${typeVal==='Income'?'Member Name / Source':'Expense Item / Category'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="re-mode" value="${item.mode || ''}" placeholder="${typeVal==='Income'?'Mode / Notes (e.g., UPI, Cash)':'Paid To / Notes'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <select id="re-type" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+            <option value="Income" ${typeVal==='Income'?'selected':''}>Member Collection (Income)</option>
+            <option value="Expense" ${typeVal==='Expense'?'selected':''}>Expense</option>
+          </select>
+          <input type="number" min="1" id="re-amount" required value="${item.amount || ''}" placeholder="Amount (₹)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save Entry</button>
+        </form>
+      `);
+    }
+
+    function saveReunionEntry(e, id = '') {
+      e.preventDefault();
+      const obj = {
+        id: id || uid('re'),
+        date: document.getElementById('re-date').value,
+        description: document.getElementById('re-desc').value.trim(),
+        mode: document.getElementById('re-mode').value.trim(),
+        type: document.getElementById('re-type').value,
+        amount: Number(document.getElementById('re-amount').value),
+      };
+      if (id) {
+        const idx = appData.reunionEntries.findIndex(x => x.id === id);
+        if (idx > -1) appData.reunionEntries[idx] = obj;
+      } else {
+        appData.reunionEntries.unshift(obj);
+      }
+      saveData(); closeModal(); renderReunionEntries(); showToast('Entry saved');
+    }
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    function openModal(html) {
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      if (!overlay || !content) return;
+      content.innerHTML = html;
+      overlay.classList.remove('hidden');
+    }
+
+    function navigate(section) {
+      currentSection = section || 'home';
+      document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('sec-' + currentSection) || document.getElementById('sec-home');
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === currentSection);
+      });
+      if (currentSection === 'finance') updateFinanceGateUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openDocLinkModal(id = null) {
+      const today = new Date().toISOString().slice(0, 10);
+      const docs = Array.isArray(appData.memoryDocs) ? appData.memoryDocs : [];
+      const item = id ? docs.find(d => d.id === id) : {};
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} Google Doc Link</h3>
+        <form onsubmit="saveDocLink(event, '${id || ''}')" class="space-y-3">
+          <input type="text" id="doc-title" required value="${item.title || ''}" placeholder="Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="date" id="doc-date" required value="${item.date || today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="url" id="doc-url" required value="${item.url || ''}" placeholder="Google Docs URL" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <textarea id="doc-desc" rows="2" placeholder="Description" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${item.description || ''}</textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm">Save Link</button>
+        </form>
+      `);
+    }
+
+    function saveDocLink(e, id) {
+      e.preventDefault();
+      appData.memoryDocs = Array.isArray(appData.memoryDocs) ? appData.memoryDocs : [];
+      const obj = {
+        id: id || uid('md'),
+        title: document.getElementById('doc-title').value.trim(),
+        date: document.getElementById('doc-date').value,
+        url: document.getElementById('doc-url').value.trim(),
+        description: document.getElementById('doc-desc').value.trim(),
+      };
+      if (id) {
+        const idx = appData.memoryDocs.findIndex(d => d.id === id);
+        if (idx > -1) appData.memoryDocs[idx] = obj;
+      } else {
+        appData.memoryDocs.unshift(obj);
+      }
+      saveData(); closeModal(); renderMemories(); showToast('Google Doc link saved');
+    }
+
+    function deleteDocLink(id) {
+      appData.memoryDocs = (appData.memoryDocs || []).filter(d => d.id !== id);
+      saveData(); renderMemories(); showToast('Google Doc link deleted', 'info');
+    }
+
+    // =========================================================================
+    // SOCIAL MEDIA FOOTER (Admin Editable)
+    // =========================================================================
+    function renderSocialLinks() {
+      const defaults = [
+        { id: 'sl-ig', name: 'Instagram', icon: 'fa-brands fa-instagram', url: 'https://www.instagram.com/' },
+        { id: 'sl-th', name: 'Threads', icon: 'fa-brands fa-threads', url: 'https://www.threads.net/' },
+        { id: 'sl-yt', name: 'YouTube', icon: 'fa-brands fa-youtube', url: 'https://www.youtube.com/' },
+        { id: 'sl-mail', name: 'Mail', icon: 'fa-solid fa-envelope', url: 'mailto:jhsr0407@gmail.com' },
+      ];
+      const stored = Array.isArray(appData.socialLinks) ? appData.socialLinks : [];
+      const links = stored.length ? stored : defaults;
+
+      const byName = (key) => links.find(l => (l.name || '').toLowerCase().includes(key));
+      const ig = byName('instagram');
+      const th = byName('threads');
+      const yt = byName('youtube');
+      const mail = byName('mail') || links.find(l => (l.url || '').startsWith('mailto:'));
+
+      const setBtn = (id, item, fallback) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const url = item?.url || fallback;
+        el.href = url;
+        if (url.startsWith('mailto:')) {
+          el.removeAttribute('target');
+          el.removeAttribute('rel');
+        } else {
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener');
+        }
+      };
+
+      setBtn('social-btn-instagram', ig, 'https://www.instagram.com/');
+      setBtn('social-btn-threads', th, 'https://www.threads.net/');
+      setBtn('social-btn-youtube', yt, 'https://www.youtube.com/');
+      setBtn('social-btn-mail', mail, 'mailto:jhsr0407@gmail.com');
+
+      const coreIds = new Set([ig?.id, th?.id, yt?.id, mail?.id].filter(Boolean));
+      const extraLinks = stored.filter(l => !coreIds.has(l.id));
+
+      const wrap = document.getElementById('footer-social-links');
+      if (!wrap) return;
+      wrap.innerHTML = extraLinks.map(l => {
+        const isMail = (l.url || '').startsWith('mailto:');
+        return `
+          <a href="${l.url}" target="${isMail ? '_self' : '_blank'}" rel="noopener" aria-label="${l.name}" title="${l.name}" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold transition hover:border-gold-400 hover:text-gold-300">
+            <i class="${l.icon || 'fa-solid fa-link'} text-sm"></i>
+            <span>${l.name}</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function openSocialLinksModal() {
+      const links = Array.isArray(appData.socialLinks) ? appData.socialLinks : [];
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-3">Manage Social Media Links</h3>
+        <div class="space-y-2 max-h-56 overflow-y-auto mb-4">
+          ${links.map(l => `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div class="min-w-0">
+                <div class="font-bold text-navy-900"><i class="${l.icon} mr-1.5 text-gold-600"></i>${l.name}</div>
+                <div class="text-slate-500 truncate">${l.url}</div>
+              </div>
+              <button onclick="deleteSocialLink('${l.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 shrink-0"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          `).join('')}
+        </div>
+        <form onsubmit="addSocialLink(event)" class="space-y-2.5 border-t border-slate-200 pt-3">
+          <div class="text-xs font-bold text-slate-700">Add / Update Social Link</div>
+          <input type="text" id="sl-name" required placeholder="Name (e.g., Instagram, Facebook)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="sl-url" required placeholder="URL (https://... or mailto:...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <select id="sl-icon" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            <option value="fa-brands fa-instagram">Instagram Icon</option>
+            <option value="fa-brands fa-threads">Threads Icon</option>
+            <option value="fa-brands fa-youtube">YouTube Icon</option>
+            <option value="fa-solid fa-envelope">Mail Icon</option>
+            <option value="fa-brands fa-facebook">Facebook Icon</option>
+            <option value="fa-brands fa-whatsapp">WhatsApp Icon</option>
+            <option value="fa-solid fa-link">Generic Link Icon</option>
+          </select>
+          <button type="submit" class="w-full py-2 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Add Social Link</button>
+        </form>
+      `);
+    }
+
+    function addSocialLink(e) {
+      e.preventDefault();
+      appData.socialLinks = Array.isArray(appData.socialLinks) ? appData.socialLinks : [];
+      appData.socialLinks.push({
+        id: uid('sl'),
+        name: document.getElementById('sl-name').value.trim(),
+        url: document.getElementById('sl-url').value.trim(),
+        icon: document.getElementById('sl-icon').value,
+      });
+      saveData(); renderSocialLinks(); openSocialLinksModal(); showToast('Social link added');
+    }
+
+    function deleteSocialLink(id) {
+      appData.socialLinks = (appData.socialLinks || []).filter(l => l.id !== id);
+      saveData(); renderSocialLinks(); openSocialLinksModal(); showToast('Social link removed', 'info');
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    function renderAll() {
+      renderAdminControls();
+      if (typeof renderHomeStats === 'function') renderHomeStats();
+      if (typeof renderClassmates === 'function') renderClassmates();
+      if (typeof renderTeachers === 'function') renderTeachers();
+      renderEvents();
+      if (typeof renderNotices === 'function') renderNotices();
+      renderMemories();
+      if (typeof renderSuggestions === 'function') renderSuggestions();
+      if (typeof renderPolls === 'function') renderPolls();
+      if (typeof renderPaymentCard === 'function') renderPaymentCard();
+      renderSocialLinks();
+      if (currentSection === 'finance') updateFinanceGateUI();
+    }
+
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    renderAll();
+    navigate('home');
+  </script>
 </body>
 </html>
