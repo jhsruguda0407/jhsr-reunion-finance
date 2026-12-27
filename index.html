@@ -87,9 +87,6 @@
             <button onclick="navigate('home')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition flex items-center gap-1.5 min-h-[34px]">
               <i class="fa-solid fa-house text-gold-400"></i> <span class="hidden sm:inline">Home</span>
             </button>
-            <button id="header-admin-login-btn" onclick="openAdminLoginModal()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold transition flex items-center gap-1 min-h-[34px]">
-              <i class="fa-solid fa-shield-halved"></i> <span>Admin Login</span>
-            </button>
             <div id="admin-controls" class="flex items-center gap-1.5 sm:gap-2">
               <!-- Populated by JS -->
             </div>
@@ -109,15 +106,15 @@
       <button onclick="navigate('events')" data-nav="events" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Events</button>
       <button onclick="navigate('finance')" data-nav="finance" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition flex items-center gap-1">
         <i class="fa-solid fa-lock text-[10px] text-gold-400"></i> Finance
-          <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition min-h-[40px] min-w-[40px] flex items-center justify-center" aria-label="Toggle Menu">
-            <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
-          </button>
-        </div>
-      </div>
+      </button>
+      <button onclick="navigate('notices')" data-nav="notices" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Notices</button>
+      <button onclick="navigate('memories')" data-nav="memories" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Memories</button>
+      <button onclick="navigate('poll')" data-nav="poll" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Poll</button>
+      <button onclick="navigate('payment')" data-nav="payment" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Payment</button>
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="hidden bg-navy-950 border-t border-slate-800 px-4 py-3 space-y-1">
+    <div id="mobile-menu" class="hidden xl:hidden bg-navy-950 border-t border-slate-800 px-4 py-3 space-y-1">
       <button onclick="navigate('home'); toggleMobileMenu(false)" data-nav="home" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Home</button>
       <button onclick="navigate('classmates'); toggleMobileMenu(false)" data-nav="classmates" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Classmates</button>
       <button onclick="navigate('teachers'); toggleMobileMenu(false)" data-nav="teachers" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Teachers</button>
@@ -175,25 +172,6 @@
       <!-- Quick Stats -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="home-stats">
         <!-- Populated by JS -->
-      </div>
-
-      <!-- Admin Control Panel (Visible when logged in as Admin) -->
-      <div id="admin-panel-card" class="admin-only hidden bg-white rounded-2xl border border-amber-300 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
-            <i class="fa-solid fa-shield-halved"></i> Admin Control Panel
-          </div>
-          <h2 class="text-lg font-bold text-navy-900 mt-1">Security & Credentials</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Update the Admin ID, Admin password, or Financial Details viewer password.</p>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="openChangePasswordsModal('admin')" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-semibold transition flex items-center gap-1.5">
-            <i class="fa-solid fa-user-gear"></i> Change Admin ID & Password
-          </button>
-          <button onclick="openChangePasswordsModal('viewer')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-semibold transition flex items-center gap-1.5">
-            <i class="fa-solid fa-key"></i> Change Viewer Password
-          </button>
-        </div>
       </div>
 
       <!-- Quick Navigation Grid -->
@@ -310,6 +288,7 @@
             <i class="fa-solid fa-lock-open mr-1.5"></i> Unlock Financial Details
           </button>
         </form>
+        <p class="text-[11px] text-slate-400 mt-4">Members: use the batch viewer password <code class="bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded">Viewer0407</code> (or Admin login).</p>
       </div>
 
       <!-- Unlocked Financial Dashboard -->
@@ -529,20 +508,6 @@
       </div>
     </section>
 
-    <!-- ==================== 8. SUGGESTIONS ==================== -->
-    <section id="sec-suggestions" class="app-section hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-navy-900">Suggestions</h2>
-          <p class="text-sm text-slate-500">Share ideas for reunions, activities, and batch initiatives</p>
-        </div>
-        <button onclick="openSuggestionModal()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
-          <i class="fa-solid fa-lightbulb"></i> Submit Suggestion
-        </button>
-      </div>
-      <div id="suggestions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-    </section>
-
     <!-- ==================== 9. POLL ==================== -->
     <section id="sec-poll" class="app-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -631,18 +596,15 @@
     // CONFIG & DEFAULT SEED DATA (Persisted in localStorage)
     // =========================================================================
     const STORAGE_KEY = 'jhsr_0407_portal_v1';
-    const DEFAULT_VIEWER_PASSWORD = 'Viewer0407';
-    const DEFAULT_ADMIN_USER = 'admin';
-    const DEFAULT_ADMIN_PASS = 'admin123';
+    const VIEWER_PASSWORD = 'Viewer0407';
+    const ADMIN_USER = 'admin';
+    const ADMIN_PASS = 'admin123';
     const START_YEAR = 2027;
     const START_MONTH = 1; // January 2027
 
     function getDefaultData() {
       return {
         settings: {
-          viewerPassword: DEFAULT_VIEWER_PASSWORD,
-          adminUsername: DEFAULT_ADMIN_USER,
-          adminPassword: DEFAULT_ADMIN_PASS,
           monthlyRate: 100,
           referenceMonth: '2027-04', // Default preview month so pending/advance states are clearly visible
           upiId: 'jhsr0407@upi',
@@ -715,10 +677,6 @@
             ],
             userVoted: null
           }
-        ],
-        suggestions: [
-          { id: 's1', author: 'Rajesh Kumar', date: '2026-12-20', text: 'Let us organize a special tribute corner for all retired teachers during Reunion 2027.' },
-          { id: 's2', author: 'Priya Mohanty', date: '2026-12-22', text: 'Digital batch directory with LinkedIn/WhatsApp opt-in would help everyone stay connected.' },
         ]
       };
     }
@@ -727,7 +685,11 @@
     let isAdmin = sessionStorage.getItem('jhsr_admin') === 'true';
     let isFinanceUnlocked = sessionStorage.getItem('jhsr_finance_unlocked') === 'true';
     let currentSection = 'home';
-    let countdownInterval = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
       } catch (e) { console.error(e); }
       const def = getDefaultData();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(def));
@@ -761,231 +723,14 @@
     }
 
     // =========================================================================
-    // ADMIN CONTROLS, STATS & DIRECTORY RENDERERS
+    // 4. REUNION & EVENTS (with Past Reunion Attendance Dropdown)
     // =========================================================================
-    function renderAdminControls() {
-      const container = document.getElementById('admin-controls');
-      const headerLoginBtn = document.getElementById('header-admin-login-btn');
-      const banner = document.getElementById('admin-banner');
-      const panel = document.getElementById('admin-panel-card');
-
-      document.querySelectorAll('.admin-only').forEach(el => {
-        el.classList.toggle('hidden', !isAdmin);
-      });
-
-      if (banner) banner.classList.toggle('hidden', !isAdmin);
-      if (panel) panel.classList.toggle('hidden', !isAdmin);
-      if (headerLoginBtn) headerLoginBtn.classList.toggle('hidden', isAdmin);
-
-      const adminButtonsHtml = isAdmin ? `
-        <button onclick="openChangePasswordsModal('all')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/30 text-xs font-semibold transition flex items-center gap-1 min-h-[34px]">
-          <i class="fa-solid fa-key"></i> <span class="hidden sm:inline">Passwords</span>
-        </button>
-        <button onclick="adminLogout()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-400/30 text-xs font-semibold transition flex items-center gap-1 min-h-[34px]">
-          <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Logout</span>
-        </button>
-      ` : '';
-
-      if (container) container.innerHTML = adminButtonsHtml;
-    }
-
-    function openAdminLoginModal() {
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-1">Admin Login</h3>
-        <p class="text-xs text-slate-500 mb-4">Sign in to add, edit, or delete batch records.</p>
-        <form onsubmit="handleAdminLogin(event)" class="space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Admin ID</label>
-            <input type="text" id="login-user" required autocomplete="username" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
-            <input type="password" id="login-pass" required autocomplete="current-password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
-          </div>
-          <p id="login-error" class="hidden text-xs text-rose-600 font-medium"></p>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition">
-            Sign In
-          </button>
-        </form>
-      `);
-    }
-
-    function renderHomeStats() {
-      const statsEl = document.getElementById('home-stats');
-      if (!statsEl) return;
-      const rate = Number(appData.settings?.monthlyRate || 100);
-      const totalMonthly = (appData.payments || []).reduce((s, p) => s + Number(p.amount || 0), 0);
-      const upcomingEvents = (appData.events || []).filter(e => e.status === 'Upcoming').length;
-
-      statsEl.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Classmates</div>
-          <div class="text-2xl font-extrabold text-navy-900 mt-1">${(appData.classmates || []).length}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Teachers</div>
-          <div class="text-2xl font-extrabold text-navy-900 mt-1">${(appData.teachers || []).length}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Upcoming Events</div>
-          <div class="text-2xl font-extrabold text-indigo-600 mt-1">${upcomingEvents}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Monthly Fund (${formatINR(rate)}/m)</div>
-          <div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatINR(totalMonthly)}</div>
-        </div>
-      `;
-    }
-
-    function renderClassmates() {
-      const grid = document.getElementById('classmates-grid');
-      if (!grid) return;
-      const q = (document.getElementById('classmates-search')?.value || '').trim().toLowerCase();
-      const list = (appData.classmates || []).filter(c =>
-        !q || [c.name, c.role, c.location, c.phone, c.email].some(v => (v || '').toLowerCase().includes(q))
-      );
-
-      grid.innerHTML = list.length ? list.map(c => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative flex flex-col gap-3">
-          ${isAdmin ? `
-            <div class="absolute top-3 right-3 flex gap-1">
-              <button onclick="openMemberModal('classmate', '${c.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
-              <button onclick="deleteMember('classmate', '${c.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
-            </div>` : ''}
-          <div class="flex items-center gap-3.5">
-            <img src="${c.photo || 'https://placehold.co/120x120/1e293b/fbbf24?text=JHSR'}" onerror="this.src='https://placehold.co/120x120/1e293b/fbbf24?text=JHSR'" alt="${c.name}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0" />
-            <div class="min-w-0">
-              <h3 class="font-bold text-navy-900 truncate">${c.name}</h3>
-              <p class="text-xs text-amber-700 font-semibold truncate">${c.role || 'Alumni'}</p>
-              <p class="text-xs text-slate-500 truncate"><i class="fa-solid fa-location-dot mr-1"></i>${c.location || '—'}</p>
-            </div>
-          </div>
-          <div class="text-xs text-slate-600 space-y-1 pt-2 border-t border-slate-100">
-            <div><i class="fa-solid fa-phone w-4 text-slate-400"></i>${c.phone || '—'}</div>
-            <div class="truncate"><i class="fa-solid fa-envelope w-4 text-slate-400"></i>${c.email || '—'}</div>
-          </div>
-        </div>
-      `).join('') : `<div class="col-span-full text-center py-10 text-slate-400 text-sm">No classmates found.</div>`;
-    }
-
-    function renderTeachers() {
-      const grid = document.getElementById('teachers-grid');
-      if (!grid) return;
-      const list = appData.teachers || [];
-      grid.innerHTML = list.length ? list.map(t => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative flex items-center gap-4">
-          ${isAdmin ? `
-            <div class="absolute top-3 right-3 flex gap-1">
-              <button onclick="openMemberModal('teacher', '${t.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
-              <button onclick="deleteMember('teacher', '${t.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
-            </div>` : ''}
-          <img src="${t.photo || 'https://placehold.co/120x120/78350f/fef3c7?text=T'}" onerror="this.src='https://placehold.co/120x120/78350f/fef3c7?text=T'" alt="${t.name}" class="w-16 h-16 rounded-2xl object-cover border border-amber-200 shrink-0" />
-          <div class="min-w-0">
-            <h3 class="font-bold text-navy-900 truncate">${t.name}</h3>
-            <p class="text-xs text-amber-700 font-semibold">${t.subject || 'Faculty'}</p>
-            <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot mr-1"></i>${t.location || '—'}</p>
-            <p class="text-xs text-slate-600 mt-0.5"><i class="fa-solid fa-phone mr-1"></i>${t.phone || '—'}</p>
-          </div>
-        </div>
-      `).join('') : `<div class="col-span-full text-center py-10 text-slate-400 text-sm">No teachers added yet.</div>`;
-    }
-
-    function openMemberModal(kind, id = null) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const isClassmate = kind === 'classmate';
-      const list = isClassmate ? appData.classmates : appData.teachers;
-      const item = id ? list.find(x => x.id === id) : {};
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} ${isClassmate ? 'Classmate' : 'Teacher'}</h3>
-        <form onsubmit="saveMember(event, '${kind}', '${id || ''}')" class="space-y-3">
-          <input type="text" id="m-name" required value="${item?.name || ''}" placeholder="Full Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input type="text" id="m-role" required value="${(isClassmate ? item?.role : item?.subject) || ''}" placeholder="${isClassmate ? 'Profession / Role' : 'Subject Taught'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input type="text" id="m-location" value="${item?.location || ''}" placeholder="City / Location" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input type="text" id="m-phone" value="${item?.phone || ''}" placeholder="Phone Number" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          ${isClassmate ? `<input type="email" id="m-email" value="${item?.email || ''}" placeholder="Email Address" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />` : ''}
-          <input type="url" id="m-photo" value="${item?.photo || ''}" placeholder="Photo URL (optional)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save ${isClassmate ? 'Classmate' : 'Teacher'}</button>
-        </form>
-      `);
-    }
-
-    function saveMember(e, kind, id) {
-      e.preventDefault();
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const isClassmate = kind === 'classmate';
-      const obj = {
-        id: id || uid(isClassmate ? 'c' : 't'),
-        name: document.getElementById('m-name').value.trim(),
-        location: document.getElementById('m-location').value.trim(),
-        phone: document.getElementById('m-phone').value.trim(),
-        photo: document.getElementById('m-photo').value.trim(),
-      };
-      if (isClassmate) {
-        obj.role = document.getElementById('m-role').value.trim();
-        obj.email = document.getElementById('m-email')?.value.trim() || '';
-        const idx = appData.classmates.findIndex(x => x.id === id);
-        if (idx > -1) appData.classmates[idx] = obj;
-        else appData.classmates.push(obj);
-        renderClassmates();
-      } else {
-        obj.subject = document.getElementById('m-role').value.trim();
-        const idx = appData.teachers.findIndex(x => x.id === id);
-        if (idx > -1) appData.teachers[idx] = obj;
-        else appData.teachers.push(obj);
-        renderTeachers();
-      }
-      saveData(); closeModal(); showToast(`${isClassmate ? 'Classmate' : 'Teacher'} saved`);
-    }
-
-    function deleteMember(kind, id) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      if (kind === 'classmate') {
-        appData.classmates = appData.classmates.filter(x => x.id !== id);
-        renderClassmates();
-      } else {
-        appData.teachers = appData.teachers.filter(x => x.id !== id);
-        renderTeachers();
-      }
-      saveData(); showToast('Record deleted', 'info');
-    }
-
-    // =========================================================================
-    // 4. REUNION & EVENTS (with Countdown Timer + Attendance Dropdown)
-    // =========================================================================
-    function formatCountdownParts(dateStr) {
-      const target = new Date(dateStr + 'T00:00:00').getTime();
-      const diff = target - Date.now();
-      if (Number.isNaN(target) || diff <= 0) return null;
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-      return { days, hours, mins, secs };
-    }
-
-    function updateEventCountdowns() {
-      document.querySelectorAll('[data-countdown-date]').forEach(el => {
-        const parts = formatCountdownParts(el.dataset.countdownDate);
-        if (!parts) {
-          el.innerHTML = `<span class="text-xs font-semibold text-emerald-700">Event Day / Completed</span>`;
-          return;
-        }
-        const box = (val, lbl) => `
-          <div class="bg-navy-900 text-white rounded-lg px-2 py-1 min-w-[46px] text-center">
-            <div class="text-xs font-extrabold text-gold-400 leading-tight">${String(val).padStart(2, '0')}</div>
-            <div class="text-[9px] uppercase text-slate-300">${lbl}</div>
-          </div>`;
-        el.innerHTML = box(parts.days, 'Days') + box(parts.hours, 'Hrs') + box(parts.mins, 'Min') + box(parts.secs, 'Sec');
-      });
-    }
-
     function renderEvents() {
       const grid = document.getElementById('events-grid');
-      if (!grid) return;
-      grid.innerHTML = (appData.events || []).map(ev => {
+      grid.innerHTML = appData.events.map(ev => {
         const attendees = Array.isArray(ev.attendees) ? ev.attendees : [];
         const attendedChips = attendees.map(mid => {
-          const m = (appData.classmates || []).find(c => c.id === mid);
+          const m = appData.classmates.find(c => c.id === mid);
           if (!m) return '';
           return `
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-semibold">
@@ -995,7 +740,7 @@
           `;
         }).join('');
 
-        const memberOptions = (appData.classmates || [])
+        const memberOptions = appData.classmates
           .filter(c => !attendees.includes(c.id))
           .map(c => `<option value="${c.id}">${c.name}</option>`).join('');
 
@@ -1013,13 +758,6 @@
               <span><i class="fa-regular fa-calendar mr-1 text-gold-600"></i>${ev.date}</span>
               <span><i class="fa-solid fa-location-dot mr-1 text-gold-600"></i>${ev.venue}</span>
             </div>
-            ${ev.status === 'Upcoming' ? `
-              <div class="mt-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200">
-                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800 mb-1.5">
-                  <i class="fa-solid fa-hourglass-half mr-1"></i>Countdown to Event
-                </div>
-                <div class="flex flex-wrap gap-1.5" data-countdown-date="${ev.date}"></div>
-              </div>` : ''}
             <p class="text-sm text-slate-600 mt-3 leading-relaxed">${ev.description}</p>
           </div>
           ${ev.status === 'Past' ? `
@@ -1039,57 +777,6 @@
             </div>` : ''}
         </div>`;
       }).join('');
-
-      updateEventCountdowns();
-      if (countdownInterval) clearInterval(countdownInterval);
-      countdownInterval = setInterval(updateEventCountdowns, 1000);
-    }
-
-    function openEventModal(id = null) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const ev = id ? appData.events.find(e => e.id === id) : {};
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} Event</h3>
-        <form onsubmit="saveEvent(event, '${id || ''}')" class="space-y-3">
-          <input type="text" id="ev-title" required value="${ev?.title || ''}" placeholder="Event Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input type="date" id="ev-date" required value="${ev?.date || '2027-12-26'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input type="text" id="ev-venue" required value="${ev?.venue || ''}" placeholder="Venue" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <select id="ev-status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-            <option value="Upcoming" ${ev?.status==='Upcoming'?'selected':''}>Upcoming</option>
-            <option value="Past" ${ev?.status==='Past'?'selected':''}>Past</option>
-          </select>
-          <textarea id="ev-desc" rows="3" required placeholder="Description" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${ev?.description || ''}</textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save Event</button>
-        </form>
-      `);
-    }
-
-    function saveEvent(e, id) {
-      e.preventDefault();
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const existing = id ? appData.events.find(x => x.id === id) : null;
-      const obj = {
-        id: id || uid('e'),
-        title: document.getElementById('ev-title').value.trim(),
-        date: document.getElementById('ev-date').value,
-        venue: document.getElementById('ev-venue').value.trim(),
-        status: document.getElementById('ev-status').value,
-        description: document.getElementById('ev-desc').value.trim(),
-        attendees: existing?.attendees || [],
-      };
-      if (id) {
-        const idx = appData.events.findIndex(x => x.id === id);
-        if (idx > -1) appData.events[idx] = obj;
-      } else {
-        appData.events.unshift(obj);
-      }
-      saveData(); closeModal(); renderEvents(); showToast('Event saved');
-    }
-
-    function deleteEvent(id) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      appData.events = appData.events.filter(e => e.id !== id);
-      saveData(); renderEvents(); showToast('Event deleted', 'info');
     }
 
     function addAttendee(eventId) {
@@ -1121,88 +808,81 @@
       const icon = document.getElementById('mobile-menu-icon');
       const show = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
       menu.classList.toggle('hidden', !show);
-      if (icon) {
-        icon.classList.toggle('fa-bars', !show);
-        icon.classList.toggle('fa-xmark', show);
+      icon.className = show ? 'fa-solid fa-xmark text-lg' : 'fa-solid fa-bars text-lg';
+    }
+
+    function renderAdminControls() {
+      const wrap = document.getElementById('admin-controls');
+      const banner = document.getElementById('admin-banner');
+      if (isAdmin) {
+        wrap.innerHTML = `
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-gold-500/20 text-gold-400 border border-gold-400/40 text-xs font-semibold">
+            <i class="fa-solid fa-shield-halved"></i> Admin
+          </span>
+          <button onclick="adminLogout()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
+            Logout
+          </button>
+        `;
+        banner.classList.remove('hidden');
+        document.querySelectorAll('.admin-only').forEach(el => el.classList.remove('hidden'));
+      } else {
+        wrap.innerHTML = `
+          <button onclick="openAdminLoginModal()" class="px-3.5 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-user-shield"></i> <span>Admin Login</span>
+          </button>
+        `;
+        banner.classList.add('hidden');
+        document.querySelectorAll('.admin-only').forEach(el => el.classList.add('hidden'));
       }
+      const lockIcon = document.getElementById('nav-finance-lock');
+      if (lockIcon) {
+        lockIcon.className = (isAdmin || isFinanceUnlocked)
+          ? 'fa-solid fa-lock-open text-[10px] text-emerald-400'
+          : 'fa-solid fa-lock text-[10px] text-gold-400';
+      }
+    }
+
+    function openAdminLoginModal() {
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-1">Admin Login</h3>
+        <p class="text-xs text-slate-500 mb-4">Only Admin can add, edit, or delete portal records.</p>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Username</label>
+            <input type="text" id="login-user" required placeholder="admin" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+            <input type="password" id="login-pass" required placeholder="admin123" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <p id="login-error" class="hidden text-xs text-rose-600 font-medium"></p>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition">
+            Sign In as Admin
+          </button>
+        </form>
+        <div class="mt-4 p-3 rounded-xl bg-slate-100 text-[11px] text-slate-600">
+          <strong>Demo Credentials:</strong> Username: <code>admin</code> | Password: <code>admin123</code>
+        </div>
+      `);
     }
 
     function handleAdminLogin(e) {
       e.preventDefault();
-      const user = document.getElementById('login-user').value.trim();
-      const pass = document.getElementById('login-pass').value;
-      const err = document.getElementById('login-error');
-
-      const expectedUser = appData.settings?.adminUsername || DEFAULT_ADMIN_USER;
-      const expectedPass = appData.settings?.adminPassword || DEFAULT_ADMIN_PASS;
-
-      if (user === expectedUser && pass === expectedPass) {
+      const u = document.getElementById('login-user').value.trim();
+      const p = document.getElementById('login-pass').value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
         isAdmin = true;
+        isFinanceUnlocked = true;
         sessionStorage.setItem('jhsr_admin', 'true');
+        sessionStorage.setItem('jhsr_finance_unlocked', 'true');
         closeModal();
         renderAll();
-        showToast('Signed in as Admin');
+        showToast('Logged in as Admin');
       } else {
-        err.textContent = 'Invalid admin credentials. Please try again.';
+        const err = document.getElementById('login-error');
+        err.textContent = 'Invalid credentials. Try admin / admin123';
         err.classList.remove('hidden');
       }
-    }
-
-    function openChangePasswordsModal(focusTarget = 'all') {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-1">Change Passwords & Admin ID</h3>
-        <p class="text-xs text-slate-500 mb-4">Enter new Admin credentials and/or a new Financial Details viewer password.</p>
-        <form onsubmit="savePasswords(event)" class="space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">New Admin ID (Username)</label>
-            <input type="text" id="pw-admin-user" required autocomplete="off" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">New Admin Password</label>
-            <input type="password" id="pw-admin-pass" required autocomplete="new-password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
-          </div>
-          <div class="pt-2 border-t border-slate-200">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">New Financial Details Viewer Password</label>
-            <input type="password" id="pw-viewer-pass" required autocomplete="new-password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
-          </div>
-          <p id="pw-error" class="hidden text-xs text-rose-600 font-medium"></p>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition">
-            Save Credentials
-          </button>
-        </form>
-      `);
-
-      setTimeout(() => {
-        if (focusTarget === 'viewer') {
-          document.getElementById('pw-viewer-pass')?.focus();
-        } else if (focusTarget === 'admin') {
-          document.getElementById('pw-admin-user')?.focus();
-        }
-      }, 0);
-    }
-
-    function savePasswords(e) {
-      e.preventDefault();
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const newUser = document.getElementById('pw-admin-user').value.trim();
-      const newAdminPass = document.getElementById('pw-admin-pass').value;
-      const newViewerPass = document.getElementById('pw-viewer-pass').value;
-      const err = document.getElementById('pw-error');
-
-      if (!newUser || newAdminPass.length < 4 || newViewerPass.length < 4) {
-        err.textContent = 'Username is required and passwords must be at least 4 characters.';
-        err.classList.remove('hidden');
-        return;
-      }
-
-      appData.settings = appData.settings || {};
-      appData.settings.adminUsername = newUser;
-      appData.settings.adminPassword = newAdminPass;
-      appData.settings.viewerPassword = newViewerPass;
-      saveData();
-      closeModal();
-      showToast('Admin and Viewer passwords updated');
     }
 
     function adminLogout() {
@@ -1231,8 +911,7 @@
     function unlockFinance(e) {
       e.preventDefault();
       const val = document.getElementById('finance-password-input').value;
-      const expectedViewerPass = appData.settings?.viewerPassword || DEFAULT_VIEWER_PASSWORD;
-      if (val === expectedViewerPass) {
+      if (val === VIEWER_PASSWORD) {
         isFinanceUnlocked = true;
         sessionStorage.setItem('jhsr_finance_unlocked', 'true');
         document.getElementById('finance-password-input').value = '';
@@ -1242,7 +921,7 @@
         showToast('Financial Details unlocked');
       } else {
         const err = document.getElementById('finance-gate-error');
-        err.textContent = 'Incorrect viewer password. Please try again.';
+        err.textContent = 'Incorrect viewer password. Please use Viewer0407.';
         err.classList.remove('hidden');
       }
     }
@@ -1274,590 +953,17 @@
     }
 
     // =========================================================================
-    // 5A. MONTHLY COLLECTION TRACKER (Jan 2027+)
+    // 5B. REUNION DETAILS (MEMBER COLLECTION & EXPENSES SUB-TABS)
     // =========================================================================
-    function monthsSinceStart(ymStr) {
-      const [y, m] = (ymStr || '2027-04').split('-').map(Number);
-      if (!y || !m) return 1;
-      const diff = (y - START_YEAR) * 12 + (m - START_MONTH) + 1;
-      return Math.max(1, diff);
-    }
-
-    function updateReferenceMonth(val) {
-      if (!val || val < '2027-01') val = '2027-01';
-      appData.settings.referenceMonth = val;
-      saveData();
-      renderMonthlyCollection();
-    }
-
-    function openSetRateModal() {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const cur = Number(appData.settings?.monthlyRate || 100);
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-3">Set Monthly Amount per Member</h3>
-        <form onsubmit="saveMonthlyRate(event)" class="space-y-3">
-          <input type="number" min="1" id="rate-input" required value="${cur}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save Rate</button>
-        </form>
-      `);
-    }
-
-    function saveMonthlyRate(e) {
-      e.preventDefault();
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      appData.settings.monthlyRate = Math.max(1, Number(document.getElementById('rate-input').value));
-      saveData(); closeModal(); renderMonthlyCollection(); showToast('Monthly rate updated');
-    }
-
-    function openPaymentModal(memberId = '') {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const today = new Date().toISOString().slice(0, 10);
-      const rate = Number(appData.settings?.monthlyRate || 100);
-      const options = (appData.classmates || []).map(c =>
-        `<option value="${c.id}" ${c.id === memberId ? 'selected' : ''}>${c.name}</option>`
-      ).join('');
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-4">Record Monthly Collection</h3>
-        <form onsubmit="savePayment(event)" class="space-y-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Member</label>
-            <select id="pay-member" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-              <option value="">-- Select Member --</option>
-              ${options}
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (₹${rate} = 1 month)</label>
-            <input type="number" min="${rate}" step="${rate}" id="pay-amount" required value="${rate}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Payment Date</label>
-            <input type="date" id="pay-date" required value="${today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Note</label>
-            <input type="text" id="pay-note" placeholder="e.g., Jan–Apr 2027 or Advance" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Save Payment</button>
-        </form>
-      `);
-    }
-
-    function savePayment(e) {
-      e.preventDefault();
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const memberId = document.getElementById('pay-member').value;
-      if (!memberId) return showToast('Please select a member.', 'error');
-      appData.payments.unshift({
-        id: uid('p'),
-        memberId,
-        amount: Number(document.getElementById('pay-amount').value),
-        date: document.getElementById('pay-date').value,
-        note: document.getElementById('pay-note').value.trim(),
+    function switchReunionSubTab(tab) {
+      document.querySelectorAll('.reunion-subtab').forEach(b => {
+        const active = b.dataset.rstab === tab;
+        b.className = active
+          ? 'reunion-subtab px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 text-xs font-semibold transition'
+          : 'reunion-subtab px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold transition';
       });
-      saveData(); closeModal(); renderMonthlyCollection(); showToast('Payment recorded');
-    }
-
-    function clearMemberPayments(memberId) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      appData.payments = (appData.payments || []).filter(p => p.memberId !== memberId);
-      saveData(); renderMonthlyCollection(); showToast('Member payment history cleared', 'info');
-    }
-
-    function renderMonthlyCollection() {
-      const tbody = document.getElementById('monthly-collection-tbody');
-      const kpis = document.getElementById('monthly-kpi-cards');
-      if (!tbody || !kpis) return;
-
-      const rate = Math.max(1, Number(appData.settings?.monthlyRate || 100));
-      const refMonth = appData.settings?.referenceMonth || '2027-04';
-      const refInput = document.getElementById('ref-month-input');
-      const refLabel = document.getElementById('ref-month-label');
-      if (refInput) refInput.value = refMonth;
-      if (refLabel) refLabel.textContent = refMonth;
-      document.getElementById('display-monthly-rate').textContent = formatINR(rate);
-
-      const dueMonths = monthsSinceStart(refMonth);
-      const q = (document.getElementById('collection-search')?.value || '').trim().toLowerCase();
-
-      let totalCollected = 0;
-      let totalPendingAmt = 0;
-      let advanceMembersCount = 0;
-      let pendingMembersCount = 0;
-
-      const rows = (appData.classmates || [])
-        .filter(c => !q || (c.name || '').toLowerCase().includes(q))
-        .map(c => {
-          const memberPays = (appData.payments || []).filter(p => p.memberId === c.id);
-          const totalPaid = memberPays.reduce((s, p) => s + Number(p.amount || 0), 0);
-          totalCollected += totalPaid;
-
-          const latestDate = memberPays
-            .map(p => p.date)
-            .filter(Boolean)
-            .sort()
-            .pop() || '—';
-
-          const monthsPaid = Math.floor(totalPaid / rate);
-          const diffMonths = monthsPaid - dueMonths;
-          const pendingMonths = diffMonths < 0 ? Math.abs(diffMonths) : 0;
-          const advanceMonths = diffMonths > 0 ? diffMonths : 0;
-          const amountNotPaid = pendingMonths * rate;
-
-          totalPendingAmt += amountNotPaid;
-          if (advanceMonths > 0) advanceMembersCount++;
-          if (pendingMonths > 0) pendingMembersCount++;
-
-          const yrs = (pendingMonths / 12).toFixed(1);
-          const qtrs = (pendingMonths / 3).toFixed(1);
-
-          const statusBadge = advanceMonths > 0
-            ? `<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">Advance (${advanceMonths}m)</span>`
-            : pendingMonths === 0
-              ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Up to Date</span>`
-              : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Pending</span>`;
-
-          return `
-            <tr class="hover:bg-slate-50">
-              <td class="py-3 px-4 font-semibold text-navy-900 whitespace-nowrap">${c.name}</td>
-              <td class="py-3 px-3 text-slate-600">${formatINR(rate)}</td>
-              <td class="py-3 px-3 text-slate-600 whitespace-nowrap">${latestDate}</td>
-              <td class="py-3 px-3 font-bold text-emerald-700">${formatINR(totalPaid)}</td>
-              <td class="py-3 px-3 text-navy-900 font-semibold">${monthsPaid} m</td>
-              <td class="py-3 px-3 whitespace-nowrap">${statusBadge}</td>
-              <td class="py-3 px-3 text-xs text-slate-600 whitespace-nowrap">${pendingMonths}m | ${qtrs}q | ${yrs}y</td>
-              <td class="py-3 px-3 font-semibold ${amountNotPaid>0?'text-rose-600':'text-slate-400'}">${formatINR(amountNotPaid)}</td>
-              <td class="py-3 px-3 font-semibold ${advanceMonths>0?'text-sky-700':'text-slate-400'}">${advanceMonths > 0 ? advanceMonths + ' month' + (advanceMonths>1?'s':'') : '—'}</td>
-              ${isAdmin ? `
-                <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                  <button onclick="openPaymentModal('${c.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">+ Pay</button>
-                  <button onclick="clearMemberPayments('${c.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs" title="Clear"><i class="fa-solid fa-trash"></i></button>
-                </td>` : ''}
-            </tr>`;
-        });
-
-      kpis.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Collection</div>
-          <div class="text-xl font-extrabold text-emerald-600 mt-1">${formatINR(totalCollected)}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Due / Member</div>
-          <div class="text-xl font-extrabold text-navy-900 mt-1">${dueMonths} mo</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Pending Members</div>
-          <div class="text-xl font-extrabold text-rose-600 mt-1">${pendingMembersCount}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Pending Amt</div>
-          <div class="text-xl font-extrabold text-rose-600 mt-1">${formatINR(totalPendingAmt)}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Advance Payers</div>
-          <div class="text-xl font-extrabold text-sky-600 mt-1">${advanceMembersCount}</div>
-        </div>
-      `;
-
-      tbody.innerHTML = rows.length
-        ? rows.join('')
-        : `<tr><td colspan="10" class="py-6 text-center text-slate-400 text-xs">No matching members.</td></tr>`;
-    }
-
-    function deleteReunionEntry(id) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      appData.reunionEntries = appData.reunionEntries.filter(r => r.id !== id);
-      saveData(); renderReunionEntries(); showToast('Entry deleted', 'info');
-    }
-
-    // =========================================================================
-    // 5C. PREVIOUS YEAR REUNION PDFS
-    // =========================================================================
-    function renderPdfs() {
-      const grid = document.getElementById('pdfs-grid');
-      if (!grid) return;
-      grid.innerHTML = (appData.pdfs || []).map(p => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative flex flex-col justify-between gap-3">
-          ${isAdmin ? `
-            <div class="absolute top-3 right-3 flex gap-1">
-              <button onclick="openPdfModal('${p.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
-              <button onclick="deletePdf('${p.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
-            </div>` : ''}
-          <div>
-            <span class="inline-block px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[11px] font-bold">Year ${p.year}</span>
-            <h4 class="font-bold text-navy-900 mt-2 pr-14">${p.title}</h4>
-            <p class="text-xs text-slate-500 mt-1">${p.description || ''}</p>
-          </div>
-          <a href="${p.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline">
-            <i class="fa-brands fa-google-drive"></i> Open PDF on Google Drive
-          </a>
-        </div>
-      `).join('');
-    }
-
-    function openPdfModal(id = null) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const item = id ? appData.pdfs.find(p => p.id === id) : {};
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} Reunion PDF Link</h3>
-        <form onsubmit="savePdf(event, '${id || ''}')" class="space-y-3">
-          <input type="text" id="pdf-title" required value="${item?.title || ''}" placeholder="PDF Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input type="text" id="pdf-year" required value="${item?.year || '2026'}" placeholder="Year (e.g., 2026)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input type="url" id="pdf-url" required value="${item?.url || ''}" placeholder="Google Drive URL" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <textarea id="pdf-desc" rows="2" placeholder="Description" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${item?.description || ''}</textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save PDF Link</button>
-        </form>
-      `);
-    }
-
-    function savePdf(e, id) {
-      e.preventDefault();
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const obj = {
-        id: id || uid('pdf'),
-        title: document.getElementById('pdf-title').value.trim(),
-        year: document.getElementById('pdf-year').value.trim(),
-        url: document.getElementById('pdf-url').value.trim(),
-        description: document.getElementById('pdf-desc').value.trim(),
-      };
-      if (id) {
-        const idx = appData.pdfs.findIndex(p => p.id === id);
-        if (idx > -1) appData.pdfs[idx] = obj;
-      } else {
-        appData.pdfs.unshift(obj);
-      }
-      saveData(); closeModal(); renderPdfs(); showToast('PDF link saved');
-    }
-
-    function deletePdf(id) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      appData.pdfs = appData.pdfs.filter(p => p.id !== id);
-      saveData(); renderPdfs(); showToast('PDF link removed', 'info');
-    }
-
-    // =========================================================================
-    // 6. NOTICES
-    // =========================================================================
-    function renderNotices() {
-      const list = document.getElementById('notices-list');
-      if (!list) return;
-      list.innerHTML = (appData.notices || []).map(n => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative">
-          ${isAdmin ? `
-            <div class="absolute top-4 right-4 flex gap-1">
-              <button onclick="openNoticeModal('${n.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
-              <button onclick="deleteNotice('${n.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
-            </div>` : ''}
-          <div class="text-xs font-semibold text-amber-700"><i class="fa-regular fa-calendar mr-1"></i>${n.date}</div>
-          <h3 class="text-base font-bold text-navy-900 mt-1 pr-14">${n.title}</h3>
-          <p class="text-sm text-slate-600 mt-2 leading-relaxed">${n.message}</p>
-        </div>
-      `).join('');
-    }
-
-    function openNoticeModal(id = null) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const today = new Date().toISOString().slice(0, 10);
-      const item = id ? appData.notices.find(n => n.id === id) : {};
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Post'} Notice</h3>
-        <form onsubmit="saveNotice(event, '${id || ''}')" class="space-y-3">
-          <input type="date" id="n-date" required value="${item?.date || today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input type="text" id="n-title" required value="${item?.title || ''}" placeholder="Notice Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <textarea id="n-msg" rows="4" required placeholder="Announcement message..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${item?.message || ''}</textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Publish Notice</button>
-        </form>
-      `);
-    }
-
-    function saveNotice(e, id) {
-      e.preventDefault();
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const obj = {
-        id: id || uid('n'),
-        date: document.getElementById('n-date').value,
-        title: document.getElementById('n-title').value.trim(),
-        message: document.getElementById('n-msg').value.trim(),
-      };
-      if (id) {
-        const idx = appData.notices.findIndex(n => n.id === id);
-        if (idx > -1) appData.notices[idx] = obj;
-      } else {
-        appData.notices.unshift(obj);
-      }
-      saveData(); closeModal(); renderNotices(); showToast('Notice saved');
-    }
-
-    function deleteNotice(id) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      appData.notices = appData.notices.filter(n => n.id !== id);
-      saveData(); renderNotices(); showToast('Notice deleted', 'info');
-    }
-
-    // =========================================================================
-    // 7. MEMORIES (Photos + Google Docs Links)
-    // =========================================================================
-    function renderMemories() {
-      const grid = document.getElementById('memories-grid');
-      const docsGrid = document.getElementById('memories-docs-grid');
-      if (grid) {
-        grid.innerHTML = (appData.memories || []).map(m => `
-          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm relative group">
-            ${isAdmin ? `
-              <button onclick="deleteMemory('${m.id}')" class="absolute top-2.5 right-2.5 z-10 w-7 h-7 rounded-lg bg-black/60 hover:bg-rose-600 text-white text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
-            <img src="${m.url}" onerror="this.src='https://placehold.co/600x400/0f172a/fbbf24?text=Memory'" alt="${m.caption}" onclick="openLightbox('${m.url}', '${m.caption.replace(/'/g, "\\'")}')" class="w-full h-48 object-cover cursor-pointer group-hover:scale-105 transition duration-300" />
-            <div class="p-3.5 text-xs font-semibold text-navy-900">${m.caption}</div>
-          </div>
-        `).join('');
-      }
-      if (docsGrid) {
-        docsGrid.innerHTML = (appData.memoryDocs || []).map(d => `
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm relative flex flex-col justify-between gap-2">
-            ${isAdmin ? `
-              <div class="absolute top-3 right-3 flex gap-1">
-                <button onclick="openDocLinkModal('${d.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
-                <button onclick="deleteDocLink('${d.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
-              </div>` : ''}
-            <div>
-              <div class="text-[11px] text-slate-400 font-semibold">${d.date || ''}</div>
-              <h4 class="font-bold text-navy-900 text-sm mt-0.5 pr-14">${d.title}</h4>
-              <p class="text-xs text-slate-500 mt-1">${d.description || ''}</p>
-            </div>
-            <a href="${d.url}" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1.5">
-              <i class="fa-solid fa-up-right-from-square"></i> Open Google Doc
-            </a>
-          </div>
-        `).join('');
-      }
-    }
-
-    function openLightbox(url, caption) {
-      document.getElementById('lightbox-img').src = url;
-      document.getElementById('lightbox-caption').textContent = caption;
-      document.getElementById('lightbox').classList.remove('hidden');
-    }
-
-    function openMemoryModal() {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-4">Add Memory Photo</h3>
-        <form onsubmit="saveMemory(event)" class="space-y-3">
-          <input type="text" id="mem-caption" required placeholder="Caption" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input type="url" id="mem-url" required placeholder="Image URL" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Add Photo</button>
-        </form>
-      `);
-    }
-
-    function saveMemory(e) {
-      e.preventDefault();
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      appData.memories.unshift({
-        id: uid('m'),
-        caption: document.getElementById('mem-caption').value.trim(),
-        url: document.getElementById('mem-url').value.trim(),
-      });
-      saveData(); closeModal(); renderMemories(); showToast('Photo added');
-    }
-
-    function deleteMemory(id) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      appData.memories = appData.memories.filter(m => m.id !== id);
-      saveData(); renderMemories(); showToast('Photo deleted', 'info');
-    }
-
-    // =========================================================================
-    // 8. SUGGESTIONS
-    // =========================================================================
-    function renderSuggestions() {
-      const list = document.getElementById('suggestions-list');
-      if (!list) return;
-      appData.suggestions = Array.isArray(appData.suggestions) ? appData.suggestions : [];
-      list.innerHTML = appData.suggestions.map(s => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative">
-          ${isAdmin ? `
-            <button onclick="deleteSuggestion('${s.id}')" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
-          <div class="text-xs font-bold text-navy-900">${s.author || 'Batch Member'} <span class="text-slate-400 font-normal ml-2">${s.date || ''}</span></div>
-          <p class="text-sm text-slate-600 mt-2">${s.text}</p>
-        </div>
-      `).join('');
-    }
-
-    function openSuggestionModal() {
-      const today = new Date().toISOString().slice(0, 10);
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-4">Submit Suggestion</h3>
-        <form onsubmit="saveSuggestion(event, '${today}')" class="space-y-3">
-          <input type="text" id="sug-author" required placeholder="Your Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <textarea id="sug-text" rows="3" required placeholder="Your suggestion..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Submit</button>
-        </form>
-      `);
-    }
-
-    function saveSuggestion(e, date) {
-      e.preventDefault();
-      appData.suggestions = Array.isArray(appData.suggestions) ? appData.suggestions : [];
-      appData.suggestions.unshift({
-        id: uid('s'),
-        author: document.getElementById('sug-author').value.trim(),
-        date,
-        text: document.getElementById('sug-text').value.trim(),
-      });
-      saveData(); closeModal(); renderSuggestions(); showToast('Suggestion submitted');
-    }
-
-    function deleteSuggestion(id) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      appData.suggestions = (appData.suggestions || []).filter(s => s.id !== id);
-      saveData(); renderSuggestions(); showToast('Suggestion deleted', 'info');
-    }
-
-    // =========================================================================
-    // 9. POLLS
-    // =========================================================================
-    function renderPolls() {
-      const list = document.getElementById('polls-list');
-      if (!list) return;
-      list.innerHTML = (appData.polls || []).map(p => {
-        const total = (p.options || []).reduce((s, o) => s + Number(o.votes || 0), 0) || 1;
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative space-y-3">
-            ${isAdmin ? `
-              <button onclick="deletePoll('${p.id}')" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
-            <h3 class="font-bold text-navy-900 pr-8">${p.question}</h3>
-            <div class="space-y-2">
-              ${(p.options || []).map(o => {
-                const pct = Math.round((Number(o.votes || 0) / total) * 100);
-                const voted = p.userVoted === o.id;
-                return `
-                  <button onclick="votePoll('${p.id}', '${o.id}')" class="w-full text-left p-2.5 rounded-xl border ${voted?'border-gold-500 bg-amber-50':'border-slate-200 hover:border-slate-300'} transition">
-                    <div class="flex justify-between text-xs font-semibold text-navy-900">
-                      <span>${o.text} ${voted ? '<i class="fa-solid fa-check text-amber-600 ml-1"></i>' : ''}</span>
-                      <span>${o.votes} (${pct}%)</span>
-                    </div>
-                    <div class="w-full h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden">
-                      <div class="h-full bg-gold-500 rounded-full" style="width:${pct}%"></div>
-                    </div>
-                  </button>`;
-              }).join('')}
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    function votePoll(pollId, optionId) {
-      const poll = appData.polls.find(p => p.id === pollId);
-      if (!poll) return;
-      if (poll.userVoted) {
-        const prev = poll.options.find(o => o.id === poll.userVoted);
-        if (prev && prev.votes > 0) prev.votes--;
-      }
-      const next = poll.options.find(o => o.id === optionId);
-      if (next) next.votes++;
-      poll.userVoted = optionId;
-      saveData(); renderPolls(); showToast('Vote recorded');
-    }
-
-    function openPollModal() {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-4">Create Poll</h3>
-        <form onsubmit="savePoll(event)" class="space-y-3">
-          <input type="text" id="poll-q" required placeholder="Poll Question" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <textarea id="poll-opts" rows="3" required placeholder="Options (one per line)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Create Poll</button>
-        </form>
-      `);
-    }
-
-    function savePoll(e) {
-      e.preventDefault();
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const opts = document.getElementById('poll-opts').value.split('\n').map(s => s.trim()).filter(Boolean);
-      if (opts.length < 2) return showToast('Enter at least 2 options.', 'error');
-      appData.polls.unshift({
-        id: uid('poll'),
-        question: document.getElementById('poll-q').value.trim(),
-        options: opts.map((text, i) => ({ id: 'o' + i + '_' + Date.now(), text, votes: 0 })),
-        userVoted: null,
-      });
-      saveData(); closeModal(); renderPolls(); showToast('Poll created');
-    }
-
-    function deletePoll(id) {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      appData.polls = appData.polls.filter(p => p.id !== id);
-      saveData(); renderPolls(); showToast('Poll deleted', 'info');
-    }
-
-    // =========================================================================
-    // 10. PAYMENT LINK
-    // =========================================================================
-    function renderPaymentCard() {
-      const box = document.getElementById('payment-card-container');
-      if (!box) return;
-      const s = appData.settings || {};
-      box.innerHTML = `
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Batch UPI Payment</span>
-              <h3 class="text-xl font-extrabold text-navy-900 mt-0.5">${s.payeeName || 'JHSR 04-07 Alumni Fund'}</h3>
-            </div>
-            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
-              <i class="fa-solid fa-qrcode"></i>
-            </div>
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] uppercase font-semibold text-slate-500">UPI ID</div>
-              <div class="font-mono font-bold text-navy-900 text-sm">${s.upiId || 'jhsr0407@upi'}</div>
-            </div>
-            <button onclick="copyUpiId('${s.upiId || 'jhsr0407@upi'}')" class="px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 text-xs font-semibold w-fit">
-              <i class="fa-regular fa-copy mr-1"></i> Copy UPI ID
-            </button>
-          </div>
-          <p class="text-xs text-slate-500">${s.paymentNote || ''}</p>
-          <a href="${s.paymentUrl || '#'}" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
-            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Payment Link
-          </a>
-        </div>
-      `;
-    }
-
-    function copyUpiId(upi) {
-      const ta = document.createElement('textarea');
-      ta.value = upi;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast('UPI ID copied'); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    function openPaymentSettingsModal() {
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      const s = appData.settings || {};
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-4">Edit Payment Details</h3>
-        <form onsubmit="savePaymentSettings(event)" class="space-y-3">
-          <input type="text" id="ps-payee" required value="${s.payeeName || ''}" placeholder="Payee Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input type="text" id="ps-upi" required value="${s.upiId || ''}" placeholder="UPI ID" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <input type="url" id="ps-url" required value="${s.paymentUrl || ''}" placeholder="Payment Link URL" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <textarea id="ps-note" rows="2" placeholder="Payment Note" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${s.paymentNote || ''}</textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save Payment Settings</button>
-        </form>
-      `);
-    }
-
-    function savePaymentSettings(e) {
-      e.preventDefault();
-      if (!isAdmin) return showToast('Admin login required.', 'error');
-      appData.settings.payeeName = document.getElementById('ps-payee').value.trim();
-      appData.settings.upiId = document.getElementById('ps-upi').value.trim();
-      appData.settings.paymentUrl = document.getElementById('ps-url').value.trim();
-      appData.settings.paymentNote = document.getElementById('ps-note').value.trim();
-      saveData(); closeModal(); renderPaymentCard(); showToast('Payment settings updated');
+      document.querySelectorAll('.reunion-subpanel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('rstab-' + tab)?.classList.remove('hidden');
     }
 
     function renderReunionEntries() {
@@ -1908,21 +1014,11 @@
       const today = new Date().toISOString().slice(0, 10);
       const item = id ? appData.reunionEntries.find(x => x.id === id) : {};
       const typeVal = item.type || defaultType;
-      const memberOpts = (appData.classmates || []).map(c => `<option value="${c.name}">${c.name}</option>`).join('');
       openModal(`
         <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} ${typeVal === 'Income' ? 'Member Collection' : 'Expense'}</h3>
         <form onsubmit="saveReunionEntry(event, '${id || ''}')" class="space-y-3">
           <input type="date" id="re-date" required value="${item.date || today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          ${typeVal === 'Income' ? `
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Select Member (Dropdown)</label>
-              <select onchange="if(this.value) document.getElementById('re-desc').value=this.value" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white mb-2">
-                <option value="">-- Choose classmate --</option>
-                ${memberOpts}
-              </select>
-              <input type="text" id="re-desc" required value="${item.description || ''}" placeholder="Member Name / Source" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-            </div>` : `
-            <input type="text" id="re-desc" required value="${item.description || ''}" placeholder="Expense Item / Category" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />`}
+          <input type="text" id="re-desc" required value="${item.description || ''}" placeholder="${typeVal==='Income'?'Member Name / Source':'Expense Item / Category'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
           <input type="text" id="re-mode" value="${item.mode || ''}" placeholder="${typeVal==='Income'?'Mode / Notes (e.g., UPI, Cash)':'Paid To / Notes'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
           <select id="re-type" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
             <option value="Income" ${typeVal==='Income'?'selected':''}>Member Collection (Income)</option>
@@ -2144,4 +1240,3 @@
   </script>
 </body>
 </html>
- 
