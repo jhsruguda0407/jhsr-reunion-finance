@@ -1,194 +1,2147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JHSR 04–07 | Monthly Collection</title>
-<style>
-:root{--navy:#17324d;--blue:#2563eb;--bg:#f4f7fb;--line:#e5eaf1;--muted:#64748b;--green:#15803d;--red:#b91c1c;--amber:#b45309}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Arial,sans-serif;color:#172033}
-header{background:linear-gradient(120deg,#17324d,#245b83);color:white;padding:24px max(18px,calc((100% - 1200px)/2))}
-header h1{margin:0;font-size:25px}header p{margin:5px 0 0;color:#dbeafe}
-main{max-width:1200px;margin:22px auto;padding:0 16px}
-.panel,.stat{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 2px 8px #17203308}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin-top:5px}
-.toolbar,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.toolbar{justify-content:space-between;margin-bottom:14px}
-h2{font-size:19px;margin:0 0 12px;color:var(--navy)}h3{font-size:16px;margin:0 0 10px}
-button,.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--blue);color:white;font-weight:600;cursor:pointer}
-button.secondary{background:#e8eef6;color:#17324d}button.danger{background:#fee2e2;color:#991b1b}button.green{background:#dcfce7;color:#166534}
-input,select{padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;min-width:0;font:inherit}
-input:focus,select:focus{outline:2px solid #bfdbfe;border-color:#60a5fa}
-.field{display:flex;flex-direction:column;gap:4px;min-width:150px;flex:1}.field label{font-size:12px;color:var(--muted);font-weight:600}
-.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
-table{width:100%;border-collapse:collapse;min-width:950px;background:white}
-th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{background:#f1f5f9;color:#475569;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
-tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{display:inline-block;padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700}
-.paid{background:#dcfce7;color:#166534}.pending{background:#fee2e2;color:#991b1b}.advance{background:#dbeafe;color:#1d4ed8}
-.section{margin-bottom:16px}.hidden{display:none!important}.note{font-size:13px;color:var(--muted);margin-top:8px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{background:#e8eef6;color:#334155}.tabs button.active{background:var(--blue);color:white}
-.actions{display:flex;gap:6px}.actions button{padding:6px 9px;font-size:12px}
-#loginBox{max-width:420px;margin:35px auto}.right{margin-left:auto}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){header h1{font-size:21px}.formgrid{grid-template-columns:1fr}.stat strong{font-size:21px}.toolbar{align-items:stretch}.toolbar>*{width:100%}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JHSR 04–07 Alumni Batch Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; }
+    .nav-link.active {
+      color: #fbbf24;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+    .finance-tab.active {
+      background-color: #0f172a;
+      color: #fbbf24;
+      border-color: #0f172a;
+    }
+    /* Custom scrollbar & smooth touch scrolling for tables */
+    .table-scroll {
+      -webkit-overflow-scrolling: touch;
+    }
+    .table-scroll::-webkit-scrollbar { height: 6px; }
+    .table-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 999px; }
+    .table-scroll::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 999px; }
+    /* Horizontal scrollable pill nav on mobile */
+    .mobile-pill-scroll {
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-pill-scroll::-webkit-scrollbar { display: none; }
+  </style>
 </head>
-<body>
-<header><h1>JHSR 04–07 | Monthly Collection</h1><p>Monthly contribution ledger · Starting January 2027 · Default contribution ₹100</p></header>
-<main>
-  <section id="loginBox" class="panel">
-    <h2>Administrator access</h2>
-    <p class="muted">Sign in to manage members and monthly payments.</p>
-    <div class="field"><label>Admin password</label><input id="password" type="password" placeholder="Enter admin password"></div>
-    <p><button onclick="login()">Admin Login</button></p>
-    <p class="note">Initial demo password: <b>JHSRAdmin@0407</b>. Change ADMIN_PASSWORD in the script before publishing. This browser-only demo is not secure for a public website.</p>
-  </section>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
 
-  <div id="app" class="hidden">
-    <div class="toolbar">
-      <div><b>Collection period:</b> <span id="periodLabel">January 2027 onward</span></div>
-      <div class="row"><label class="muted">Calculate dues up to</label><input type="month" id="asOfMonth" min="2027-01" value="2027-01" onchange="render()"><button class="secondary" onclick="logout()">Logout</button></div>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4"></div>
+
+  <!-- Header / Top Navigation -->
+  <header class="sticky top-0 z-40 bg-navy-900 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#home" onclick="navigate('home'); return false;" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-extrabold text-sm shadow-md group-hover:scale-105 transition">
+            JHSR
+          </div>
+          <div class="leading-tight">
+            <div class="font-bold text-base sm:text-lg tracking-tight">JHSR <span class="text-gold-400">04–07</span></div>
+            <div class="text-[10px] text-slate-400 uppercase tracking-wider hidden sm:block">Alumni Batch Portal</div>
+          </div>
+        </a>
+        <!-- Right Controls: Home + Admin Login + Mobile Menu -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 sm:gap-2 bg-white/5 border border-white/10 rounded-xl p-1">
+            <button onclick="navigate('home')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition flex items-center gap-1.5 min-h-[34px]">
+              <i class="fa-solid fa-house text-gold-400"></i> <span class="hidden sm:inline">Home</span>
+            </button>
+            <button id="header-admin-login-btn" onclick="openAdminLoginModal()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold transition flex items-center gap-1 min-h-[34px]">
+              <i class="fa-solid fa-shield-halved"></i> <span>Admin Login</span>
+            </button>
+            <div id="admin-controls" class="flex items-center gap-1.5 sm:gap-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition min-h-[40px] min-w-[40px] flex items-center justify-center" aria-label="Toggle Menu">
+            <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+          </button>
+        </div>
+      </div>
     </div>
-    <section class="stats">
-      <div class="stat"><small>Total members</small><strong id="sMembers">0</strong></div>
-      <div class="stat"><small>Members fully paid</small><strong id="sPaid">0</strong></div>
-      <div class="stat"><small>Members with pending</small><strong id="sPending">0</strong></div>
-      <div class="stat"><small>Members paid in advance</small><strong id="sAdvance">0</strong></div>
-      <div class="stat"><small>Total collection received</small><strong id="sCollection">₹0</strong></div>
-      <div class="stat"><small>Total pending amount</small><strong id="sDue">₹0</strong></div>
-      <div class="stat"><small>Total advance amount</small><strong id="sAdvAmount">₹0</strong></div>
-      <div class="stat"><small>Monthly rate total (all members)</small><strong id="sMonthly">₹0</strong></div>
-    </section>
 
-    <section class="panel section">
-      <div class="toolbar"><h2>Member-wise monthly collection</h2><div class="row">
-        <input id="search" placeholder="Search member..." oninput="renderTable()">
-        <select id="filter" onchange="renderTable()"><option value="all">All members</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="advance">Advance paid</option></select>
-      </div></div>
-      <div class="tablewrap"><table><thead><tr>
-        <th>SI No.</th><th>Member name</th><th>Monthly amount</th><th>Total paid</th><th>Months covered</th><th>Last payment</th><th>Paid up to</th><th>Pending months</th><th>Pending quarters</th><th>Pending years</th><th>Pending amount</th><th>Advance months</th><th>Advance amount</th><th>Status</th><th>Actions</th>
-      </tr></thead><tbody id="memberRows"></tbody></table></div>
-      <p class="note">Pending quarters and years are shown as complete 3-month and 12-month blocks, with any remaining months shown in the pending-month count. Payments clear the oldest due months first; any extra months become advance credit.</p>
-    </section>
+    <!-- Mobile Horizontal Scrollable Pill Navigation -->
+    <div class="xl:hidden border-t border-slate-800/80 bg-navy-950/60 px-3 py-2 flex items-center gap-1.5 overflow-x-auto mobile-pill-scroll">
+      <button onclick="navigate('home')" data-nav="home" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Home</button>
+      <button onclick="navigate('classmates')" data-nav="classmates" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Classmates</button>
+      <button onclick="navigate('teachers')" data-nav="teachers" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Teachers</button>
+      <button onclick="navigate('events')" data-nav="events" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Events</button>
+      <button onclick="navigate('finance')" data-nav="finance" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition flex items-center gap-1">
+        <i class="fa-solid fa-lock text-[10px] text-gold-400"></i> Finance
+      </button>
+    </div>
 
-    <section class="panel section">
-      <div class="tabs"><button class="active" id="tabMember" onclick="showTab('member')">Add / Update Member</button><button id="tabPayment" onclick="showTab('payment')">Record Payment</button><button id="tabHistory" onclick="showTab('history')">Payment History</button></div>
-      <div id="memberTab">
-        <h2>Add or update member</h2>
-        <div class="formgrid">
-          <div class="field"><label>Member name</label><input id="memberName" placeholder="Full name"></div>
-          <div class="field"><label>Monthly contribution (₹)</label><input id="memberRate" type="number" min="1" step="1" value="100"></div>
-          <div class="field"><label>Member ID (optional)</label><input id="memberId" placeholder="e.g. JHSR001"></div>
-        </div>
-        <p><button onclick="saveMember()">Save Member</button> <button class="secondary" onclick="clearMemberForm()">Clear</button></p>
-      </div>
-      <div id="paymentTab" class="hidden">
-        <h2>Record monthly payment</h2>
-        <div class="formgrid">
-          <div class="field"><label>Member</label><select id="payMember"></select></div>
-          <div class="field"><label>Amount received (₹)</label><input id="payAmount" type="number" min="1" step="1" placeholder="e.g. 500"></div>
-          <div class="field"><label>Payment date</label><input id="payDate" type="date" value="2027-01-01"></div>
-          <div class="field"><label>Payment mode</label><select id="payMode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Other</option></select></div>
-          <div class="field"><label>Reference / note (optional)</label><input id="payNote" placeholder="Transaction ID or note"></div>
-        </div>
-        <p><button onclick="addPayment()">Save Payment</button></p>
-        <p class="note">The number of months credited is calculated using that member's monthly rate on the payment date. Amount must be an exact multiple of the monthly rate. Changing the rate later will not alter earlier payment credits.</p>
-      </div>
-      <div id="historyTab" class="hidden">
-        <div class="toolbar"><h2>Payment history</h2><select id="historyMember" onchange="renderHistory()"><option value="all">All members</option></select></div>
-        <div class="tablewrap"><table style="min-width:700px"><thead><tr><th>Date</th><th>Member</th><th>Amount</th><th>Rate at payment</th><th>Months credited</th><th>Mode</th><th>Reference / note</th><th>Action</th></tr></thead><tbody id="historyRows"></tbody></table></div>
-      </div>
-    </section>
-    <section class="panel section">
-      <h2>Export reports</h2>
-      <p class="muted">Download the current member summary or the full payment register as CSV, which can be opened in Excel.</p>
-      <div class="row"><button onclick="exportMembers()">Download Member Summary (CSV)</button><button class="secondary" onclick="exportPayments()">Download Payment History (CSV)</button></div>
-    </section>
-    <p class="note">Important: This standalone HTML stores data only in this browser using localStorage. It does not synchronize across devices or users. For a public JHSR website, connect it to Firebase and enforce administrator permissions with Firebase Authentication and database security rules.</p>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden bg-navy-950 border-t border-slate-800 px-4 py-3 space-y-1">
+      <button onclick="navigate('home'); toggleMobileMenu(false)" data-nav="home" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Home</button>
+      <button onclick="navigate('classmates'); toggleMobileMenu(false)" data-nav="classmates" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Classmates</button>
+      <button onclick="navigate('teachers'); toggleMobileMenu(false)" data-nav="teachers" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Teachers</button>
+      <button onclick="navigate('events'); toggleMobileMenu(false)" data-nav="events" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Reunion & Events</button>
+      <button onclick="navigate('finance'); toggleMobileMenu(false)" data-nav="finance" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 flex items-center gap-2">
+        <i class="fa-solid fa-lock text-xs text-gold-400"></i> Financial Details
+      </button>
+      <button onclick="navigate('notices'); toggleMobileMenu(false)" data-nav="notices" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Notice & Announcements</button>
+      <button onclick="navigate('memories'); toggleMobileMenu(false)" data-nav="memories" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Memories</button>
+      <button onclick="navigate('suggestions'); toggleMobileMenu(false)" data-nav="suggestions" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Suggestions</button>
+      <button onclick="navigate('poll'); toggleMobileMenu(false)" data-nav="poll" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Poll</button>
+      <button onclick="navigate('payment'); toggleMobileMenu(false)" data-nav="payment" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Payment Link</button>
+    </div>
+  </header>
+
+  <!-- Admin Mode Banner -->
+  <div id="admin-banner" class="hidden bg-amber-100 border-b border-amber-300 text-amber-950 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    <i class="fa-solid fa-shield-halved mr-1.5 text-amber-700"></i>
+    <strong>Admin Mode Active</strong> — You can now Add, Edit, and Delete all batch records. Financial Details are automatically unlocked.
   </div>
-</main>
-<script>
-const ADMIN_PASSWORD = "JHSRAdmin@0407";
-const START = "2027-01";
-let data = JSON.parse(localStorage.getItem("jhsrMonthlyData") || '{"members":[],"payments":[]}');
-let editingId = null;
-const $ = id => document.getElementById(id);
-const money = n => "₹" + Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2});
-const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function persist(){localStorage.setItem("jhsrMonthlyData",JSON.stringify(data));}
-function login(){if($("password").value===ADMIN_PASSWORD){$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");render();}else alert("Incorrect password.");}
-function logout(){$("app").classList.add("hidden");$("loginBox").classList.remove("hidden");$("password").value="";}
-function showTab(t){["member","payment","history"].forEach(x=>{$(x+"Tab").classList.toggle("hidden",x!==t);$("tab"+x[0].toUpperCase()+x.slice(1)).classList.toggle("active",x===t);});if(t==="payment"||t==="history")populateSelects();}
-function clearMemberForm(){editingId=null;$("memberName").value="";$("memberRate").value=100;$("memberId").value="";}
-function saveMember(){
- const name=$("memberName").value.trim(),rate=Number($("memberRate").value),mid=$("memberId").value.trim();
- if(!name||!Number.isFinite(rate)||rate<=0)return alert("Enter a member name and a valid monthly amount.");
- if(editingId){let m=data.members.find(x=>x.id===editingId);if(m){m.name=name;m.rate=rate;m.memberCode=mid;}}
- else {if(data.members.some(m=>m.name.toLowerCase()===name.toLowerCase()))return alert("This member already exists.");data.members.push({id:Date.now().toString(),name,rate,memberCode:mid});}
- persist();clearMemberForm();render();alert("Member saved.");
-}
-function editMember(id){let m=data.members.find(x=>x.id===id);if(!m)return;editingId=id;$("memberName").value=m.name;$("memberRate").value=m.rate;$("memberId").value=m.memberCode||"";showTab("member");window.scrollTo({top:$("memberTab").getBoundingClientRect().top+scrollY-30,behavior:"smooth"});}
-function deleteMember(id){if(!confirm("Delete this member? Their payment history will also be deleted."))return;data.members=data.members.filter(m=>m.id!==id);data.payments=data.payments.filter(p=>p.memberId!==id);persist();render();}
-function monthIndex(ym){let [y,m]=ym.split("-").map(Number);return y*12+m-1;}
-function monthName(ym){if(!ym)return "—";let [y,m]=ym.split("-").map(Number);return new Date(y,m-1,1).toLocaleString("en-IN",{month:"short",year:"numeric"});}
-function monthsBetween(start,end){return Math.max(0,monthIndex(end)-monthIndex(start)+1);}
-function summary(m){
- const ps=data.payments.filter(p=>p.memberId===m.id);
- const paid=ps.reduce((s,p)=>s+p.months,0), total=ps.reduce((s,p)=>s+p.amount,0);
- const asOf=$("asOfMonth").value||START, dueMonths=monthsBetween(START,asOf);
- const pending=Math.max(0,dueMonths-paid),advance=Math.max(0,paid-dueMonths);
- const last=ps.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
- // Contributions are counted in month-units. Historical rates are preserved on each payment.
- const rate=m.rate;
- return {paid,total,pending,advance,pendingAmount:pending*rate,advanceAmount:advance*rate,last:last?.date||"",paidUpTo:paid?monthName(addMonths(START,paid-1)):"—",status:advance?"Advance":pending?"Pending":"Paid"};
-}
-function addMonths(ym,n){let i=monthIndex(ym)+n,y=Math.floor((i-1)/12),m=i-y*12;return y+"-"+String(m).padStart(2,"0");}
-function render(){
- const asOf=$("asOfMonth").value||START;$("periodLabel").textContent="January 2027 to "+monthName(asOf);
- let sums=data.members.map(m=>({m,s:summary(m)}));
- $("sMembers").textContent=data.members.length;
- $("sPaid").textContent=sums.filter(x=>x.s.pending===0).length;
- $("sPending").textContent=sums.filter(x=>x.s.pending>0).length;
- $("sAdvance").textContent=sums.filter(x=>x.s.advance>0).length;
- $("sCollection").textContent=money(data.payments.reduce((s,p)=>s+p.amount,0));
- $("sDue").textContent=money(sums.reduce((s,x)=>s+x.s.pendingAmount,0));
- $("sAdvAmount").textContent=money(sums.reduce((s,x)=>s+x.s.advanceAmount,0));
- $("sMonthly").textContent=money(data.members.reduce((s,m)=>s+m.rate,0));
- populateSelects();renderTable();renderHistory();
-}
-function renderTable(){
- let q=$("search").value.toLowerCase(),f=$("filter").value;
- let rows=data.members.map((m,i)=>({m,i,s:summary(m)})).filter(x=>(x.m.name+" "+(x.m.memberCode||"")).toLowerCase().includes(q))
- .filter(x=>f==="all"||(f==="paid"&&x.s.pending===0&&x.s.advance===0)||(f==="pending"&&x.s.pending>0)||(f==="advance"&&x.s.advance>0));
- $("memberRows").innerHTML=rows.map(x=>{let s=x.s,m=x.m,quarters=Math.floor(s.pending/3),years=Math.floor(s.pending/12);
- return `<tr><td>${x.i+1}</td><td><b>${esc(m.name)}</b>${m.memberCode?`<br><small class="muted">${esc(m.memberCode)}</small>`:""}</td><td>${money(m.rate)}</td><td>${money(s.total)}</td><td>${s.paid}</td><td>${s.last||"—"}</td><td>${s.paidUpTo}</td><td>${s.pending}</td><td>${quarters}</td><td>${years}</td><td>${money(s.pendingAmount)}</td><td>${s.advance}</td><td>${money(s.advanceAmount)}</td><td><span class="pill ${s.advance?"advance":s.pending?"pending":"paid"}">${s.status}</span></td><td><div class="actions"><button class="secondary" onclick="editMember('${m.id}')">Edit</button><button class="danger" onclick="deleteMember('${m.id}')">Delete</button></div></td></tr>`}).join("")||'<tr><td colspan="15" class="muted">No members added yet.</td></tr>';
-}
-function populateSelects(){
- let opts=data.members.map(m=>`<option value="${m.id}">${esc(m.name)} — ${money(m.rate)}/month</option>`).join("");
- $("payMember").innerHTML=opts||'<option value="">Add a member first</option>';
- let old=$("historyMember").value||"all";$("historyMember").innerHTML='<option value="all">All members</option>'+opts;$("historyMember").value=[...$("historyMember").options].some(o=>o.value===old)?old:"all";
-}
-function addPayment(){
- let m=data.members.find(x=>x.id===$("payMember").value),amount=Number($("payAmount").value),date=$("payDate").value,mode=$("payMode").value;
- if(!m)return alert("Please add/select a member.");if(!Number.isFinite(amount)||amount<=0||!date)return alert("Enter a valid amount and payment date.");
- if(date.slice(0,7)<START)return alert("Monthly collection starts from January 2027.");
- let months=amount/m.rate;if(!Number.isInteger(months))return alert("₹"+amount+" is not an exact multiple of this member's current monthly amount ("+money(m.rate)+"). Please enter an exact multiple.");
- data.payments.push({id:Date.now().toString(),memberId:m.id,amount,rate:m.rate,months,date,mode,note:$("payNote").value.trim()});
- persist();$("payAmount").value="";$("payNote").value="";render();showTab("history");alert("Payment saved. "+months+" month(s) credited.");
-}
-function renderHistory(){
- let f=$("historyMember").value||"all";
- let ps=data.payments.filter(p=>f==="all"||p.memberId===f).slice().sort((a,b)=>b.date.localeCompare(a.date));
- $("historyRows").innerHTML=ps.map(p=>{let m=data.members.find(x=>x.id===p.memberId);return `<tr><td>${p.date}</td><td>${esc(m?.name||"Deleted member")}</td><td>${money(p.amount)}</td><td>${money(p.rate)}</td><td>${p.months}</td><td>${esc(p.mode)}</td><td>${esc(p.note)}</td><td><button class="danger" onclick="deletePayment('${p.id}')">Delete</button></td></tr>`}).join("")||'<tr><td colspan="8" class="muted">No payments recorded.</td></tr>';
-}
-function deletePayment(id){if(!confirm("Delete this payment record?"))return;data.payments=data.payments.filter(p=>p.id!==id);persist();render();}
-function csvDownload(name,rows){let csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");let blob=new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);}
-function exportMembers(){let rows=[["SI No","Member Name","Monthly Amount","Total Paid","Months Covered","Last Payment Date","Paid Up To","Pending Months","Pending Quarters","Pending Years","Pending Amount","Advance Months","Advance Amount","Status"]];data.members.forEach((m,i)=>{let s=summary(m);rows.push([i+1,m.name,m.rate,s.total,s.paid,s.last,s.paidUpTo,s.pending,Math.floor(s.pending/3),Math.floor(s.pending/12),s.pendingAmount,s.advance,s.advanceAmount,s.status]);});csvDownload("JHSR_Monthly_Member_Summary.csv",rows);}
-function exportPayments(){let rows=[["Payment Date","Member Name","Amount","Monthly Rate at Payment","Months Credited","Payment Mode","Reference / Note"]];data.payments.forEach(p=>{let m=data.members.find(x=>x.id===p.memberId);rows.push([p.date,m?.name||"Deleted member",p.amount,p.rate,p.months,p.mode,p.note]);});csvDownload("JHSR_Monthly_Payment_History.csv",rows);}
-$("asOfMonth").value=new Date().toISOString().slice(0,7)<START?START:new Date().toISOString().slice(0,7);
-</script>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 1. HOME ==================== -->
+    <section id="sec-home" class="app-section space-y-8">
+      <!-- Hero -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-indigo-950 text-white p-6 sm:p-10 lg:p-14 shadow-xl">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-gold-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-400 text-xs font-semibold uppercase tracking-wider mb-4">
+            <i class="fa-solid fa-graduation-cap"></i> Official Alumni Portal
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Welcome to the <span class="text-gold-400">JHSR 04–07</span> Batch Family
+          </h1>
+          <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Reconnect with classmates and beloved teachers, relive timeless memories, stay updated on reunions and notices, and transparently track our batch monthly collection starting January 2027.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button onclick="navigate('finance')" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm shadow-md transition flex items-center gap-2">
+              <i class="fa-solid fa-wallet"></i> Financial Details
+            </button>
+            <button onclick="navigate('events')" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-calendar-days"></i> Reunion & Events
+            </button>
+            <button onclick="navigate('payment')" class="px-5 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 font-semibold text-sm transition flex items-center gap-2">
+              <i class="fa-solid fa-qrcode"></i> Pay Monthly (₹100)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="home-stats">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Admin Control Panel (Visible when logged in as Admin) -->
+      <div id="admin-panel-card" class="admin-only hidden bg-white rounded-2xl border border-amber-300 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
+            <i class="fa-solid fa-shield-halved"></i> Admin Control Panel
+          </div>
+          <h2 class="text-lg font-bold text-navy-900 mt-1">Security & Credentials</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Update the Admin ID, Admin password, or Financial Details viewer password.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openChangePasswordsModal('admin')" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-user-gear"></i> Change Admin ID & Password
+          </button>
+          <button onclick="openChangePasswordsModal('viewer')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-key"></i> Change Viewer Password
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Navigation Grid -->
+      <div>
+        <h2 class="text-lg font-bold text-navy-900 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-compass text-gold-600"></i> Explore Portal
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <button onclick="navigate('classmates')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Classmates</h3>
+            <p class="text-xs text-slate-500 mt-1">Browse the JHSR 04–07 batch directory, locations, and contact info.</p>
+          </button>
+          <button onclick="navigate('teachers')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Teachers</h3>
+            <p class="text-xs text-slate-500 mt-1">Honoring the mentors who guided and shaped our 04–07 journey.</p>
+          </button>
+          <button onclick="navigate('finance')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-file-invoice-dollar"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Financial Details</h3>
+            <p class="text-xs text-slate-500 mt-1">Password-protected reunion accounts, monthly collection & past PDFs.</p>
+          </button>
+          <button onclick="navigate('notices')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Notice & Announcements</h3>
+            <p class="text-xs text-slate-500 mt-1">Latest updates, meeting schedules, and official batch notices.</p>
+          </button>
+          <button onclick="navigate('memories')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-images"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Memories</h3>
+            <p class="text-xs text-slate-500 mt-1">Photo gallery of school days, reunions, and unforgettable moments.</p>
+          </button>
+          <button onclick="navigate('poll')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-square-poll-vertical"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Poll & Suggestions</h3>
+            <p class="text-xs text-slate-500 mt-1">Vote on upcoming reunion dates, venues, and share your ideas.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CLASSMATES ==================== -->
+    <section id="sec-classmates" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Classmates Directory</h2>
+          <p class="text-sm text-slate-500">JHSR 04–07 Batch Members</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input type="text" id="classmates-search" oninput="renderClassmates()" placeholder="Search classmate..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 bg-white w-full sm:w-56" />
+          <button onclick="openMemberModal('classmate')" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition">
+            <i class="fa-solid fa-plus"></i> Add Classmate
+          </button>
+        </div>
+      </div>
+      <div id="classmates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- ==================== 3. TEACHERS ==================== -->
+    <section id="sec-teachers" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Respected Teachers</h2>
+          <p class="text-sm text-slate-500">Our guiding lights from 2004 to 2007</p>
+        </div>
+        <button onclick="openMemberModal('teacher')" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition w-fit">
+          <i class="fa-solid fa-plus"></i> Add Teacher
+        </button>
+      </div>
+      <div id="teachers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== 4. REUNION & EVENTS ==================== -->
+    <section id="sec-events" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Reunion & Events</h2>
+          <p class="text-sm text-slate-500">Upcoming gatherings and past celebrations</p>
+        </div>
+        <button onclick="openEventModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition w-fit">
+          <i class="fa-solid fa-plus"></i> Add Event
+        </button>
+      </div>
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ==================== 5. FINANCIAL DETAILS (PROTECTED) ==================== -->
+    <section id="sec-finance" class="app-section hidden space-y-6">
+      <!-- Viewer Password Gate -->
+      <div id="finance-gate" class="max-w-md mx-auto my-8 bg-white rounded-3xl border border-slate-200 shadow-lg p-8 text-center">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl mb-4 shadow-md">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h2 class="text-xl font-bold text-navy-900">Financial Details Protected</h2>
+        <p class="text-sm text-slate-500 mt-2">Enter the viewer password to inspect Reunion Details, Monthly Collection (Jan 2027 onwards), and Previous Year Reunion PDFs.</p>
+        <form onsubmit="unlockFinance(event)" class="mt-6 space-y-3 text-left">
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider">Viewer Password</label>
+          <input type="password" id="finance-password-input" placeholder="Enter viewer password" required class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          <p id="finance-gate-error" class="hidden text-xs text-rose-600 font-medium"></p>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition shadow">
+            <i class="fa-solid fa-lock-open mr-1.5"></i> Unlock Financial Details
+          </button>
+        </form>
+      </div>
+
+      <!-- Unlocked Financial Dashboard -->
+      <div id="finance-content" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-navy-900 flex items-center gap-2">
+              <i class="fa-solid fa-file-invoice-dollar text-gold-600"></i> Financial Details
+            </h2>
+            <p class="text-sm text-slate-500">Transparent accounts for JHSR 04–07 • Monthly Collection begins January 2027</p>
+          </div>
+          <button onclick="lockFinance()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold flex items-center gap-1.5 w-fit transition">
+            <i class="fa-solid fa-lock"></i> Lock View
+          </button>
+        </div>
+
+        <!-- Sub-tabs -->
+        <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+          <button onclick="switchFinanceTab('monthly')" data-ftab="monthly" class="finance-tab active px-4 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold transition">
+            <i class="fa-solid fa-calendar-check mr-1.5"></i> Monthly Collection (Jan 2027+)
+          </button>
+          <button onclick="switchFinanceTab('reunion')" data-ftab="reunion" class="finance-tab px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold transition">
+            <i class="fa-solid fa-champagne-glasses mr-1.5"></i> Reunion Details
+          </button>
+          <button onclick="switchFinanceTab('pdfs')" data-ftab="pdfs" class="finance-tab px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-xs sm:text-sm font-semibold transition">
+            <i class="fa-solid fa-file-pdf mr-1.5"></i> Previous Year Reunion PDF
+          </button>
+        </div>
+
+        <!-- Sub-tab A: Monthly Collection -->
+        <div id="ftab-monthly" class="finance-panel space-y-6">
+          <!-- Controls Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+            <div class="flex flex-wrap items-center gap-4">
+              <div>
+                <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">Monthly Amount / Member</div>
+                <div class="flex items-center gap-2 mt-0.5">
+                  <span class="text-xl font-extrabold text-navy-900" id="display-monthly-rate">₹100</span>
+                  <span class="text-xs text-slate-500">/ month (100 = 1 month)</span>
+                </div>
+              </div>
+              <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+              <div>
+                <label for="ref-month-input" class="block text-[11px] uppercase tracking-wider font-semibold text-slate-500">Reference Current Month</label>
+                <input type="month" id="ref-month-input" min="2027-01" onchange="updateReferenceMonth(this.value)" class="mt-0.5 px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="openSetRateModal()" class="admin-only hidden px-3.5 py-2 rounded-xl border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-sliders"></i> Set Monthly Rate
+              </button>
+              <button onclick="openPaymentModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+                <i class="fa-solid fa-plus"></i> Record Payment (₹100+)
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards -->
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3" id="monthly-kpi-cards"></div>
+
+          <!-- Comprehensive Monthly Collection Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-navy-900 text-sm sm:text-base">Member Monthly Collection Tracker</h3>
+                <p class="text-xs text-slate-500">Calculated from <strong>January 2027</strong> up to reference month (<span id="ref-month-label" class="font-semibold text-navy-900"></span>).</p>
+              </div>
+              <input type="text" id="collection-search" oninput="renderMonthlyCollection()" placeholder="Filter member..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500 w-full sm:w-48" />
+            </div>
+            <div class="overflow-x-auto table-scroll">
+              <table class="w-full text-left border-collapse min-w-[980px]">
+                <thead>
+                  <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                    <th class="py-3 px-4 font-bold">Member Name</th>
+                    <th class="py-3 px-3 font-bold">Monthly Rate</th>
+                    <th class="py-3 px-3 font-bold">Latest Payment Date</th>
+                    <th class="py-3 px-3 font-bold">Total Paid (₹)</th>
+                    <th class="py-3 px-3 font-bold">Months Paid</th>
+                    <th class="py-3 px-3 font-bold">Status</th>
+                    <th class="py-3 px-3 font-bold">Not Paid Since (M | Q | Y)</th>
+                    <th class="py-3 px-3 font-bold">Amount Not Paid (₹)</th>
+                    <th class="py-3 px-3 font-bold">Advance Paid</th>
+                    <th class="py-3 px-4 font-bold text-right admin-only hidden">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-collection-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab B: Reunion Details -->
+        <div id="ftab-reunion" class="finance-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-navy-900 text-lg">Reunion Details</h3>
+              <p class="text-xs text-slate-500">Member collection, expenses details with dates, and net balance</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchReunionSubTab('collection')" data-rstab="collection" class="reunion-subtab px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 text-xs font-semibold transition">
+                <i class="fa-solid fa-hand-holding-dollar mr-1"></i> Member Collection
+              </button>
+              <button onclick="switchReunionSubTab('expenses')" data-rstab="expenses" class="reunion-subtab px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold transition">
+                <i class="fa-solid fa-receipt mr-1"></i> Expenses Details
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="reunion-summary-cards"></div>
+
+          <!-- Member Collection Panel -->
+          <div id="rstab-collection" class="reunion-subpanel space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-navy-900 text-sm">Member Collection Details</h4>
+              <button onclick="openReunionEntryModal('Income')" class="admin-only hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-plus"></i> Add Collection
+              </button>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto table-scroll">
+                <table class="w-full text-left border-collapse min-w-[650px]">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                      <th class="py-3 px-4 font-bold">Date</th>
+                      <th class="py-3 px-4 font-bold">Member / Source</th>
+                      <th class="py-3 px-4 font-bold">Mode / Notes</th>
+                      <th class="py-3 px-4 font-bold text-right">Amount (₹)</th>
+                      <th class="py-3 px-4 font-bold text-right admin-only hidden">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reunion-collection-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expenses Details Panel -->
+          <div id="rstab-expenses" class="reunion-subpanel hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-navy-900 text-sm">Reunion Expenses Details</h4>
+              <button onclick="openReunionEntryModal('Expense')" class="admin-only hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-plus"></i> Add Expense
+              </button>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto table-scroll">
+                <table class="w-full text-left border-collapse min-w-[650px]">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                      <th class="py-3 px-4 font-bold">Date</th>
+                      <th class="py-3 px-4 font-bold">Expense Item / Category</th>
+                      <th class="py-3 px-4 font-bold">Paid To / Notes</th>
+                      <th class="py-3 px-4 font-bold text-right">Amount (₹)</th>
+                      <th class="py-3 px-4 font-bold text-right admin-only hidden">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reunion-expenses-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-tab C: Previous Year Reunion PDF -->
+        <div id="ftab-pdfs" class="finance-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-bold text-navy-900 text-lg">Previous Year Reunion PDF Reports</h3>
+              <p class="text-xs text-slate-500">Google Drive archived financial reports & reunion summaries</p>
+            </div>
+            <button onclick="openPdfModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-semibold flex items-center gap-1.5 w-fit transition">
+              <i class="fa-solid fa-plus"></i> Add PDF Link
+            </button>
+          </div>
+          <div id="pdfs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. NOTICES ==================== -->
+    <section id="sec-notices" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Notice & Announcements</h2>
+          <p class="text-sm text-slate-500">Official batch updates and circulars</p>
+        </div>
+        <button onclick="openNoticeModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+          <i class="fa-solid fa-plus"></i> Post Notice
+        </button>
+      </div>
+      <div id="notices-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== 7. MEMORIES ==================== -->
+    <section id="sec-memories" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Memories Gallery</h2>
+          <p class="text-sm text-slate-500">Timeless moments & shared Google Docs from JHSR 04–07</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openDocLinkModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center gap-2 w-fit transition">
+            <i class="fa-brands fa-google-drive"></i> Add Google Doc Link
+          </button>
+          <button onclick="openMemoryModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+            <i class="fa-solid fa-plus"></i> Add Photo
+          </button>
+        </div>
+      </div>
+      <div id="memories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Google Docs Links Area -->
+      <div class="pt-4 border-t border-slate-200 space-y-4">
+        <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
+          <i class="fa-solid fa-file-lines text-indigo-600"></i> Google Docs & Memory Links
+        </h3>
+        <div id="memories-docs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. SUGGESTIONS ==================== -->
+    <section id="sec-suggestions" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Suggestions</h2>
+          <p class="text-sm text-slate-500">Share ideas for reunions, activities, and batch initiatives</p>
+        </div>
+        <button onclick="openSuggestionModal()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+          <i class="fa-solid fa-lightbulb"></i> Submit Suggestion
+        </button>
+      </div>
+      <div id="suggestions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== 9. POLL ==================== -->
+    <section id="sec-poll" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Batch Polls</h2>
+          <p class="text-sm text-slate-500">Vote on upcoming decisions and see live results</p>
+        </div>
+        <button onclick="openPollModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+          <i class="fa-solid fa-plus"></i> Create Poll
+        </button>
+      </div>
+      <div id="polls-list" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ==================== 10. PAYMENT LINK ==================== -->
+    <section id="sec-payment" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">Payment Link</h2>
+          <p class="text-sm text-slate-500">Pay your monthly contribution (₹100/month) or reunion fee via UPI</p>
+        </div>
+        <button onclick="openPaymentSettingsModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+          <i class="fa-solid fa-pen"></i> Edit Payment Details
+        </button>
+      </div>
+      <div id="payment-card-container" class="max-w-2xl mx-auto"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <div class="font-bold text-white text-base">JHSR <span class="text-gold-400">04–07</span></div>
+        <p class="text-xs mt-1">© <span id="footer-year"></span> JHSR 04–07 Alumni Batch. All rights reserved.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2.5">
+        <div id="footer-social-buttons" class="flex flex-wrap items-center justify-center gap-2">
+          <a id="social-btn-instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold transition hover:border-pink-400 hover:text-pink-300">
+            <i class="fa-brands fa-instagram text-sm"></i>
+            <span>Instagram</span>
+          </a>
+          <a id="social-btn-threads" href="https://www.threads.net/" target="_blank" rel="noopener" aria-label="Threads" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold transition hover:border-slate-300 hover:text-white">
+            <i class="fa-brands fa-threads text-sm"></i>
+            <span>Threads</span>
+          </a>
+          <a id="social-btn-youtube" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold transition hover:border-rose-400 hover:text-rose-300">
+            <i class="fa-brands fa-youtube text-sm"></i>
+            <span>YouTube</span>
+          </a>
+          <a id="social-btn-mail" href="mailto:jhsr0407@gmail.com" aria-label="Mail" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold transition hover:border-gold-400 hover:text-gold-300">
+            <i class="fa-solid fa-envelope text-sm"></i>
+            <span>Mail</span>
+          </a>
+        </div>
+        <div id="footer-social-links" class="flex flex-wrap items-center justify-center gap-2"></div>
+        <button onclick="openSocialLinksModal()" class="admin-only hidden px-3 py-1.5 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 text-gold-400 border border-gold-400/40 text-xs font-semibold transition">
+          <i class="fa-solid fa-pen mr-1"></i> Edit Social Links
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Generic Modal Backdrop -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="if(event.target===this) closeModal()">
+    <div id="modal-box" class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[88vh] overflow-y-auto p-4 sm:p-6 relative">
+      <button onclick="closeModal()" class="absolute top-3 right-3 sm:top-4 sm:right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Memories -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+    <div class="max-w-4xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Memory" class="max-h-[78vh] mx-auto rounded-xl shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="text-white text-sm mt-3"></p>
+      <button onclick="document.getElementById('lightbox').classList.add('hidden')" class="mt-4 px-4 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold">Close</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIG & DEFAULT SEED DATA (Persisted in localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'jhsr_0407_portal_v1';
+    const DEFAULT_VIEWER_PASSWORD = 'Viewer0407';
+    const DEFAULT_ADMIN_USER = 'admin';
+    const DEFAULT_ADMIN_PASS = 'admin123';
+    const START_YEAR = 2027;
+    const START_MONTH = 1; // January 2027
+
+    function getDefaultData() {
+      return {
+        settings: {
+          viewerPassword: DEFAULT_VIEWER_PASSWORD,
+          adminUsername: DEFAULT_ADMIN_USER,
+          adminPassword: DEFAULT_ADMIN_PASS,
+          monthlyRate: 100,
+          referenceMonth: '2027-04', // Default preview month so pending/advance states are clearly visible
+          upiId: 'jhsr0407@upi',
+          payeeName: 'JHSR 04-07 Alumni Fund',
+          paymentUrl: 'https://upi.me/pay?pa=jhsr0407@upi&pn=JHSR%2004-07&am=100&cu=INR',
+          paymentNote: 'Please mention your Name & Month (e.g., "Rahul - Jan 2027") in the UPI remark.'
+        },
+        classmates: [
+          { id: 'c1', name: 'Rajesh Kumar', role: 'Software Engineer', location: 'Bengaluru', phone: '9876543210', email: 'rajesh@example.com', photo: 'https://placehold.co/300x300/1e293b/fbbf24?text=RK' },
+          { id: 'c2', name: 'Priya Mohanty', role: 'Bank Manager', location: 'Bhubaneswar', phone: '9876543211', email: 'priya@example.com', photo: 'https://placehold.co/300x300/312e81/fbbf24?text=PM' },
+          { id: 'c3', name: 'Suresh Nayak', role: 'Civil Engineer', location: 'Rourkela', phone: '9876543212', email: 'suresh@example.com', photo: 'https://placehold.co/300x300/0f172a/fbbf24?text=SN' },
+          { id: 'c4', name: 'Anita Das', role: 'Doctor', location: 'Cuttack', phone: '9876543213', email: 'anita@example.com', photo: 'https://placehold.co/300x300/1e3a8a/fbbf24?text=AD' },
+          { id: 'c5', name: 'Deepak Sahoo', role: 'Entrepreneur', location: 'Sambalpur', phone: '9876543214', email: 'deepak@example.com', photo: 'https://placehold.co/300x300/334155/fbbf24?text=DS' },
+          { id: 'c6', name: 'Sunita Behera', role: 'Lecturer', location: 'Berhampur', phone: '9876543215', email: 'sunita@example.com', photo: 'https://placehold.co/300x300/3730a3/fbbf24?text=SB' },
+        ],
+        teachers: [
+          { id: 't1', name: 'Sri B. K. Panda', subject: 'Mathematics', phone: '9437000101', location: 'JHSR Campus', photo: 'https://placehold.co/300x300/78350f/fef3c7?text=BKP' },
+          { id: 't2', name: 'Smt. S. Mishra', subject: 'English Literature', phone: '9437000102', location: 'JHSR Campus', photo: 'https://placehold.co/300x300/92400e/fef3c7?text=SM' },
+          { id: 't3', name: 'Sri R. N. Tripathy', subject: 'Science & Physics', phone: '9437000103', location: 'Bhubaneswar', photo: 'https://placehold.co/300x300/451a03/fef3c7?text=RNT' },
+        ],
+        events: [
+          { id: 'e1', title: 'Grand JHSR 04–07 Reunion 2027', date: '2027-12-26', venue: 'JHSR School Ground & Banquet Hall', status: 'Upcoming', description: 'Celebrating 20 years of friendship! Cultural programs, teacher felicitation, lunch, and evening bonfire.', attendees: [] },
+          { id: 'e2', title: 'Annual Get-Together 2025', date: '2025-12-28', venue: 'Hotel Grand Palace', status: 'Past', description: 'Memorable gathering with classmates and teachers. Group photos and financial review completed.', attendees: ['c1', 'c2', 'c3', 'c4'] },
+        ],
+        // Each payment entry: adding ₹100 counts as 1 month paid (based on monthlyRate)
+        payments: [
+          { id: 'p1', memberId: 'c1', amount: 400, date: '2027-04-02', note: 'Jan–Apr 2027' },
+          { id: 'p2', memberId: 'c2', amount: 600, date: '2027-03-15', note: 'Paid 2 months advance (Jan–Jun)' },
+          { id: 'p3', memberId: 'c3', amount: 200, date: '2027-02-10', note: 'Jan–Feb 2027' },
+          { id: 'p4', memberId: 'c4', amount: 400, date: '2027-04-05', note: 'Jan–Apr 2027' },
+          { id: 'p5', memberId: 'c5', amount: 100, date: '2027-01-12', note: 'Jan 2027' },
+          // c6 has 0 payments to demonstrate pending months/quarters calculation
+        ],
+        reunionEntries: [
+          { id: 'r1', date: '2025-12-20', description: 'Opening Balance from 2025 Reunion', mode: 'Cash / Bank', type: 'Income', amount: 18500 },
+          { id: 'r2', date: '2025-12-28', description: 'Venue & Catering Advance', mode: 'Hotel Grand Palace', type: 'Expense', amount: 12000 },
+          { id: 'r3', date: '2025-12-28', description: 'Teacher Felicitation Mementos', mode: 'Gift Shop UPI', type: 'Expense', amount: 2500 },
+          { id: 'r4', date: '2026-01-05', description: 'Special Alumni Donation (Rajesh)', mode: 'UPI', type: 'Income', amount: 5000 },
+        ],
+        pdfs: [
+          { id: 'pdf1', title: 'Reunion 2025 Financial Report.pdf', year: '2025', url: 'https://drive.google.com/', description: 'Complete income, expense, and bill summary for 2025 reunion.' },
+          { id: 'pdf2', title: 'Reunion 2024 Audit Summary.pdf', year: '2024', url: 'https://drive.google.com/', description: 'Archived Google Drive PDF report of JHSR 04–07 Reunion 2024.' },
+        ],
+        notices: [
+          { id: 'n1', date: '2026-12-20', title: 'Monthly Collection Starts January 2027', message: 'All JHSR 04–07 batch members are requested to contribute ₹100 per month starting January 2027. Every ₹100 added counts as 1 month paid.' },
+          { id: 'n2', date: '2026-12-15', title: 'Confirm Reunion 2027 Attendance', message: 'Please cast your vote in the Poll section regarding preferred dates and venue for our 20th-year reunion.' },
+        ],
+        memories: [
+          { id: 'm1', caption: 'School Farewell Day 2007', url: 'https://placehold.co/600x400/0f172a/fbbf24?text=Farewell+2007' },
+          { id: 'm2', caption: 'Annual Sports Meet Champions', url: 'https://placehold.co/600x400/1e3a8a/ffffff?text=Sports+Meet' },
+          { id: 'm3', caption: 'Reunion 2025 Group Photo', url: 'https://placehold.co/600x400/312e81/fbbf24?text=Reunion+2025' },
+        ],
+        memoryDocs: [
+          { id: 'md1', title: 'JHSR 04–07 Reunion 2025 Album Notes', date: '2025-12-30', description: 'Shared Google Doc containing speeches, stories, and reunion highlights.', url: 'https://docs.google.com/' },
+        ],
+        socialLinks: [
+          { id: 'sl1', name: 'Instagram', icon: 'fa-brands fa-instagram', url: 'https://instagram.com' },
+          { id: 'sl2', name: 'Threads', icon: 'fa-brands fa-threads', url: 'https://threads.net' },
+          { id: 'sl3', name: 'YouTube', icon: 'fa-brands fa-youtube', url: 'https://youtube.com' },
+          { id: 'sl4', name: 'Mail', icon: 'fa-solid fa-envelope', url: 'mailto:jhsr0407@gmail.com' },
+        ],
+        polls: [
+          {
+            id: 'poll1',
+            question: 'Preferred Venue for Grand Reunion 2027?',
+            options: [
+              { id: 'o1', text: 'JHSR School Campus', votes: 14 },
+              { id: 'o2', text: 'Hotel Grand Palace', votes: 9 },
+              { id: 'o3', text: 'Resort Picnic Spot', votes: 6 },
+            ],
+            userVoted: null
+          }
+        ],
+        suggestions: [
+          { id: 's1', author: 'Rajesh Kumar', date: '2026-12-20', text: 'Let us organize a special tribute corner for all retired teachers during Reunion 2027.' },
+          { id: 's2', author: 'Priya Mohanty', date: '2026-12-22', text: 'Digital batch directory with LinkedIn/WhatsApp opt-in would help everyone stay connected.' },
+        ]
+      };
+    }
+
+    let appData = loadData();
+    let isAdmin = sessionStorage.getItem('jhsr_admin') === 'true';
+    let isFinanceUnlocked = sessionStorage.getItem('jhsr_finance_unlocked') === 'true';
+    let currentSection = 'home';
+    let countdownInterval = null;
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) { console.error(e); }
+      const def = getDefaultData();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(def));
+      return def;
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      renderHomeStats();
+    }
+
+    function uid(prefix = 'id') {
+      return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+    }
+
+    function formatINR(num) {
+      return '₹' + Number(num || 0).toLocaleString('en-IN');
+    }
+
+    function showToast(msg, type = 'success') {
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-navy-900 text-gold-400 border border-gold-500/40'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 ${colors[type] || colors.info}`;
+      el.innerHTML = `<i class="fa-solid ${type==='error'?'fa-circle-exclamation':type==='info'?'fa-circle-info':'fa-circle-check'}"></i><span>${msg}</span>`;
+      document.getElementById('toast-container').appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    // =========================================================================
+    // ADMIN CONTROLS, STATS & DIRECTORY RENDERERS
+    // =========================================================================
+    function renderAdminControls() {
+      const container = document.getElementById('admin-controls');
+      const headerLoginBtn = document.getElementById('header-admin-login-btn');
+      const banner = document.getElementById('admin-banner');
+      const panel = document.getElementById('admin-panel-card');
+
+      document.querySelectorAll('.admin-only').forEach(el => {
+        el.classList.toggle('hidden', !isAdmin);
+      });
+
+      if (banner) banner.classList.toggle('hidden', !isAdmin);
+      if (panel) panel.classList.toggle('hidden', !isAdmin);
+      if (headerLoginBtn) headerLoginBtn.classList.toggle('hidden', isAdmin);
+
+      const adminButtonsHtml = isAdmin ? `
+        <button onclick="openChangePasswordsModal('all')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/30 text-xs font-semibold transition flex items-center gap-1 min-h-[34px]">
+          <i class="fa-solid fa-key"></i> <span class="hidden sm:inline">Passwords</span>
+        </button>
+        <button onclick="adminLogout()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-400/30 text-xs font-semibold transition flex items-center gap-1 min-h-[34px]">
+          <i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Logout</span>
+        </button>
+      ` : '';
+
+      if (container) container.innerHTML = adminButtonsHtml;
+    }
+
+    function openAdminLoginModal() {
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-1">Admin Login</h3>
+        <p class="text-xs text-slate-500 mb-4">Sign in to add, edit, or delete batch records.</p>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Admin ID</label>
+            <input type="text" id="login-user" required autocomplete="username" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+            <input type="password" id="login-pass" required autocomplete="current-password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <p id="login-error" class="hidden text-xs text-rose-600 font-medium"></p>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition">
+            Sign In
+          </button>
+        </form>
+      `);
+    }
+
+    function renderHomeStats() {
+      const statsEl = document.getElementById('home-stats');
+      if (!statsEl) return;
+      const rate = Number(appData.settings?.monthlyRate || 100);
+      const totalMonthly = (appData.payments || []).reduce((s, p) => s + Number(p.amount || 0), 0);
+      const upcomingEvents = (appData.events || []).filter(e => e.status === 'Upcoming').length;
+
+      statsEl.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Classmates</div>
+          <div class="text-2xl font-extrabold text-navy-900 mt-1">${(appData.classmates || []).length}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Teachers</div>
+          <div class="text-2xl font-extrabold text-navy-900 mt-1">${(appData.teachers || []).length}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Upcoming Events</div>
+          <div class="text-2xl font-extrabold text-indigo-600 mt-1">${upcomingEvents}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Monthly Fund (${formatINR(rate)}/m)</div>
+          <div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatINR(totalMonthly)}</div>
+        </div>
+      `;
+    }
+
+    function renderClassmates() {
+      const grid = document.getElementById('classmates-grid');
+      if (!grid) return;
+      const q = (document.getElementById('classmates-search')?.value || '').trim().toLowerCase();
+      const list = (appData.classmates || []).filter(c =>
+        !q || [c.name, c.role, c.location, c.phone, c.email].some(v => (v || '').toLowerCase().includes(q))
+      );
+
+      grid.innerHTML = list.length ? list.map(c => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative flex flex-col gap-3">
+          ${isAdmin ? `
+            <div class="absolute top-3 right-3 flex gap-1">
+              <button onclick="openMemberModal('classmate', '${c.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteMember('classmate', '${c.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+            </div>` : ''}
+          <div class="flex items-center gap-3.5">
+            <img src="${c.photo || 'https://placehold.co/120x120/1e293b/fbbf24?text=JHSR'}" onerror="this.src='https://placehold.co/120x120/1e293b/fbbf24?text=JHSR'" alt="${c.name}" class="w-14 h-14 rounded-2xl object-cover border border-slate-200 shrink-0" />
+            <div class="min-w-0">
+              <h3 class="font-bold text-navy-900 truncate">${c.name}</h3>
+              <p class="text-xs text-amber-700 font-semibold truncate">${c.role || 'Alumni'}</p>
+              <p class="text-xs text-slate-500 truncate"><i class="fa-solid fa-location-dot mr-1"></i>${c.location || '—'}</p>
+            </div>
+          </div>
+          <div class="text-xs text-slate-600 space-y-1 pt-2 border-t border-slate-100">
+            <div><i class="fa-solid fa-phone w-4 text-slate-400"></i>${c.phone || '—'}</div>
+            <div class="truncate"><i class="fa-solid fa-envelope w-4 text-slate-400"></i>${c.email || '—'}</div>
+          </div>
+        </div>
+      `).join('') : `<div class="col-span-full text-center py-10 text-slate-400 text-sm">No classmates found.</div>`;
+    }
+
+    function renderTeachers() {
+      const grid = document.getElementById('teachers-grid');
+      if (!grid) return;
+      const list = appData.teachers || [];
+      grid.innerHTML = list.length ? list.map(t => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative flex items-center gap-4">
+          ${isAdmin ? `
+            <div class="absolute top-3 right-3 flex gap-1">
+              <button onclick="openMemberModal('teacher', '${t.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteMember('teacher', '${t.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+            </div>` : ''}
+          <img src="${t.photo || 'https://placehold.co/120x120/78350f/fef3c7?text=T'}" onerror="this.src='https://placehold.co/120x120/78350f/fef3c7?text=T'" alt="${t.name}" class="w-16 h-16 rounded-2xl object-cover border border-amber-200 shrink-0" />
+          <div class="min-w-0">
+            <h3 class="font-bold text-navy-900 truncate">${t.name}</h3>
+            <p class="text-xs text-amber-700 font-semibold">${t.subject || 'Faculty'}</p>
+            <p class="text-xs text-slate-500 mt-1"><i class="fa-solid fa-location-dot mr-1"></i>${t.location || '—'}</p>
+            <p class="text-xs text-slate-600 mt-0.5"><i class="fa-solid fa-phone mr-1"></i>${t.phone || '—'}</p>
+          </div>
+        </div>
+      `).join('') : `<div class="col-span-full text-center py-10 text-slate-400 text-sm">No teachers added yet.</div>`;
+    }
+
+    function openMemberModal(kind, id = null) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const isClassmate = kind === 'classmate';
+      const list = isClassmate ? appData.classmates : appData.teachers;
+      const item = id ? list.find(x => x.id === id) : {};
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} ${isClassmate ? 'Classmate' : 'Teacher'}</h3>
+        <form onsubmit="saveMember(event, '${kind}', '${id || ''}')" class="space-y-3">
+          <input type="text" id="m-name" required value="${item?.name || ''}" placeholder="Full Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="m-role" required value="${(isClassmate ? item?.role : item?.subject) || ''}" placeholder="${isClassmate ? 'Profession / Role' : 'Subject Taught'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="m-location" value="${item?.location || ''}" placeholder="City / Location" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="m-phone" value="${item?.phone || ''}" placeholder="Phone Number" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          ${isClassmate ? `<input type="email" id="m-email" value="${item?.email || ''}" placeholder="Email Address" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />` : ''}
+          <input type="url" id="m-photo" value="${item?.photo || ''}" placeholder="Photo URL (optional)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save ${isClassmate ? 'Classmate' : 'Teacher'}</button>
+        </form>
+      `);
+    }
+
+    function saveMember(e, kind, id) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const isClassmate = kind === 'classmate';
+      const obj = {
+        id: id || uid(isClassmate ? 'c' : 't'),
+        name: document.getElementById('m-name').value.trim(),
+        location: document.getElementById('m-location').value.trim(),
+        phone: document.getElementById('m-phone').value.trim(),
+        photo: document.getElementById('m-photo').value.trim(),
+      };
+      if (isClassmate) {
+        obj.role = document.getElementById('m-role').value.trim();
+        obj.email = document.getElementById('m-email')?.value.trim() || '';
+        const idx = appData.classmates.findIndex(x => x.id === id);
+        if (idx > -1) appData.classmates[idx] = obj;
+        else appData.classmates.push(obj);
+        renderClassmates();
+      } else {
+        obj.subject = document.getElementById('m-role').value.trim();
+        const idx = appData.teachers.findIndex(x => x.id === id);
+        if (idx > -1) appData.teachers[idx] = obj;
+        else appData.teachers.push(obj);
+        renderTeachers();
+      }
+      saveData(); closeModal(); showToast(`${isClassmate ? 'Classmate' : 'Teacher'} saved`);
+    }
+
+    function deleteMember(kind, id) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      if (kind === 'classmate') {
+        appData.classmates = appData.classmates.filter(x => x.id !== id);
+        renderClassmates();
+      } else {
+        appData.teachers = appData.teachers.filter(x => x.id !== id);
+        renderTeachers();
+      }
+      saveData(); showToast('Record deleted', 'info');
+    }
+
+    // =========================================================================
+    // 4. REUNION & EVENTS (with Countdown Timer + Attendance Dropdown)
+    // =========================================================================
+    function formatCountdownParts(dateStr) {
+      const target = new Date(dateStr + 'T00:00:00').getTime();
+      const diff = target - Date.now();
+      if (Number.isNaN(target) || diff <= 0) return null;
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      return { days, hours, mins, secs };
+    }
+
+    function updateEventCountdowns() {
+      document.querySelectorAll('[data-countdown-date]').forEach(el => {
+        const parts = formatCountdownParts(el.dataset.countdownDate);
+        if (!parts) {
+          el.innerHTML = `<span class="text-xs font-semibold text-emerald-700">Event Day / Completed</span>`;
+          return;
+        }
+        const box = (val, lbl) => `
+          <div class="bg-navy-900 text-white rounded-lg px-2 py-1 min-w-[46px] text-center">
+            <div class="text-xs font-extrabold text-gold-400 leading-tight">${String(val).padStart(2, '0')}</div>
+            <div class="text-[9px] uppercase text-slate-300">${lbl}</div>
+          </div>`;
+        el.innerHTML = box(parts.days, 'Days') + box(parts.hours, 'Hrs') + box(parts.mins, 'Min') + box(parts.secs, 'Sec');
+      });
+    }
+
+    function renderEvents() {
+      const grid = document.getElementById('events-grid');
+      if (!grid) return;
+      grid.innerHTML = (appData.events || []).map(ev => {
+        const attendees = Array.isArray(ev.attendees) ? ev.attendees : [];
+        const attendedChips = attendees.map(mid => {
+          const m = (appData.classmates || []).find(c => c.id === mid);
+          if (!m) return '';
+          return `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-semibold">
+              ${m.name}
+              ${isAdmin ? `<button onclick="removeAttendee('${ev.id}', '${mid}')" class="text-indigo-500 hover:text-rose-600" title="Remove"><i class="fa-solid fa-xmark"></i></button>` : ''}
+            </span>
+          `;
+        }).join('');
+
+        const memberOptions = (appData.classmates || [])
+          .filter(c => !attendees.includes(c.id))
+          .map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+
+        return `
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm relative flex flex-col justify-between gap-4">
+          <div>
+            ${isAdmin ? `
+              <div class="absolute top-4 right-4 flex gap-1">
+                <button onclick="openEventModal('${ev.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
+                <button onclick="deleteEvent('${ev.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+              </div>` : ''}
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${ev.status==='Upcoming'?'bg-emerald-100 text-emerald-700':'bg-slate-100 text-slate-600'}">${ev.status}</span>
+            <h3 class="text-lg font-bold text-navy-900 mt-2 pr-14">${ev.title}</h3>
+            <div class="flex flex-wrap gap-4 text-xs text-slate-500 mt-2">
+              <span><i class="fa-regular fa-calendar mr-1 text-gold-600"></i>${ev.date}</span>
+              <span><i class="fa-solid fa-location-dot mr-1 text-gold-600"></i>${ev.venue}</span>
+            </div>
+            ${ev.status === 'Upcoming' ? `
+              <div class="mt-3 p-3 rounded-xl bg-amber-50/80 border border-amber-200">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800 mb-1.5">
+                  <i class="fa-solid fa-hourglass-half mr-1"></i>Countdown to Event
+                </div>
+                <div class="flex flex-wrap gap-1.5" data-countdown-date="${ev.date}"></div>
+              </div>` : ''}
+            <p class="text-sm text-slate-600 mt-3 leading-relaxed">${ev.description}</p>
+          </div>
+          ${ev.status === 'Past' ? `
+            <div class="pt-4 border-t border-slate-100 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-navy-900"><i class="fa-solid fa-user-check text-emerald-600 mr-1.5"></i>Attended: ${attendees.length} Member${attendees.length===1?'':'s'}</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${attendedChips || '<span class="text-xs text-slate-400">No attendees recorded yet.</span>'}</div>
+              ${isAdmin ? `
+                <div class="flex gap-2 pt-1">
+                  <select id="att-select-${ev.id}" class="flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-gold-500">
+                    <option value="">-- Select member --</option>
+                    ${memberOptions}
+                  </select>
+                  <button onclick="addAttendee('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-semibold whitespace-nowrap">Add Attendee</button>
+                </div>` : ''}
+            </div>` : ''}
+        </div>`;
+      }).join('');
+
+      updateEventCountdowns();
+      if (countdownInterval) clearInterval(countdownInterval);
+      countdownInterval = setInterval(updateEventCountdowns, 1000);
+    }
+
+    function openEventModal(id = null) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const ev = id ? appData.events.find(e => e.id === id) : {};
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} Event</h3>
+        <form onsubmit="saveEvent(event, '${id || ''}')" class="space-y-3">
+          <input type="text" id="ev-title" required value="${ev?.title || ''}" placeholder="Event Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="date" id="ev-date" required value="${ev?.date || '2027-12-26'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="ev-venue" required value="${ev?.venue || ''}" placeholder="Venue" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <select id="ev-status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+            <option value="Upcoming" ${ev?.status==='Upcoming'?'selected':''}>Upcoming</option>
+            <option value="Past" ${ev?.status==='Past'?'selected':''}>Past</option>
+          </select>
+          <textarea id="ev-desc" rows="3" required placeholder="Description" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${ev?.description || ''}</textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save Event</button>
+        </form>
+      `);
+    }
+
+    function saveEvent(e, id) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const existing = id ? appData.events.find(x => x.id === id) : null;
+      const obj = {
+        id: id || uid('e'),
+        title: document.getElementById('ev-title').value.trim(),
+        date: document.getElementById('ev-date').value,
+        venue: document.getElementById('ev-venue').value.trim(),
+        status: document.getElementById('ev-status').value,
+        description: document.getElementById('ev-desc').value.trim(),
+        attendees: existing?.attendees || [],
+      };
+      if (id) {
+        const idx = appData.events.findIndex(x => x.id === id);
+        if (idx > -1) appData.events[idx] = obj;
+      } else {
+        appData.events.unshift(obj);
+      }
+      saveData(); closeModal(); renderEvents(); showToast('Event saved');
+    }
+
+    function deleteEvent(id) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.events = appData.events.filter(e => e.id !== id);
+      saveData(); renderEvents(); showToast('Event deleted', 'info');
+    }
+
+    function addAttendee(eventId) {
+      const sel = document.getElementById('att-select-' + eventId);
+      const mid = sel?.value;
+      if (!mid) return showToast('Please select a member from the dropdown.', 'info');
+      const ev = appData.events.find(e => e.id === eventId);
+      if (!ev) return;
+      ev.attendees = Array.isArray(ev.attendees) ? ev.attendees : [];
+      if (!ev.attendees.includes(mid)) {
+        ev.attendees.push(mid);
+        saveData();
+        renderEvents();
+        showToast('Attendee added to reunion');
+      }
+    }
+
+    function removeAttendee(eventId, memberId) {
+      const ev = appData.events.find(e => e.id === eventId);
+      if (!ev || !Array.isArray(ev.attendees)) return;
+      ev.attendees = ev.attendees.filter(id => id !== memberId);
+      saveData();
+      renderEvents();
+      showToast('Attendee removed', 'info');
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      const show = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !show);
+      if (icon) {
+        icon.classList.toggle('fa-bars', !show);
+        icon.classList.toggle('fa-xmark', show);
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('login-user').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      const err = document.getElementById('login-error');
+
+      const expectedUser = appData.settings?.adminUsername || DEFAULT_ADMIN_USER;
+      const expectedPass = appData.settings?.adminPassword || DEFAULT_ADMIN_PASS;
+
+      if (user === expectedUser && pass === expectedPass) {
+        isAdmin = true;
+        sessionStorage.setItem('jhsr_admin', 'true');
+        closeModal();
+        renderAll();
+        showToast('Signed in as Admin');
+      } else {
+        err.textContent = 'Invalid admin credentials. Please try again.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function openChangePasswordsModal(focusTarget = 'all') {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-1">Change Passwords & Admin ID</h3>
+        <p class="text-xs text-slate-500 mb-4">Enter new Admin credentials and/or a new Financial Details viewer password.</p>
+        <form onsubmit="savePasswords(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">New Admin ID (Username)</label>
+            <input type="text" id="pw-admin-user" required autocomplete="off" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">New Admin Password</label>
+            <input type="password" id="pw-admin-pass" required autocomplete="new-password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <div class="pt-2 border-t border-slate-200">
+            <label class="block text-xs font-semibold text-slate-600 mb-1">New Financial Details Viewer Password</label>
+            <input type="password" id="pw-viewer-pass" required autocomplete="new-password" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <p id="pw-error" class="hidden text-xs text-rose-600 font-medium"></p>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition">
+            Save Credentials
+          </button>
+        </form>
+      `);
+
+      setTimeout(() => {
+        if (focusTarget === 'viewer') {
+          document.getElementById('pw-viewer-pass')?.focus();
+        } else if (focusTarget === 'admin') {
+          document.getElementById('pw-admin-user')?.focus();
+        }
+      }, 0);
+    }
+
+    function savePasswords(e) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const newUser = document.getElementById('pw-admin-user').value.trim();
+      const newAdminPass = document.getElementById('pw-admin-pass').value;
+      const newViewerPass = document.getElementById('pw-viewer-pass').value;
+      const err = document.getElementById('pw-error');
+
+      if (!newUser || newAdminPass.length < 4 || newViewerPass.length < 4) {
+        err.textContent = 'Username is required and passwords must be at least 4 characters.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      appData.settings = appData.settings || {};
+      appData.settings.adminUsername = newUser;
+      appData.settings.adminPassword = newAdminPass;
+      appData.settings.viewerPassword = newViewerPass;
+      saveData();
+      closeModal();
+      showToast('Admin and Viewer passwords updated');
+    }
+
+    function adminLogout() {
+      isAdmin = false;
+      sessionStorage.removeItem('jhsr_admin');
+      renderAll();
+      showToast('Logged out of Admin Mode', 'info');
+    }
+
+    // Finance Viewer Gate
+    function updateFinanceGateUI() {
+      const gate = document.getElementById('finance-gate');
+      const content = document.getElementById('finance-content');
+      if (isAdmin || isFinanceUnlocked) {
+        gate.classList.add('hidden');
+        content.classList.remove('hidden');
+        renderMonthlyCollection();
+        renderReunionEntries();
+        renderPdfs();
+      } else {
+        gate.classList.remove('hidden');
+        content.classList.add('hidden');
+      }
+    }
+
+    function unlockFinance(e) {
+      e.preventDefault();
+      const val = document.getElementById('finance-password-input').value;
+      const expectedViewerPass = appData.settings?.viewerPassword || DEFAULT_VIEWER_PASSWORD;
+      if (val === expectedViewerPass) {
+        isFinanceUnlocked = true;
+        sessionStorage.setItem('jhsr_finance_unlocked', 'true');
+        document.getElementById('finance-password-input').value = '';
+        document.getElementById('finance-gate-error').classList.add('hidden');
+        renderAdminControls();
+        updateFinanceGateUI();
+        showToast('Financial Details unlocked');
+      } else {
+        const err = document.getElementById('finance-gate-error');
+        err.textContent = 'Incorrect viewer password. Please try again.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function lockFinance() {
+      if (isAdmin) {
+        showToast('Logout of Admin mode to re-lock Financial Details.', 'info');
+        return;
+      }
+      isFinanceUnlocked = false;
+      sessionStorage.removeItem('jhsr_finance_unlocked');
+      renderAdminControls();
+      updateFinanceGateUI();
+      showToast('Financial Details locked', 'info');
+    }
+
+    function switchFinanceTab(tab) {
+      document.querySelectorAll('.finance-tab').forEach(b => {
+        const active = b.dataset.ftab === tab;
+        b.classList.toggle('active', active);
+        if (!active) {
+          b.classList.add('bg-white', 'text-slate-700');
+        } else {
+          b.classList.remove('bg-white', 'text-slate-700');
+        }
+      });
+      document.querySelectorAll('.finance-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('ftab-' + tab).classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 5A. MONTHLY COLLECTION TRACKER (Jan 2027+)
+    // =========================================================================
+    function monthsSinceStart(ymStr) {
+      const [y, m] = (ymStr || '2027-04').split('-').map(Number);
+      if (!y || !m) return 1;
+      const diff = (y - START_YEAR) * 12 + (m - START_MONTH) + 1;
+      return Math.max(1, diff);
+    }
+
+    function updateReferenceMonth(val) {
+      if (!val || val < '2027-01') val = '2027-01';
+      appData.settings.referenceMonth = val;
+      saveData();
+      renderMonthlyCollection();
+    }
+
+    function openSetRateModal() {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const cur = Number(appData.settings?.monthlyRate || 100);
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-3">Set Monthly Amount per Member</h3>
+        <form onsubmit="saveMonthlyRate(event)" class="space-y-3">
+          <input type="number" min="1" id="rate-input" required value="${cur}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save Rate</button>
+        </form>
+      `);
+    }
+
+    function saveMonthlyRate(e) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.settings.monthlyRate = Math.max(1, Number(document.getElementById('rate-input').value));
+      saveData(); closeModal(); renderMonthlyCollection(); showToast('Monthly rate updated');
+    }
+
+    function openPaymentModal(memberId = '') {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const today = new Date().toISOString().slice(0, 10);
+      const rate = Number(appData.settings?.monthlyRate || 100);
+      const options = (appData.classmates || []).map(c =>
+        `<option value="${c.id}" ${c.id === memberId ? 'selected' : ''}>${c.name}</option>`
+      ).join('');
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">Record Monthly Collection</h3>
+        <form onsubmit="savePayment(event)" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Member</label>
+            <select id="pay-member" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+              <option value="">-- Select Member --</option>
+              ${options}
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (₹${rate} = 1 month)</label>
+            <input type="number" min="${rate}" step="${rate}" id="pay-amount" required value="${rate}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Payment Date</label>
+            <input type="date" id="pay-date" required value="${today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Note</label>
+            <input type="text" id="pay-note" placeholder="e.g., Jan–Apr 2027 or Advance" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Save Payment</button>
+        </form>
+      `);
+    }
+
+    function savePayment(e) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const memberId = document.getElementById('pay-member').value;
+      if (!memberId) return showToast('Please select a member.', 'error');
+      appData.payments.unshift({
+        id: uid('p'),
+        memberId,
+        amount: Number(document.getElementById('pay-amount').value),
+        date: document.getElementById('pay-date').value,
+        note: document.getElementById('pay-note').value.trim(),
+      });
+      saveData(); closeModal(); renderMonthlyCollection(); showToast('Payment recorded');
+    }
+
+    function clearMemberPayments(memberId) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.payments = (appData.payments || []).filter(p => p.memberId !== memberId);
+      saveData(); renderMonthlyCollection(); showToast('Member payment history cleared', 'info');
+    }
+
+    function renderMonthlyCollection() {
+      const tbody = document.getElementById('monthly-collection-tbody');
+      const kpis = document.getElementById('monthly-kpi-cards');
+      if (!tbody || !kpis) return;
+
+      const rate = Math.max(1, Number(appData.settings?.monthlyRate || 100));
+      const refMonth = appData.settings?.referenceMonth || '2027-04';
+      const refInput = document.getElementById('ref-month-input');
+      const refLabel = document.getElementById('ref-month-label');
+      if (refInput) refInput.value = refMonth;
+      if (refLabel) refLabel.textContent = refMonth;
+      document.getElementById('display-monthly-rate').textContent = formatINR(rate);
+
+      const dueMonths = monthsSinceStart(refMonth);
+      const q = (document.getElementById('collection-search')?.value || '').trim().toLowerCase();
+
+      let totalCollected = 0;
+      let totalPendingAmt = 0;
+      let advanceMembersCount = 0;
+      let pendingMembersCount = 0;
+
+      const rows = (appData.classmates || [])
+        .filter(c => !q || (c.name || '').toLowerCase().includes(q))
+        .map(c => {
+          const memberPays = (appData.payments || []).filter(p => p.memberId === c.id);
+          const totalPaid = memberPays.reduce((s, p) => s + Number(p.amount || 0), 0);
+          totalCollected += totalPaid;
+
+          const latestDate = memberPays
+            .map(p => p.date)
+            .filter(Boolean)
+            .sort()
+            .pop() || '—';
+
+          const monthsPaid = Math.floor(totalPaid / rate);
+          const diffMonths = monthsPaid - dueMonths;
+          const pendingMonths = diffMonths < 0 ? Math.abs(diffMonths) : 0;
+          const advanceMonths = diffMonths > 0 ? diffMonths : 0;
+          const amountNotPaid = pendingMonths * rate;
+
+          totalPendingAmt += amountNotPaid;
+          if (advanceMonths > 0) advanceMembersCount++;
+          if (pendingMonths > 0) pendingMembersCount++;
+
+          const yrs = (pendingMonths / 12).toFixed(1);
+          const qtrs = (pendingMonths / 3).toFixed(1);
+
+          const statusBadge = advanceMonths > 0
+            ? `<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">Advance (${advanceMonths}m)</span>`
+            : pendingMonths === 0
+              ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Up to Date</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Pending</span>`;
+
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="py-3 px-4 font-semibold text-navy-900 whitespace-nowrap">${c.name}</td>
+              <td class="py-3 px-3 text-slate-600">${formatINR(rate)}</td>
+              <td class="py-3 px-3 text-slate-600 whitespace-nowrap">${latestDate}</td>
+              <td class="py-3 px-3 font-bold text-emerald-700">${formatINR(totalPaid)}</td>
+              <td class="py-3 px-3 text-navy-900 font-semibold">${monthsPaid} m</td>
+              <td class="py-3 px-3 whitespace-nowrap">${statusBadge}</td>
+              <td class="py-3 px-3 text-xs text-slate-600 whitespace-nowrap">${pendingMonths}m | ${qtrs}q | ${yrs}y</td>
+              <td class="py-3 px-3 font-semibold ${amountNotPaid>0?'text-rose-600':'text-slate-400'}">${formatINR(amountNotPaid)}</td>
+              <td class="py-3 px-3 font-semibold ${advanceMonths>0?'text-sky-700':'text-slate-400'}">${advanceMonths > 0 ? advanceMonths + ' month' + (advanceMonths>1?'s':'') : '—'}</td>
+              ${isAdmin ? `
+                <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+                  <button onclick="openPaymentModal('${c.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">+ Pay</button>
+                  <button onclick="clearMemberPayments('${c.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs" title="Clear"><i class="fa-solid fa-trash"></i></button>
+                </td>` : ''}
+            </tr>`;
+        });
+
+      kpis.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Collection</div>
+          <div class="text-xl font-extrabold text-emerald-600 mt-1">${formatINR(totalCollected)}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Due / Member</div>
+          <div class="text-xl font-extrabold text-navy-900 mt-1">${dueMonths} mo</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Pending Members</div>
+          <div class="text-xl font-extrabold text-rose-600 mt-1">${pendingMembersCount}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Pending Amt</div>
+          <div class="text-xl font-extrabold text-rose-600 mt-1">${formatINR(totalPendingAmt)}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Advance Payers</div>
+          <div class="text-xl font-extrabold text-sky-600 mt-1">${advanceMembersCount}</div>
+        </div>
+      `;
+
+      tbody.innerHTML = rows.length
+        ? rows.join('')
+        : `<tr><td colspan="10" class="py-6 text-center text-slate-400 text-xs">No matching members.</td></tr>`;
+    }
+
+    function deleteReunionEntry(id) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.reunionEntries = appData.reunionEntries.filter(r => r.id !== id);
+      saveData(); renderReunionEntries(); showToast('Entry deleted', 'info');
+    }
+
+    // =========================================================================
+    // 5C. PREVIOUS YEAR REUNION PDFS
+    // =========================================================================
+    function renderPdfs() {
+      const grid = document.getElementById('pdfs-grid');
+      if (!grid) return;
+      grid.innerHTML = (appData.pdfs || []).map(p => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative flex flex-col justify-between gap-3">
+          ${isAdmin ? `
+            <div class="absolute top-3 right-3 flex gap-1">
+              <button onclick="openPdfModal('${p.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deletePdf('${p.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+            </div>` : ''}
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[11px] font-bold">Year ${p.year}</span>
+            <h4 class="font-bold text-navy-900 mt-2 pr-14">${p.title}</h4>
+            <p class="text-xs text-slate-500 mt-1">${p.description || ''}</p>
+          </div>
+          <a href="${p.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline">
+            <i class="fa-brands fa-google-drive"></i> Open PDF on Google Drive
+          </a>
+        </div>
+      `).join('');
+    }
+
+    function openPdfModal(id = null) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const item = id ? appData.pdfs.find(p => p.id === id) : {};
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} Reunion PDF Link</h3>
+        <form onsubmit="savePdf(event, '${id || ''}')" class="space-y-3">
+          <input type="text" id="pdf-title" required value="${item?.title || ''}" placeholder="PDF Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="pdf-year" required value="${item?.year || '2026'}" placeholder="Year (e.g., 2026)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="url" id="pdf-url" required value="${item?.url || ''}" placeholder="Google Drive URL" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <textarea id="pdf-desc" rows="2" placeholder="Description" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${item?.description || ''}</textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save PDF Link</button>
+        </form>
+      `);
+    }
+
+    function savePdf(e, id) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const obj = {
+        id: id || uid('pdf'),
+        title: document.getElementById('pdf-title').value.trim(),
+        year: document.getElementById('pdf-year').value.trim(),
+        url: document.getElementById('pdf-url').value.trim(),
+        description: document.getElementById('pdf-desc').value.trim(),
+      };
+      if (id) {
+        const idx = appData.pdfs.findIndex(p => p.id === id);
+        if (idx > -1) appData.pdfs[idx] = obj;
+      } else {
+        appData.pdfs.unshift(obj);
+      }
+      saveData(); closeModal(); renderPdfs(); showToast('PDF link saved');
+    }
+
+    function deletePdf(id) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.pdfs = appData.pdfs.filter(p => p.id !== id);
+      saveData(); renderPdfs(); showToast('PDF link removed', 'info');
+    }
+
+    // =========================================================================
+    // 6. NOTICES
+    // =========================================================================
+    function renderNotices() {
+      const list = document.getElementById('notices-list');
+      if (!list) return;
+      list.innerHTML = (appData.notices || []).map(n => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative">
+          ${isAdmin ? `
+            <div class="absolute top-4 right-4 flex gap-1">
+              <button onclick="openNoticeModal('${n.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteNotice('${n.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+            </div>` : ''}
+          <div class="text-xs font-semibold text-amber-700"><i class="fa-regular fa-calendar mr-1"></i>${n.date}</div>
+          <h3 class="text-base font-bold text-navy-900 mt-1 pr-14">${n.title}</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">${n.message}</p>
+        </div>
+      `).join('');
+    }
+
+    function openNoticeModal(id = null) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const today = new Date().toISOString().slice(0, 10);
+      const item = id ? appData.notices.find(n => n.id === id) : {};
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Post'} Notice</h3>
+        <form onsubmit="saveNotice(event, '${id || ''}')" class="space-y-3">
+          <input type="date" id="n-date" required value="${item?.date || today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="n-title" required value="${item?.title || ''}" placeholder="Notice Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <textarea id="n-msg" rows="4" required placeholder="Announcement message..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${item?.message || ''}</textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Publish Notice</button>
+        </form>
+      `);
+    }
+
+    function saveNotice(e, id) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const obj = {
+        id: id || uid('n'),
+        date: document.getElementById('n-date').value,
+        title: document.getElementById('n-title').value.trim(),
+        message: document.getElementById('n-msg').value.trim(),
+      };
+      if (id) {
+        const idx = appData.notices.findIndex(n => n.id === id);
+        if (idx > -1) appData.notices[idx] = obj;
+      } else {
+        appData.notices.unshift(obj);
+      }
+      saveData(); closeModal(); renderNotices(); showToast('Notice saved');
+    }
+
+    function deleteNotice(id) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.notices = appData.notices.filter(n => n.id !== id);
+      saveData(); renderNotices(); showToast('Notice deleted', 'info');
+    }
+
+    // =========================================================================
+    // 7. MEMORIES (Photos + Google Docs Links)
+    // =========================================================================
+    function renderMemories() {
+      const grid = document.getElementById('memories-grid');
+      const docsGrid = document.getElementById('memories-docs-grid');
+      if (grid) {
+        grid.innerHTML = (appData.memories || []).map(m => `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm relative group">
+            ${isAdmin ? `
+              <button onclick="deleteMemory('${m.id}')" class="absolute top-2.5 right-2.5 z-10 w-7 h-7 rounded-lg bg-black/60 hover:bg-rose-600 text-white text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+            <img src="${m.url}" onerror="this.src='https://placehold.co/600x400/0f172a/fbbf24?text=Memory'" alt="${m.caption}" onclick="openLightbox('${m.url}', '${m.caption.replace(/'/g, "\\'")}')" class="w-full h-48 object-cover cursor-pointer group-hover:scale-105 transition duration-300" />
+            <div class="p-3.5 text-xs font-semibold text-navy-900">${m.caption}</div>
+          </div>
+        `).join('');
+      }
+      if (docsGrid) {
+        docsGrid.innerHTML = (appData.memoryDocs || []).map(d => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm relative flex flex-col justify-between gap-2">
+            ${isAdmin ? `
+              <div class="absolute top-3 right-3 flex gap-1">
+                <button onclick="openDocLinkModal('${d.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
+                <button onclick="deleteDocLink('${d.id}')" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+              </div>` : ''}
+            <div>
+              <div class="text-[11px] text-slate-400 font-semibold">${d.date || ''}</div>
+              <h4 class="font-bold text-navy-900 text-sm mt-0.5 pr-14">${d.title}</h4>
+              <p class="text-xs text-slate-500 mt-1">${d.description || ''}</p>
+            </div>
+            <a href="${d.url}" target="_blank" rel="noopener" class="text-xs font-semibold text-indigo-600 hover:underline inline-flex items-center gap-1.5">
+              <i class="fa-solid fa-up-right-from-square"></i> Open Google Doc
+            </a>
+          </div>
+        `).join('');
+      }
+    }
+
+    function openLightbox(url, caption) {
+      document.getElementById('lightbox-img').src = url;
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+
+    function openMemoryModal() {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">Add Memory Photo</h3>
+        <form onsubmit="saveMemory(event)" class="space-y-3">
+          <input type="text" id="mem-caption" required placeholder="Caption" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="url" id="mem-url" required placeholder="Image URL" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Add Photo</button>
+        </form>
+      `);
+    }
+
+    function saveMemory(e) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.memories.unshift({
+        id: uid('m'),
+        caption: document.getElementById('mem-caption').value.trim(),
+        url: document.getElementById('mem-url').value.trim(),
+      });
+      saveData(); closeModal(); renderMemories(); showToast('Photo added');
+    }
+
+    function deleteMemory(id) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.memories = appData.memories.filter(m => m.id !== id);
+      saveData(); renderMemories(); showToast('Photo deleted', 'info');
+    }
+
+    // =========================================================================
+    // 8. SUGGESTIONS
+    // =========================================================================
+    function renderSuggestions() {
+      const list = document.getElementById('suggestions-list');
+      if (!list) return;
+      appData.suggestions = Array.isArray(appData.suggestions) ? appData.suggestions : [];
+      list.innerHTML = appData.suggestions.map(s => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative">
+          ${isAdmin ? `
+            <button onclick="deleteSuggestion('${s.id}')" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+          <div class="text-xs font-bold text-navy-900">${s.author || 'Batch Member'} <span class="text-slate-400 font-normal ml-2">${s.date || ''}</span></div>
+          <p class="text-sm text-slate-600 mt-2">${s.text}</p>
+        </div>
+      `).join('');
+    }
+
+    function openSuggestionModal() {
+      const today = new Date().toISOString().slice(0, 10);
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">Submit Suggestion</h3>
+        <form onsubmit="saveSuggestion(event, '${today}')" class="space-y-3">
+          <input type="text" id="sug-author" required placeholder="Your Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <textarea id="sug-text" rows="3" required placeholder="Your suggestion..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Submit</button>
+        </form>
+      `);
+    }
+
+    function saveSuggestion(e, date) {
+      e.preventDefault();
+      appData.suggestions = Array.isArray(appData.suggestions) ? appData.suggestions : [];
+      appData.suggestions.unshift({
+        id: uid('s'),
+        author: document.getElementById('sug-author').value.trim(),
+        date,
+        text: document.getElementById('sug-text').value.trim(),
+      });
+      saveData(); closeModal(); renderSuggestions(); showToast('Suggestion submitted');
+    }
+
+    function deleteSuggestion(id) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.suggestions = (appData.suggestions || []).filter(s => s.id !== id);
+      saveData(); renderSuggestions(); showToast('Suggestion deleted', 'info');
+    }
+
+    // =========================================================================
+    // 9. POLLS
+    // =========================================================================
+    function renderPolls() {
+      const list = document.getElementById('polls-list');
+      if (!list) return;
+      list.innerHTML = (appData.polls || []).map(p => {
+        const total = (p.options || []).reduce((s, o) => s + Number(o.votes || 0), 0) || 1;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative space-y-3">
+            ${isAdmin ? `
+              <button onclick="deletePoll('${p.id}')" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+            <h3 class="font-bold text-navy-900 pr-8">${p.question}</h3>
+            <div class="space-y-2">
+              ${(p.options || []).map(o => {
+                const pct = Math.round((Number(o.votes || 0) / total) * 100);
+                const voted = p.userVoted === o.id;
+                return `
+                  <button onclick="votePoll('${p.id}', '${o.id}')" class="w-full text-left p-2.5 rounded-xl border ${voted?'border-gold-500 bg-amber-50':'border-slate-200 hover:border-slate-300'} transition">
+                    <div class="flex justify-between text-xs font-semibold text-navy-900">
+                      <span>${o.text} ${voted ? '<i class="fa-solid fa-check text-amber-600 ml-1"></i>' : ''}</span>
+                      <span>${o.votes} (${pct}%)</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full mt-1.5 overflow-hidden">
+                      <div class="h-full bg-gold-500 rounded-full" style="width:${pct}%"></div>
+                    </div>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function votePoll(pollId, optionId) {
+      const poll = appData.polls.find(p => p.id === pollId);
+      if (!poll) return;
+      if (poll.userVoted) {
+        const prev = poll.options.find(o => o.id === poll.userVoted);
+        if (prev && prev.votes > 0) prev.votes--;
+      }
+      const next = poll.options.find(o => o.id === optionId);
+      if (next) next.votes++;
+      poll.userVoted = optionId;
+      saveData(); renderPolls(); showToast('Vote recorded');
+    }
+
+    function openPollModal() {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">Create Poll</h3>
+        <form onsubmit="savePoll(event)" class="space-y-3">
+          <input type="text" id="poll-q" required placeholder="Poll Question" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <textarea id="poll-opts" rows="3" required placeholder="Options (one per line)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Create Poll</button>
+        </form>
+      `);
+    }
+
+    function savePoll(e) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const opts = document.getElementById('poll-opts').value.split('\n').map(s => s.trim()).filter(Boolean);
+      if (opts.length < 2) return showToast('Enter at least 2 options.', 'error');
+      appData.polls.unshift({
+        id: uid('poll'),
+        question: document.getElementById('poll-q').value.trim(),
+        options: opts.map((text, i) => ({ id: 'o' + i + '_' + Date.now(), text, votes: 0 })),
+        userVoted: null,
+      });
+      saveData(); closeModal(); renderPolls(); showToast('Poll created');
+    }
+
+    function deletePoll(id) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.polls = appData.polls.filter(p => p.id !== id);
+      saveData(); renderPolls(); showToast('Poll deleted', 'info');
+    }
+
+    // =========================================================================
+    // 10. PAYMENT LINK
+    // =========================================================================
+    function renderPaymentCard() {
+      const box = document.getElementById('payment-card-container');
+      if (!box) return;
+      const s = appData.settings || {};
+      box.innerHTML = `
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Batch UPI Payment</span>
+              <h3 class="text-xl font-extrabold text-navy-900 mt-0.5">${s.payeeName || 'JHSR 04-07 Alumni Fund'}</h3>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-qrcode"></i>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-[11px] uppercase font-semibold text-slate-500">UPI ID</div>
+              <div class="font-mono font-bold text-navy-900 text-sm">${s.upiId || 'jhsr0407@upi'}</div>
+            </div>
+            <button onclick="copyUpiId('${s.upiId || 'jhsr0407@upi'}')" class="px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 text-xs font-semibold w-fit">
+              <i class="fa-regular fa-copy mr-1"></i> Copy UPI ID
+            </button>
+          </div>
+          <p class="text-xs text-slate-500">${s.paymentNote || ''}</p>
+          <a href="${s.paymentUrl || '#'}" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Payment Link
+          </a>
+        </div>
+      `;
+    }
+
+    function copyUpiId(upi) {
+      const ta = document.createElement('textarea');
+      ta.value = upi;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('UPI ID copied'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function openPaymentSettingsModal() {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const s = appData.settings || {};
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">Edit Payment Details</h3>
+        <form onsubmit="savePaymentSettings(event)" class="space-y-3">
+          <input type="text" id="ps-payee" required value="${s.payeeName || ''}" placeholder="Payee Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="ps-upi" required value="${s.upiId || ''}" placeholder="UPI ID" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="url" id="ps-url" required value="${s.paymentUrl || ''}" placeholder="Payment Link URL" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <textarea id="ps-note" rows="2" placeholder="Payment Note" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${s.paymentNote || ''}</textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save Payment Settings</button>
+        </form>
+      `);
+    }
+
+    function savePaymentSettings(e) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.settings.payeeName = document.getElementById('ps-payee').value.trim();
+      appData.settings.upiId = document.getElementById('ps-upi').value.trim();
+      appData.settings.paymentUrl = document.getElementById('ps-url').value.trim();
+      appData.settings.paymentNote = document.getElementById('ps-note').value.trim();
+      saveData(); closeModal(); renderPaymentCard(); showToast('Payment settings updated');
+    }
+
+    function renderReunionEntries() {
+      const incomes = appData.reunionEntries.filter(r => r.type === 'Income');
+      const expenses = appData.reunionEntries.filter(r => r.type === 'Expense');
+      const income = incomes.reduce((s, r) => s + Number(r.amount), 0);
+      const expense = expenses.reduce((s, r) => s + Number(r.amount), 0);
+      const balance = income - expense;
+
+      document.getElementById('reunion-summary-cards').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Total Member Collection</div>
+          <div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatINR(income)}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Total Expenses</div>
+          <div class="text-2xl font-extrabold text-rose-600 mt-1">${formatINR(expense)}</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-semibold text-slate-500 uppercase">Net Balance</div>
+          <div class="text-2xl font-extrabold text-navy-900 mt-1">${formatINR(balance)}</div>
+        </div>
+      `;
+
+      const rowHtml = (r, isInc) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${r.date}</td>
+          <td class="py-3 px-4 font-medium text-navy-900">${r.description}</td>
+          <td class="py-3 px-4 text-slate-500">${r.mode || '—'}</td>
+          <td class="py-3 px-4 text-right font-bold ${isInc?'text-emerald-700':'text-rose-700'}">${formatINR(r.amount)}</td>
+          ${isAdmin ? `
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+              <button onclick="openReunionEntryModal('${r.type}', '${r.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-700 text-xs"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteReunionEntry('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+            </td>` : ''}
+        </tr>`;
+
+      document.getElementById('reunion-collection-tbody').innerHTML = incomes.length
+        ? incomes.map(r => rowHtml(r, true)).join('')
+        : `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-xs">No collection entries yet.</td></tr>`;
+
+      document.getElementById('reunion-expenses-tbody').innerHTML = expenses.length
+        ? expenses.map(r => rowHtml(r, false)).join('')
+        : `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-xs">No expense entries yet.</td></tr>`;
+    }
+
+    function openReunionEntryModal(defaultType = 'Income', id = null) {
+      const today = new Date().toISOString().slice(0, 10);
+      const item = id ? appData.reunionEntries.find(x => x.id === id) : {};
+      const typeVal = item.type || defaultType;
+      const memberOpts = (appData.classmates || []).map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} ${typeVal === 'Income' ? 'Member Collection' : 'Expense'}</h3>
+        <form onsubmit="saveReunionEntry(event, '${id || ''}')" class="space-y-3">
+          <input type="date" id="re-date" required value="${item.date || today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          ${typeVal === 'Income' ? `
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Select Member (Dropdown)</label>
+              <select onchange="if(this.value) document.getElementById('re-desc').value=this.value" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white mb-2">
+                <option value="">-- Choose classmate --</option>
+                ${memberOpts}
+              </select>
+              <input type="text" id="re-desc" required value="${item.description || ''}" placeholder="Member Name / Source" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>` : `
+            <input type="text" id="re-desc" required value="${item.description || ''}" placeholder="Expense Item / Category" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />`}
+          <input type="text" id="re-mode" value="${item.mode || ''}" placeholder="${typeVal==='Income'?'Mode / Notes (e.g., UPI, Cash)':'Paid To / Notes'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <select id="re-type" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+            <option value="Income" ${typeVal==='Income'?'selected':''}>Member Collection (Income)</option>
+            <option value="Expense" ${typeVal==='Expense'?'selected':''}>Expense</option>
+          </select>
+          <input type="number" min="1" id="re-amount" required value="${item.amount || ''}" placeholder="Amount (₹)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save Entry</button>
+        </form>
+      `);
+    }
+
+    function saveReunionEntry(e, id = '') {
+      e.preventDefault();
+      const obj = {
+        id: id || uid('re'),
+        date: document.getElementById('re-date').value,
+        description: document.getElementById('re-desc').value.trim(),
+        mode: document.getElementById('re-mode').value.trim(),
+        type: document.getElementById('re-type').value,
+        amount: Number(document.getElementById('re-amount').value),
+      };
+      if (id) {
+        const idx = appData.reunionEntries.findIndex(x => x.id === id);
+        if (idx > -1) appData.reunionEntries[idx] = obj;
+      } else {
+        appData.reunionEntries.unshift(obj);
+      }
+      saveData(); closeModal(); renderReunionEntries(); showToast('Entry saved');
+    }
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('hidden');
+    }
+
+    function openModal(html) {
+      const overlay = document.getElementById('modal-overlay');
+      const content = document.getElementById('modal-content');
+      if (!overlay || !content) return;
+      content.innerHTML = html;
+      overlay.classList.remove('hidden');
+    }
+
+    function navigate(section) {
+      currentSection = section || 'home';
+      document.querySelectorAll('.app-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById('sec-' + currentSection) || document.getElementById('sec-home');
+      if (target) target.classList.remove('hidden');
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === currentSection);
+      });
+      if (currentSection === 'finance') updateFinanceGateUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openDocLinkModal(id = null) {
+      const today = new Date().toISOString().slice(0, 10);
+      const docs = Array.isArray(appData.memoryDocs) ? appData.memoryDocs : [];
+      const item = id ? docs.find(d => d.id === id) : {};
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} Google Doc Link</h3>
+        <form onsubmit="saveDocLink(event, '${id || ''}')" class="space-y-3">
+          <input type="text" id="doc-title" required value="${item.title || ''}" placeholder="Title" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="date" id="doc-date" required value="${item.date || today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="url" id="doc-url" required value="${item.url || ''}" placeholder="Google Docs URL" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <textarea id="doc-desc" rows="2" placeholder="Description" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${item.description || ''}</textarea>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm">Save Link</button>
+        </form>
+      `);
+    }
+
+    function saveDocLink(e, id) {
+      e.preventDefault();
+      appData.memoryDocs = Array.isArray(appData.memoryDocs) ? appData.memoryDocs : [];
+      const obj = {
+        id: id || uid('md'),
+        title: document.getElementById('doc-title').value.trim(),
+        date: document.getElementById('doc-date').value,
+        url: document.getElementById('doc-url').value.trim(),
+        description: document.getElementById('doc-desc').value.trim(),
+      };
+      if (id) {
+        const idx = appData.memoryDocs.findIndex(d => d.id === id);
+        if (idx > -1) appData.memoryDocs[idx] = obj;
+      } else {
+        appData.memoryDocs.unshift(obj);
+      }
+      saveData(); closeModal(); renderMemories(); showToast('Google Doc link saved');
+    }
+
+    function deleteDocLink(id) {
+      appData.memoryDocs = (appData.memoryDocs || []).filter(d => d.id !== id);
+      saveData(); renderMemories(); showToast('Google Doc link deleted', 'info');
+    }
+
+    // =========================================================================
+    // SOCIAL MEDIA FOOTER (Admin Editable)
+    // =========================================================================
+    function renderSocialLinks() {
+      const defaults = [
+        { id: 'sl-ig', name: 'Instagram', icon: 'fa-brands fa-instagram', url: 'https://www.instagram.com/' },
+        { id: 'sl-th', name: 'Threads', icon: 'fa-brands fa-threads', url: 'https://www.threads.net/' },
+        { id: 'sl-yt', name: 'YouTube', icon: 'fa-brands fa-youtube', url: 'https://www.youtube.com/' },
+        { id: 'sl-mail', name: 'Mail', icon: 'fa-solid fa-envelope', url: 'mailto:jhsr0407@gmail.com' },
+      ];
+      const stored = Array.isArray(appData.socialLinks) ? appData.socialLinks : [];
+      const links = stored.length ? stored : defaults;
+
+      const byName = (key) => links.find(l => (l.name || '').toLowerCase().includes(key));
+      const ig = byName('instagram');
+      const th = byName('threads');
+      const yt = byName('youtube');
+      const mail = byName('mail') || links.find(l => (l.url || '').startsWith('mailto:'));
+
+      const setBtn = (id, item, fallback) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const url = item?.url || fallback;
+        el.href = url;
+        if (url.startsWith('mailto:')) {
+          el.removeAttribute('target');
+          el.removeAttribute('rel');
+        } else {
+          el.setAttribute('target', '_blank');
+          el.setAttribute('rel', 'noopener');
+        }
+      };
+
+      setBtn('social-btn-instagram', ig, 'https://www.instagram.com/');
+      setBtn('social-btn-threads', th, 'https://www.threads.net/');
+      setBtn('social-btn-youtube', yt, 'https://www.youtube.com/');
+      setBtn('social-btn-mail', mail, 'mailto:jhsr0407@gmail.com');
+
+      const coreIds = new Set([ig?.id, th?.id, yt?.id, mail?.id].filter(Boolean));
+      const extraLinks = stored.filter(l => !coreIds.has(l.id));
+
+      const wrap = document.getElementById('footer-social-links');
+      if (!wrap) return;
+      wrap.innerHTML = extraLinks.map(l => {
+        const isMail = (l.url || '').startsWith('mailto:');
+        return `
+          <a href="${l.url}" target="${isMail ? '_self' : '_blank'}" rel="noopener" aria-label="${l.name}" title="${l.name}" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 text-xs font-semibold transition hover:border-gold-400 hover:text-gold-300">
+            <i class="${l.icon || 'fa-solid fa-link'} text-sm"></i>
+            <span>${l.name}</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function openSocialLinksModal() {
+      const links = Array.isArray(appData.socialLinks) ? appData.socialLinks : [];
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-3">Manage Social Media Links</h3>
+        <div class="space-y-2 max-h-56 overflow-y-auto mb-4">
+          ${links.map(l => `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+              <div class="min-w-0">
+                <div class="font-bold text-navy-900"><i class="${l.icon} mr-1.5 text-gold-600"></i>${l.name}</div>
+                <div class="text-slate-500 truncate">${l.url}</div>
+              </div>
+              <button onclick="deleteSocialLink('${l.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 shrink-0"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          `).join('')}
+        </div>
+        <form onsubmit="addSocialLink(event)" class="space-y-2.5 border-t border-slate-200 pt-3">
+          <div class="text-xs font-bold text-slate-700">Add / Update Social Link</div>
+          <input type="text" id="sl-name" required placeholder="Name (e.g., Instagram, Facebook)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="sl-url" required placeholder="URL (https://... or mailto:...)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          <select id="sl-icon" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+            <option value="fa-brands fa-instagram">Instagram Icon</option>
+            <option value="fa-brands fa-threads">Threads Icon</option>
+            <option value="fa-brands fa-youtube">YouTube Icon</option>
+            <option value="fa-solid fa-envelope">Mail Icon</option>
+            <option value="fa-brands fa-facebook">Facebook Icon</option>
+            <option value="fa-brands fa-whatsapp">WhatsApp Icon</option>
+            <option value="fa-solid fa-link">Generic Link Icon</option>
+          </select>
+          <button type="submit" class="w-full py-2 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Add Social Link</button>
+        </form>
+      `);
+    }
+
+    function addSocialLink(e) {
+      e.preventDefault();
+      appData.socialLinks = Array.isArray(appData.socialLinks) ? appData.socialLinks : [];
+      appData.socialLinks.push({
+        id: uid('sl'),
+        name: document.getElementById('sl-name').value.trim(),
+        url: document.getElementById('sl-url').value.trim(),
+        icon: document.getElementById('sl-icon').value,
+      });
+      saveData(); renderSocialLinks(); openSocialLinksModal(); showToast('Social link added');
+    }
+
+    function deleteSocialLink(id) {
+      appData.socialLinks = (appData.socialLinks || []).filter(l => l.id !== id);
+      saveData(); renderSocialLinks(); openSocialLinksModal(); showToast('Social link removed', 'info');
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    function renderAll() {
+      renderAdminControls();
+      if (typeof renderHomeStats === 'function') renderHomeStats();
+      if (typeof renderClassmates === 'function') renderClassmates();
+      if (typeof renderTeachers === 'function') renderTeachers();
+      renderEvents();
+      if (typeof renderNotices === 'function') renderNotices();
+      renderMemories();
+      if (typeof renderSuggestions === 'function') renderSuggestions();
+      if (typeof renderPolls === 'function') renderPolls();
+      if (typeof renderPaymentCard === 'function') renderPaymentCard();
+      renderSocialLinks();
+      if (currentSection === 'finance') updateFinanceGateUI();
+    }
+
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+    renderAll();
+    navigate('home');
+  </script>
 </body>
 </html>
