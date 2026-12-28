@@ -73,20 +73,22 @@
       <div class="flex items-center justify-between h-16">
         <!-- Brand -->
         <a href="#home" onclick="navigate('home'); return false;" class="flex items-center gap-3 shrink-0 group">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-extrabold text-sm shadow-md group-hover:scale-105 transition">
-            JHSR
+          <div class="w-11 h-11 rounded-full bg-white/10 p-0.5 flex items-center justify-center shadow-md group-hover:scale-105 transition overflow-hidden shrink-0">
+            <img
+              src="WhatsApp Image 2026-12-07 at 2.01.32 PM-Photoroom.png"
+              alt="JHSR 04-07 Logo"
+              class="w-full h-full object-contain rounded-full"
+              onerror="this.parentElement.className='w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-navy-950 font-extrabold text-sm shadow-md group-hover:scale-105 transition'; this.parentElement.innerHTML='JHSR';"
+            />
           </div>
           <div class="leading-tight">
             <div class="font-bold text-base sm:text-lg tracking-tight">JHSR <span class="text-gold-400">04–07</span></div>
             <div class="text-[10px] text-slate-400 uppercase tracking-wider hidden sm:block">Alumni Batch Portal</div>
           </div>
         </a>
-        <!-- Right Controls: Home + Admin Login + Mobile Menu -->
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Right Controls: Admin Login + Mobile Menu -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-auto">
           <div class="flex items-center gap-1.5 sm:gap-2 bg-white/5 border border-white/10 rounded-xl p-1">
-            <button onclick="navigate('home')" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition flex items-center gap-1.5 min-h-[34px]">
-              <i class="fa-solid fa-house text-gold-400"></i> <span class="hidden sm:inline">Home</span>
-            </button>
             <button id="header-admin-login-btn" onclick="openAdminLoginModal()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-xs font-bold transition flex items-center gap-1 min-h-[34px]">
               <i class="fa-solid fa-shield-halved"></i> <span>Admin Login</span>
             </button>
@@ -94,21 +96,30 @@
               <!-- Populated by JS -->
             </div>
           </div>
-          <button onclick="toggleMobileMenu()" class="xl:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition min-h-[40px] min-w-[40px] flex items-center justify-center" aria-label="Toggle Menu">
+          <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 transition min-h-[40px] min-w-[40px] flex items-center justify-center" aria-label="Toggle Menu">
             <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Horizontal Scrollable Pill Navigation -->
-    <div class="xl:hidden border-t border-slate-800/80 bg-navy-950/60 px-3 py-2 flex items-center gap-1.5 overflow-x-auto mobile-pill-scroll">
+    <!-- Horizontal Scrollable Pill Navigation (All Explore Portal Buttons) -->
+    <div class="border-t border-slate-800/80 bg-navy-950/60 px-3 py-2 flex items-center gap-1.5 overflow-x-auto mobile-pill-scroll">
       <button onclick="navigate('home')" data-nav="home" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Home</button>
       <button onclick="navigate('classmates')" data-nav="classmates" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Classmates</button>
       <button onclick="navigate('teachers')" data-nav="teachers" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Teachers</button>
-      <button onclick="navigate('events')" data-nav="events" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Events</button>
       <button onclick="navigate('finance')" data-nav="finance" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition flex items-center gap-1">
         <i class="fa-solid fa-lock text-[10px] text-gold-400"></i> Finance
+      </button>
+      <button onclick="navigate('events')" data-nav="events" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Events</button>
+      <button onclick="navigate('notices')" data-nav="notices" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Notices</button>
+      <button onclick="navigate('memories')" data-nav="memories" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Memories</button>
+      <button onclick="navigate('suggestions')" data-nav="suggestions" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Suggestions</button>
+      <button onclick="navigate('poll')" data-nav="poll" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Poll</button>
+      <button onclick="navigate('about')" data-nav="about" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">About School</button>
+      <button onclick="navigate('payment')" data-nav="payment" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition">Payment Link</button>
+      <button onclick="navigate('games')" data-nav="games" class="nav-link shrink-0 px-3 py-1.5 rounded-full text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 transition flex items-center gap-1">
+        <i class="fa-solid fa-gamepad text-[11px] text-gold-400"></i> Our Games
       </button>
     </div>
 
@@ -117,15 +128,19 @@
       <button onclick="navigate('home'); toggleMobileMenu(false)" data-nav="home" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Home</button>
       <button onclick="navigate('classmates'); toggleMobileMenu(false)" data-nav="classmates" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Classmates</button>
       <button onclick="navigate('teachers'); toggleMobileMenu(false)" data-nav="teachers" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Teachers</button>
-      <button onclick="navigate('events'); toggleMobileMenu(false)" data-nav="events" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Reunion & Events</button>
       <button onclick="navigate('finance'); toggleMobileMenu(false)" data-nav="finance" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 flex items-center gap-2">
         <i class="fa-solid fa-lock text-xs text-gold-400"></i> Financial Details
       </button>
+      <button onclick="navigate('events'); toggleMobileMenu(false)" data-nav="events" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Reunion &amp; Events</button>
       <button onclick="navigate('notices'); toggleMobileMenu(false)" data-nav="notices" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Notice & Announcements</button>
       <button onclick="navigate('memories'); toggleMobileMenu(false)" data-nav="memories" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Memories</button>
       <button onclick="navigate('suggestions'); toggleMobileMenu(false)" data-nav="suggestions" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Suggestions</button>
       <button onclick="navigate('poll'); toggleMobileMenu(false)" data-nav="poll" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Poll</button>
+      <button onclick="navigate('about'); toggleMobileMenu(false)" data-nav="about" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">About School</button>
       <button onclick="navigate('payment'); toggleMobileMenu(false)" data-nav="payment" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5">Payment Link</button>
+      <button onclick="navigate('games'); toggleMobileMenu(false)" data-nav="games" class="nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/5 flex items-center gap-2">
+        <i class="fa-solid fa-gamepad text-xs text-gold-400"></i> Our Games
+      </button>
     </div>
   </header>
 
@@ -166,11 +181,6 @@
             </button>
           </div>
         </div>
-      </div>
-
-      <!-- Quick Stats -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="home-stats">
-        <!-- Populated by JS -->
       </div>
 
       <!-- Admin Control Panel (Visible when logged in as Admin) -->
@@ -219,6 +229,13 @@
             <h3 class="font-bold text-navy-900">Financial Details</h3>
             <p class="text-xs text-slate-500 mt-1">Password-protected reunion accounts, monthly collection & past PDFs.</p>
           </button>
+          <button onclick="navigate('events')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-calendar-days"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Reunion &amp; Events</h3>
+            <p class="text-xs text-slate-500 mt-1">Countdown timers, RSVP dropdowns, and past reunion attendance.</p>
+          </button>
           <button onclick="navigate('notices')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
             <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
               <i class="fa-solid fa-bullhorn"></i>
@@ -239,6 +256,20 @@
             </div>
             <h3 class="font-bold text-navy-900">Poll & Suggestions</h3>
             <p class="text-xs text-slate-500 mt-1">Vote on upcoming reunion dates, venues, and share your ideas.</p>
+          </button>
+          <button onclick="navigate('about')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-school"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">About School</h3>
+            <p class="text-xs text-slate-500 mt-1">History, address, motto, and details of JHSR managed by Admin.</p>
+          </button>
+          <button onclick="navigate('games')" class="text-left p-5 bg-white rounded-2xl border border-slate-200 hover:border-gold-400 hover:shadow-md transition group">
+            <div class="w-11 h-11 rounded-xl bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center text-lg mb-3 group-hover:scale-105 transition">
+              <i class="fa-solid fa-gamepad"></i>
+            </div>
+            <h3 class="font-bold text-navy-900">Our Games</h3>
+            <p class="text-xs text-slate-500 mt-1">Play Classic Snake and Tic-Tac-Toe right inside the portal.</p>
           </button>
         </div>
       </div>
@@ -280,7 +311,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl font-bold text-navy-900">Reunion & Events</h2>
-          <p class="text-sm text-slate-500">Upcoming gatherings and past celebrations</p>
+          <p class="text-sm text-slate-500">Upcoming gatherings with countdown timer, RSVP, and past attendance</p>
         </div>
         <button onclick="openEventModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition w-fit">
           <i class="fa-solid fa-plus"></i> Add Event
@@ -336,63 +367,102 @@
         </div>
 
         <!-- Sub-tab A: Monthly Collection -->
-        <div id="ftab-monthly" class="finance-panel space-y-6">
-          <!-- Controls Bar -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
-            <div class="flex flex-wrap items-center gap-4">
-              <div>
-                <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">Monthly Amount / Member</div>
-                <div class="flex items-center gap-2 mt-0.5">
-                  <span class="text-xl font-extrabold text-navy-900" id="display-monthly-rate">₹100</span>
-                  <span class="text-xs text-slate-500">/ month (100 = 1 month)</span>
+        <div id="ftab-monthly" class="finance-panel space-y-5">
+          <!-- Monthly Sub-tabs: Tracker / Money Used (Expense) -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchMonthlySubTab('tracker')" data-mstab="tracker" class="monthly-subtab px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 text-xs font-semibold transition">
+              <i class="fa-solid fa-users mr-1"></i> Member Collection
+            </button>
+            <button onclick="switchMonthlySubTab('expenses')" data-mstab="expenses" class="monthly-subtab px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold transition">
+              <i class="fa-solid fa-money-bill-transfer mr-1"></i> Money Used (Expense)
+            </button>
+          </div>
+
+          <div id="mstab-tracker" class="monthly-subpanel space-y-5">
+            <!-- Controls Bar -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-sm">
+              <div class="flex flex-wrap items-center gap-4">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider font-semibold text-slate-500">Monthly Amount / Member</div>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <span class="text-xl font-extrabold text-navy-900" id="display-monthly-rate">₹100</span>
+                    <span class="text-xs text-slate-500">/ month (100 = 1 month)</span>
+                  </div>
+                </div>
+                <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+                <div>
+                  <label for="ref-month-input" class="block text-[11px] uppercase tracking-wider font-semibold text-slate-500">Reference Current Month</label>
+                  <input type="month" id="ref-month-input" min="2027-01" onchange="updateReferenceMonth(this.value)" class="mt-0.5 px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
                 </div>
               </div>
-              <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
-              <div>
-                <label for="ref-month-input" class="block text-[11px] uppercase tracking-wider font-semibold text-slate-500">Reference Current Month</label>
-                <input type="month" id="ref-month-input" min="2027-01" onchange="updateReferenceMonth(this.value)" class="mt-0.5 px-2.5 py-1 rounded-lg border border-slate-300 text-xs font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="openSetRateModal()" class="admin-only hidden px-3.5 py-2 rounded-xl border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-sliders"></i> Set Monthly Rate
+                </button>
+                <button onclick="openPaymentModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
+                  <i class="fa-solid fa-plus"></i> Record Payment (₹100+)
+                </button>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="openSetRateModal()" class="admin-only hidden px-3.5 py-2 rounded-xl border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-sliders"></i> Set Monthly Rate
-              </button>
-              <button onclick="openPaymentModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
-                <i class="fa-solid fa-plus"></i> Record Payment (₹100+)
-              </button>
+
+            <!-- KPI Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3" id="monthly-kpi-cards"></div>
+
+            <!-- Comprehensive Monthly Collection Table -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-navy-900 text-sm sm:text-base">Member Monthly Collection Tracker</h3>
+                  <p class="text-xs text-slate-500">Calculated from <strong>January 2027</strong> up to reference month (<span id="ref-month-label" class="font-semibold text-navy-900"></span>).</p>
+                </div>
+                <input type="text" id="collection-search" oninput="renderMonthlyCollection()" placeholder="Filter member..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500 w-full sm:w-48" />
+              </div>
+              <div class="overflow-x-auto table-scroll">
+                <table class="w-full text-left border-collapse min-w-[980px]">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                      <th class="py-3 px-4 font-bold">Member Name</th>
+                      <th class="py-3 px-3 font-bold">Monthly Rate</th>
+                      <th class="py-3 px-3 font-bold">Latest Payment Date</th>
+                      <th class="py-3 px-3 font-bold">Total Paid (₹)</th>
+                      <th class="py-3 px-3 font-bold">Months Paid</th>
+                      <th class="py-3 px-3 font-bold">Status</th>
+                      <th class="py-3 px-3 font-bold">Not Paid Since (M | Q | Y)</th>
+                      <th class="py-3 px-3 font-bold">Amount Not Paid (₹)</th>
+                      <th class="py-3 px-3 font-bold">Advance Paid</th>
+                      <th class="py-3 px-4 font-bold text-right admin-only hidden">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monthly-collection-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                </table>
+              </div>
             </div>
           </div>
 
-          <!-- KPI Cards -->
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3" id="monthly-kpi-cards"></div>
-
-          <!-- Comprehensive Monthly Collection Table -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-            <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="font-bold text-navy-900 text-sm sm:text-base">Member Monthly Collection Tracker</h3>
-                <p class="text-xs text-slate-500">Calculated from <strong>January 2027</strong> up to reference month (<span id="ref-month-label" class="font-semibold text-navy-900"></span>).</p>
-              </div>
-              <input type="text" id="collection-search" oninput="renderMonthlyCollection()" placeholder="Filter member..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-gold-500 w-full sm:w-48" />
+          <!-- Money Used (Expense) Sub-panel -->
+          <div id="mstab-expenses" class="monthly-subpanel hidden space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-navy-900 text-sm">Monthly Fund Expenses (Money Used)</h4>
+              <button onclick="openMonthlyExpenseModal()" class="admin-only hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-plus"></i> Add Expense
+              </button>
             </div>
-            <div class="overflow-x-auto table-scroll">
-              <table class="w-full text-left border-collapse min-w-[980px]">
-                <thead>
-                  <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
-                    <th class="py-3 px-4 font-bold">Member Name</th>
-                    <th class="py-3 px-3 font-bold">Monthly Rate</th>
-                    <th class="py-3 px-3 font-bold">Latest Payment Date</th>
-                    <th class="py-3 px-3 font-bold">Total Paid (₹)</th>
-                    <th class="py-3 px-3 font-bold">Months Paid</th>
-                    <th class="py-3 px-3 font-bold">Status</th>
-                    <th class="py-3 px-3 font-bold">Not Paid Since (M | Q | Y)</th>
-                    <th class="py-3 px-3 font-bold">Amount Not Paid (₹)</th>
-                    <th class="py-3 px-3 font-bold">Advance Paid</th>
-                    <th class="py-3 px-4 font-bold text-right admin-only hidden">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="monthly-collection-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-              </table>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+              <div class="overflow-x-auto table-scroll">
+                <table class="w-full text-left border-collapse min-w-[650px]">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
+                      <th class="py-3 px-4 font-bold">Sl No</th>
+                      <th class="py-3 px-4 font-bold">Item Name</th>
+                      <th class="py-3 px-4 font-bold">Quantity</th>
+                      <th class="py-3 px-4 font-bold">Payment Date</th>
+                      <th class="py-3 px-4 font-bold text-right">Amount (₹)</th>
+                      <th class="py-3 px-4 font-bold text-right admin-only hidden">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monthly-expenses-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -402,14 +472,20 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 class="font-bold text-navy-900 text-lg">Reunion Details</h3>
-              <p class="text-xs text-slate-500">Member collection, expenses details with dates, and net balance</p>
+              <p class="text-xs text-slate-500">Member collection, expenses details, abstract, and PDF export</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <button onclick="switchReunionSubTab('collection')" data-rstab="collection" class="reunion-subtab px-3.5 py-2 rounded-xl bg-navy-900 text-gold-400 text-xs font-semibold transition">
                 <i class="fa-solid fa-hand-holding-dollar mr-1"></i> Member Collection
               </button>
               <button onclick="switchReunionSubTab('expenses')" data-rstab="expenses" class="reunion-subtab px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold transition">
-                <i class="fa-solid fa-receipt mr-1"></i> Expenses Details
+                <i class="fa-solid fa-receipt mr-1"></i> Expense Details
+              </button>
+              <button onclick="switchReunionSubTab('abstract')" data-rstab="abstract" class="reunion-subtab px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-semibold transition">
+                <i class="fa-solid fa-chart-pie mr-1"></i> Abstract
+              </button>
+              <button onclick="printReunionReport()" class="admin-only hidden px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 text-xs font-bold transition">
+                <i class="fa-solid fa-file-pdf mr-1"></i> Export PDF
               </button>
             </div>
           </div>
@@ -417,21 +493,30 @@
 
           <!-- Member Collection Panel -->
           <div id="rstab-collection" class="reunion-subpanel space-y-3">
-            <div class="flex items-center justify-between">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h4 class="font-bold text-navy-900 text-sm">Member Collection Details</h4>
-              <button onclick="openReunionEntryModal('Income')" class="admin-only hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-plus"></i> Add Collection
-              </button>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="reunion-col-filter" onchange="renderReunionEntries()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white font-semibold">
+                  <option value="All">All</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Not Paid">Not Paid</option>
+                </select>
+                <button onclick="openReunionEntryModal('Income')" class="admin-only hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                  <i class="fa-solid fa-plus"></i> Add Collection
+                </button>
+              </div>
             </div>
             <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
               <div class="overflow-x-auto table-scroll">
-                <table class="w-full text-left border-collapse min-w-[650px]">
+                <table class="w-full text-left border-collapse min-w-[700px]">
                   <thead>
                     <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
-                      <th class="py-3 px-4 font-bold">Date</th>
-                      <th class="py-3 px-4 font-bold">Member / Source</th>
-                      <th class="py-3 px-4 font-bold">Mode / Notes</th>
+                      <th class="py-3 px-4 font-bold">Sl No</th>
+                      <th class="py-3 px-4 font-bold">Member Name</th>
                       <th class="py-3 px-4 font-bold text-right">Amount (₹)</th>
+                      <th class="py-3 px-4 font-bold">Payment Date</th>
+                      <th class="py-3 px-4 font-bold">Mode of Payment</th>
+                      <th class="py-3 px-4 font-bold">Status</th>
                       <th class="py-3 px-4 font-bold text-right admin-only hidden">Actions</th>
                     </tr>
                   </thead>
@@ -454,10 +539,11 @@
                 <table class="w-full text-left border-collapse min-w-[650px]">
                   <thead>
                     <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
-                      <th class="py-3 px-4 font-bold">Date</th>
-                      <th class="py-3 px-4 font-bold">Expense Item / Category</th>
-                      <th class="py-3 px-4 font-bold">Paid To / Notes</th>
+                      <th class="py-3 px-4 font-bold">Sl No</th>
+                      <th class="py-3 px-4 font-bold">Item Name</th>
+                      <th class="py-3 px-4 font-bold">Quantity</th>
                       <th class="py-3 px-4 font-bold text-right">Amount (₹)</th>
+                      <th class="py-3 px-4 font-bold">Payment Date</th>
                       <th class="py-3 px-4 font-bold text-right admin-only hidden">Actions</th>
                     </tr>
                   </thead>
@@ -465,6 +551,11 @@
                 </table>
               </div>
             </div>
+          </div>
+
+          <!-- Abstract Panel -->
+          <div id="rstab-abstract" class="reunion-subpanel hidden">
+            <div id="reunion-abstract-container" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm"></div>
           </div>
         </div>
 
@@ -489,9 +580,9 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl font-bold text-navy-900">Notice & Announcements</h2>
-          <p class="text-sm text-slate-500">Official batch updates and circulars</p>
+          <p class="text-sm text-slate-500">Latest official updates for JHSR 04–07</p>
         </div>
-        <button onclick="openNoticeModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+        <button onclick="openNoticeModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition w-fit">
           <i class="fa-solid fa-plus"></i> Post Notice
         </button>
       </div>
@@ -503,68 +594,162 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl font-bold text-navy-900">Memories Gallery</h2>
-          <p class="text-sm text-slate-500">Timeless moments & shared Google Docs from JHSR 04–07</p>
+          <p class="text-sm text-slate-500">Timeless photos and shared stories from our school days & reunions</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button onclick="openDocLinkModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center gap-2 w-fit transition">
-            <i class="fa-brands fa-google-drive"></i> Add Google Doc Link
-          </button>
-          <button onclick="openMemoryModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+          <button onclick="openMemoryModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition">
             <i class="fa-solid fa-plus"></i> Add Photo
+          </button>
+          <button onclick="openDocLinkModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm flex items-center gap-2 transition">
+            <i class="fa-solid fa-file-lines"></i> Add Doc Link
           </button>
         </div>
       </div>
       <div id="memories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-      <!-- Google Docs Links Area -->
-      <div class="pt-4 border-t border-slate-200 space-y-4">
-        <h3 class="text-lg font-bold text-navy-900 flex items-center gap-2">
-          <i class="fa-solid fa-file-lines text-indigo-600"></i> Google Docs & Memory Links
+      <div class="pt-4 border-t border-slate-200 space-y-3">
+        <h3 class="font-bold text-navy-900 text-base flex items-center gap-2">
+          <i class="fa-solid fa-book-open text-indigo-600"></i> Shared Memory Docs & Albums
         </h3>
-        <div id="memories-docs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="memories-docs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
 
     <!-- ==================== 8. SUGGESTIONS ==================== -->
     <section id="sec-suggestions" class="app-section hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-navy-900">Suggestions</h2>
-          <p class="text-sm text-slate-500">Share ideas for reunions, activities, and batch initiatives</p>
-        </div>
-        <button onclick="openSuggestionModal()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
-          <i class="fa-solid fa-lightbulb"></i> Submit Suggestion
-        </button>
+      <div>
+        <h2 class="text-2xl font-bold text-navy-900">Suggestions Box</h2>
+        <p class="text-sm text-slate-500">Share your ideas for reunions, portal improvements, and batch activities</p>
       </div>
-      <div id="suggestions-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h3 class="font-bold text-navy-900 text-sm mb-3"><i class="fa-solid fa-pen-to-square text-gold-600 mr-1.5"></i>Write a Suggestion</h3>
+        <form onsubmit="saveInlineSuggestion(event)" class="space-y-3">
+          <input type="text" id="inline-sug-author" required placeholder="Your Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          <textarea id="inline-sug-text" rows="3" required placeholder="Write your suggestion here..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition">
+            Submit Suggestion
+          </button>
+        </form>
+      </div>
+      <div id="suggestions-list" class="space-y-4"></div>
     </section>
 
-    <!-- ==================== 9. POLL ==================== -->
+    <!-- ==================== 9. POLL & SUGGESTIONS ==================== -->
     <section id="sec-poll" class="app-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-2xl font-bold text-navy-900">Batch Polls</h2>
-          <p class="text-sm text-slate-500">Vote on upcoming decisions and see live results</p>
+          <h2 class="text-2xl font-bold text-navy-900">Poll & Suggestions</h2>
+          <p class="text-sm text-slate-500">Vote on batch decisions and share your ideas below</p>
         </div>
-        <button onclick="openPollModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
+        <button onclick="openPollModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition w-fit">
           <i class="fa-solid fa-plus"></i> Create Poll
         </button>
       </div>
-      <div id="polls-list" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      <div id="polls-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <!-- Inline Suggestion Box Inside Poll & Suggestions -->
+      <div class="pt-4 border-t border-slate-200 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="font-bold text-navy-900 text-sm mb-3"><i class="fa-solid fa-lightbulb text-gold-600 mr-1.5"></i>Write a Suggestion</h3>
+          <form onsubmit="savePollInlineSuggestion(event)" class="space-y-3">
+            <input type="text" id="poll-inline-sug-author" required placeholder="Your Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+            <textarea id="poll-inline-sug-text" rows="3" required placeholder="Write your suggestion here..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500"></textarea>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm transition">
+              Submit Suggestion
+            </button>
+          </form>
+        </div>
+        <div id="poll-suggestions-list" class="space-y-4"></div>
+      </div>
     </section>
 
-    <!-- ==================== 10. PAYMENT LINK ==================== -->
+    <!-- ==================== 10. ABOUT SCHOOL ==================== -->
+    <section id="sec-about" class="app-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-navy-900">About School</h2>
+          <p class="text-sm text-slate-500">Janata High School, Ruguda (JHSR)</p>
+        </div>
+        <button onclick="openAboutSchoolModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition w-fit">
+          <i class="fa-solid fa-pen"></i> Edit Details
+        </button>
+      </div>
+      <div id="about-school-container" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm"></div>
+    </section>
+
+    <!-- ==================== 11. PAYMENT LINK ==================== -->
     <section id="sec-payment" class="app-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl font-bold text-navy-900">Payment Link</h2>
-          <p class="text-sm text-slate-500">Pay your monthly contribution (₹100/month) or reunion fee via UPI</p>
+          <p class="text-sm text-slate-500">Contribute your monthly batch fund (₹100/month) via UPI</p>
         </div>
-        <button onclick="openPaymentSettingsModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 w-fit transition">
-          <i class="fa-solid fa-pen"></i> Edit Payment Details
+        <button onclick="openPaymentSettingsModal()" class="admin-only hidden px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 font-semibold text-sm flex items-center gap-2 transition w-fit">
+          <i class="fa-solid fa-pen"></i> Edit Payment Link
         </button>
       </div>
-      <div id="payment-card-container" class="max-w-2xl mx-auto"></div>
+      <div id="payment-card-container" class="max-w-xl"></div>
+    </section>
+
+    <!-- ==================== 12. OUR GAMES ==================== -->
+    <section id="sec-games" class="app-section hidden space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-navy-900 flex items-center gap-2">
+          <i class="fa-solid fa-gamepad text-gold-600"></i> Our Games
+        </h2>
+        <p class="text-sm text-slate-500">Take a quick break and enjoy Classic Snake or Tic-Tac-Toe</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="switchGameTab('snake')" data-gtab="snake" class="game-tab px-4 py-2 rounded-xl bg-navy-900 text-gold-400 text-xs sm:text-sm font-semibold transition">
+          <i class="fa-solid fa-staff-snake mr-1.5"></i> Snake Game
+        </button>
+        <button onclick="switchGameTab('ttt')" data-gtab="ttt" class="game-tab px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs sm:text-sm font-semibold transition">
+          <i class="fa-solid fa-table-cells mr-1.5"></i> Tic-Tac-Toe
+        </button>
+      </div>
+
+      <!-- Snake Game Panel -->
+      <div id="gtab-snake" class="game-panel bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm max-w-md space-y-4">
+        <div class="flex items-center justify-between text-sm font-bold text-navy-900">
+          <span>Score: <span id="snake-score" class="text-emerald-600">0</span></span>
+          <span>Best: <span id="snake-best" class="text-amber-600">0</span></span>
+        </div>
+        <canvas id="snake-canvas" width="320" height="320" class="w-full max-w-[320px] mx-auto block rounded-2xl border border-slate-300 bg-navy-950"></canvas>
+        <p id="snake-status" class="text-xs text-center font-semibold text-slate-500">Press Start to play (Arrow keys or buttons below)</p>
+        <div class="flex justify-center gap-2">
+          <button onclick="startSnakeGame()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            <i class="fa-solid fa-play mr-1"></i> Start / Restart
+          </button>
+          <button id="snake-pause-btn" onclick="togglePauseSnake()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 text-xs font-bold transition">
+            <i class="fa-solid fa-pause mr-1"></i> Pause
+          </button>
+        </div>
+        <!-- Touch Controls -->
+        <div class="grid grid-cols-3 gap-2 max-w-[180px] mx-auto pt-1">
+          <div></div>
+          <button onclick="setSnakeDir(0, -1)" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold"><i class="fa-solid fa-arrow-up"></i></button>
+          <div></div>
+          <button onclick="setSnakeDir(-1, 0)" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold"><i class="fa-solid fa-arrow-left"></i></button>
+          <button onclick="setSnakeDir(0, 1)" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold"><i class="fa-solid fa-arrow-down"></i></button>
+          <button onclick="setSnakeDir(1, 0)" class="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 font-bold"><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- Tic-Tac-Toe Panel -->
+      <div id="gtab-ttt" class="game-panel hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm max-w-md space-y-4">
+        <div class="grid grid-cols-3 gap-2 text-center text-xs font-bold">
+          <div class="p-2 rounded-xl bg-indigo-50 text-indigo-700">X Wins: <span id="ttt-score-x">0</span></div>
+          <div class="p-2 rounded-xl bg-slate-100 text-slate-700">Draws: <span id="ttt-score-d">0</span></div>
+          <div class="p-2 rounded-xl bg-amber-50 text-amber-700">O Wins: <span id="ttt-score-o">0</span></div>
+        </div>
+        <div id="ttt-status" class="text-sm font-bold text-center text-navy-900">Turn: Player X</div>
+        <div id="ttt-board" class="grid grid-cols-3 gap-2.5 max-w-[270px] mx-auto"></div>
+        <div class="text-center">
+          <button onclick="resetTicTacToe()" class="px-5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-bold transition">
+            <i class="fa-solid fa-rotate-right mr-1"></i> Reset Board
+          </button>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -660,9 +845,18 @@
           { id: 't3', name: 'Sri R. N. Tripathy', subject: 'Science & Physics', phone: '9437000103', location: 'Bhubaneswar', photo: 'https://placehold.co/300x300/451a03/fef3c7?text=RNT' },
         ],
         events: [
-          { id: 'e1', title: 'Grand JHSR 04–07 Reunion 2027', date: '2027-12-26', venue: 'JHSR School Ground & Banquet Hall', status: 'Upcoming', description: 'Celebrating 20 years of friendship! Cultural programs, teacher felicitation, lunch, and evening bonfire.', attendees: [] },
-          { id: 'e2', title: 'Annual Get-Together 2025', date: '2025-12-28', venue: 'Hotel Grand Palace', status: 'Past', description: 'Memorable gathering with classmates and teachers. Group photos and financial review completed.', attendees: ['c1', 'c2', 'c3', 'c4'] },
+          { id: 'e1', title: 'Grand JHSR 04–07 Reunion 2027', date: '2027-12-26', venue: 'JHSR School Ground & Banquet Hall', status: 'Upcoming', description: 'Celebrating 20 years of friendship! Cultural programs, teacher felicitation, lunch, and evening bonfire.', attendees: [], rsvp: {} },
+          { id: 'e2', title: 'Annual Get-Together 2025', date: '2025-12-28', venue: 'Hotel Grand Palace', status: 'Past', description: 'Memorable gathering with classmates and teachers. Group photos and financial review completed.', attendees: ['c1', 'c2', 'c3', 'c4'], rsvp: {} },
         ],
+        aboutSchool: {
+          name: 'JHSR High School',
+          established: '1965',
+          location: 'Odisha, India',
+          motto: 'Knowledge, Discipline & Service',
+          description: 'Our alma mater JHSR shaped the 2004–2007 batch with strong values, dedicated teachers, and lifelong friendships.',
+          highlights: 'Library, Science Lab, Annual Sports Ground, Cultural Auditorium'
+        },
+        monthlyExpenses: [],
         // Each payment entry: adding ₹100 counts as 1 month paid (based on monthlyRate)
         payments: [
           { id: 'p1', memberId: 'c1', amount: 400, date: '2027-04-02', note: 'Jan–Apr 2027' },
@@ -673,10 +867,10 @@
           // c6 has 0 payments to demonstrate pending months/quarters calculation
         ],
         reunionEntries: [
-          { id: 'r1', date: '2025-12-20', description: 'Opening Balance from 2025 Reunion', mode: 'Cash / Bank', type: 'Income', amount: 18500 },
-          { id: 'r2', date: '2025-12-28', description: 'Venue & Catering Advance', mode: 'Hotel Grand Palace', type: 'Expense', amount: 12000 },
-          { id: 'r3', date: '2025-12-28', description: 'Teacher Felicitation Mementos', mode: 'Gift Shop UPI', type: 'Expense', amount: 2500 },
-          { id: 'r4', date: '2026-01-05', description: 'Special Alumni Donation (Rajesh)', mode: 'UPI', type: 'Income', amount: 5000 },
+          { id: 'r1', date: '2025-12-20', description: 'Opening Balance from 2025 Reunion', mode: 'Cash', status: 'Paid', quantity: '1', type: 'Income', amount: 18500 },
+          { id: 'r2', date: '2025-12-28', description: 'Venue & Catering Advance', mode: 'UPI', status: 'Paid', quantity: '1', type: 'Expense', amount: 12000 },
+          { id: 'r3', date: '2025-12-28', description: 'Teacher Felicitation Mementos', mode: 'UPI', status: 'Paid', quantity: '10', type: 'Expense', amount: 2500 },
+          { id: 'r4', date: '2026-01-05', description: 'Rajesh Kumar', mode: 'UPI', status: 'Paid', quantity: '1', type: 'Income', amount: 5000 },
         ],
         pdfs: [
           { id: 'pdf1', title: 'Reunion 2025 Financial Report.pdf', year: '2025', url: 'https://drive.google.com/', description: 'Complete income, expense, and bill summary for 2025 reunion.' },
@@ -737,7 +931,6 @@
 
     function saveData() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-      renderHomeStats();
     }
 
     function uid(prefix = 'id') {
@@ -812,30 +1005,71 @@
     }
 
     function renderHomeStats() {
-      const statsEl = document.getElementById('home-stats');
-      if (!statsEl) return;
-      const rate = Number(appData.settings?.monthlyRate || 100);
-      const totalMonthly = (appData.payments || []).reduce((s, p) => s + Number(p.amount || 0), 0);
-      const upcomingEvents = (appData.events || []).filter(e => e.status === 'Upcoming').length;
+      // Removed quick-stat cards from home screen per user request
+    }
 
-      statsEl.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Classmates</div>
-          <div class="text-2xl font-extrabold text-navy-900 mt-1">${(appData.classmates || []).length}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Teachers</div>
-          <div class="text-2xl font-extrabold text-navy-900 mt-1">${(appData.teachers || []).length}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Upcoming Events</div>
-          <div class="text-2xl font-extrabold text-indigo-600 mt-1">${upcomingEvents}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Monthly Fund (${formatINR(rate)}/m)</div>
-          <div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatINR(totalMonthly)}</div>
+    function renderAboutSchool() {
+      const box = document.getElementById('about-school-container');
+      if (!box) return;
+      const a = appData.aboutSchool || {
+        name: 'JHSR High School',
+        established: '—',
+        location: '—',
+        motto: '—',
+        description: 'School details can be updated by the Admin.',
+        highlights: ''
+      };
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div>
+              <h3 class="text-xl font-extrabold text-navy-900">${a.name || 'JHSR High School'}</h3>
+              <p class="text-xs font-semibold text-amber-700 mt-0.5"><i class="fa-solid fa-quote-left mr-1"></i>${a.motto || '—'}</p>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold">Est. ${a.established || '—'}</span>
+              <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold"><i class="fa-solid fa-location-dot mr-1"></i>${a.location || '—'}</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line">${a.description || ''}</p>
+          ${a.highlights ? `
+            <div class="pt-3 border-t border-slate-100">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Highlights & Facilities</div>
+              <p class="text-sm text-navy-900 font-medium">${a.highlights}</p>
+            </div>` : ''}
         </div>
       `;
+    }
+
+    function openAboutSchoolModal() {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const a = appData.aboutSchool || {};
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">Edit About School Details</h3>
+        <form onsubmit="saveAboutSchool(event)" class="space-y-3">
+          <input type="text" id="ab-name" required value="${a.name || ''}" placeholder="School Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="ab-est" value="${a.established || ''}" placeholder="Established Year" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="ab-loc" value="${a.location || ''}" placeholder="Location / Address" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="ab-motto" value="${a.motto || ''}" placeholder="School Motto" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <textarea id="ab-desc" rows="4" required placeholder="About school description..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">${a.description || ''}</textarea>
+          <input type="text" id="ab-high" value="${a.highlights || ''}" placeholder="Highlights / Facilities" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save School Details</button>
+        </form>
+      `);
+    }
+
+    function saveAboutSchool(e) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.aboutSchool = {
+        name: document.getElementById('ab-name').value.trim(),
+        established: document.getElementById('ab-est').value.trim(),
+        location: document.getElementById('ab-loc').value.trim(),
+        motto: document.getElementById('ab-motto').value.trim(),
+        description: document.getElementById('ab-desc').value.trim(),
+        highlights: document.getElementById('ab-high').value.trim(),
+      };
+      saveData(); closeModal(); renderAboutSchool(); showToast('School details updated');
     }
 
     function renderClassmates() {
@@ -1020,6 +1254,27 @@
                   <i class="fa-solid fa-hourglass-half mr-1"></i>Countdown to Event
                 </div>
                 <div class="flex flex-wrap gap-1.5" data-countdown-date="${ev.date}"></div>
+              </div>
+              <div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="text-xs font-bold text-navy-900"><i class="fa-solid fa-clipboard-check text-indigo-600 mr-1.5"></i>RSVP (Going / Not Going)</div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <select id="rsvp-member-${ev.id}" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+                    <option value="">-- Select Member --</option>
+                    ${(appData.classmates || []).map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
+                  </select>
+                  <select id="rsvp-status-${ev.id}" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+                    <option value="Going">Going</option>
+                    <option value="Not Going">Not Going</option>
+                  </select>
+                  <button onclick="saveEventRsvp('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-gold-400 text-xs font-semibold whitespace-nowrap">Update</button>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-[11px]">
+                  ${Object.entries(ev.rsvp || {}).map(([mid, st]) => {
+                    const m = (appData.classmates || []).find(c => c.id === mid);
+                    if (!m) return '';
+                    return `<span class="px-2 py-0.5 rounded-full font-semibold ${st==='Going'?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-800'}">${m.name}: ${st}</span>`;
+                  }).join('') || '<span class="text-slate-400">No responses yet.</span>'}
+                </div>
               </div>` : ''}
             <p class="text-sm text-slate-600 mt-3 leading-relaxed">${ev.description}</p>
           </div>
@@ -1117,15 +1372,17 @@
       showToast('Attendee removed', 'info');
     }
 
-    function toggleMobileMenu(force) {
-      const menu = document.getElementById('mobile-menu');
-      const icon = document.getElementById('mobile-menu-icon');
-      const show = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
-      menu.classList.toggle('hidden', !show);
-      if (icon) {
-        icon.classList.toggle('fa-bars', !show);
-        icon.classList.toggle('fa-xmark', show);
-      }
+    function saveEventRsvp(eventId) {
+      const mid = document.getElementById('rsvp-member-' + eventId)?.value;
+      const status = document.getElementById('rsvp-status-' + eventId)?.value || 'Going';
+      if (!mid) return showToast('Please select a member.', 'info');
+      const ev = appData.events.find(e => e.id === eventId);
+      if (!ev) return;
+      ev.rsvp = ev.rsvp && typeof ev.rsvp === 'object' ? ev.rsvp : {};
+      ev.rsvp[mid] = status;
+      saveData();
+      renderEvents();
+      showToast(`RSVP updated to ${status}`);
     }
 
     function handleAdminLogin(e) {
@@ -1310,6 +1567,100 @@
       saveData(); closeModal(); renderMonthlyCollection(); showToast('Monthly rate updated');
     }
 
+    function renderMonthlyCollection() {
+      const tbody = document.getElementById('monthly-collection-tbody');
+      const kpiWrap = document.getElementById('monthly-kpi-cards');
+      const rateEl = document.getElementById('display-monthly-rate');
+      const refInput = document.getElementById('ref-month-input');
+      const refLabel = document.getElementById('ref-month-label');
+      if (!tbody) return;
+
+      const rate = Number(appData.settings?.monthlyRate || 100);
+      const refMonth = appData.settings?.referenceMonth || '2027-04';
+      const expectedMonths = monthsSinceStart(refMonth);
+
+      if (rateEl) rateEl.textContent = formatINR(rate);
+      if (refInput) refInput.value = refMonth;
+      if (refLabel) refLabel.textContent = refMonth;
+
+      const q = (document.getElementById('collection-search')?.value || '').trim().toLowerCase();
+      const classmates = (appData.classmates || []).filter(c => !q || (c.name || '').toLowerCase().includes(q));
+
+      let totalCollected = 0;
+      let totalDue = 0;
+      let totalAdvance = 0;
+      let paidUpCount = 0;
+      let pendingCount = 0;
+
+      tbody.innerHTML = classmates.map(m => {
+        const memberPayments = (appData.payments || []).filter(p => p.memberId === m.id);
+        const totalPaid = memberPayments.reduce((s, p) => s + Number(p.amount || 0), 0);
+        const latestDate = memberPayments.length
+          ? memberPayments.map(p => p.date).filter(Boolean).sort().reverse()[0]
+          : '—';
+        const monthsPaid = Math.floor(totalPaid / rate);
+        const pendingMonths = Math.max(0, expectedMonths - monthsPaid);
+        const advanceMonths = Math.max(0, monthsPaid - expectedMonths);
+        const pendingAmt = pendingMonths * rate;
+        const advanceAmt = advanceMonths * rate;
+
+        totalCollected += totalPaid;
+        totalDue += pendingAmt;
+        totalAdvance += advanceAmt;
+        if (pendingMonths === 0) paidUpCount++; else pendingCount++;
+
+        const qCount = Math.floor(pendingMonths / 3);
+        const yCount = (pendingMonths / 12).toFixed(1);
+        const statusBadge = pendingMonths === 0
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${advanceMonths > 0 ? 'Advance' : 'Paid Up'}</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Pending</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-semibold text-navy-900">${m.name}</td>
+            <td class="py-3 px-3 text-slate-600">${formatINR(rate)}</td>
+            <td class="py-3 px-3 text-slate-600 whitespace-nowrap">${latestDate}</td>
+            <td class="py-3 px-3 font-bold text-emerald-700">${formatINR(totalPaid)}</td>
+            <td class="py-3 px-3 font-semibold text-navy-900">${monthsPaid} / ${expectedMonths}</td>
+            <td class="py-3 px-3">${statusBadge}</td>
+            <td class="py-3 px-3 text-slate-600 whitespace-nowrap">${pendingMonths}M | ${qCount}Q | ${yCount}Y</td>
+            <td class="py-3 px-3 font-bold ${pendingAmt > 0 ? 'text-rose-700' : 'text-slate-400'}">${formatINR(pendingAmt)}</td>
+            <td class="py-3 px-3 font-semibold ${advanceAmt > 0 ? 'text-indigo-700' : 'text-slate-400'}">${advanceMonths > 0 ? `${advanceMonths}M (${formatINR(advanceAmt)})` : '—'}</td>
+            ${isAdmin ? `
+              <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+                <button onclick="openPaymentModal('${m.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs" title="Add Payment"><i class="fa-solid fa-plus"></i></button>
+                <button onclick="clearMemberPayments('${m.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs" title="Clear Payments"><i class="fa-solid fa-trash"></i></button>
+              </td>` : ''}
+          </tr>`;
+      }).join('') || `<tr><td colspan="10" class="py-6 text-center text-slate-400 text-xs">No members found.</td></tr>`;
+
+      if (kpiWrap) {
+        kpiWrap.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Collected</div>
+            <div class="text-lg font-extrabold text-emerald-600 mt-0.5">${formatINR(totalCollected)}</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Pending</div>
+            <div class="text-lg font-extrabold text-rose-600 mt-0.5">${formatINR(totalDue)}</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Advance</div>
+            <div class="text-lg font-extrabold text-indigo-600 mt-0.5">${formatINR(totalAdvance)}</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Paid Up Members</div>
+            <div class="text-lg font-extrabold text-navy-900 mt-0.5">${paidUpCount}</div>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+            <div class="text-[11px] font-semibold text-slate-500 uppercase">Pending Members</div>
+            <div class="text-lg font-extrabold text-amber-600 mt-0.5">${pendingCount}</div>
+          </div>
+        `;
+      }
+      renderMonthlyExpenses();
+    }
+
     function openPaymentModal(memberId = '') {
       if (!isAdmin) return showToast('Admin login required.', 'error');
       const today = new Date().toISOString().slice(0, 10);
@@ -1365,104 +1716,82 @@
       saveData(); renderMonthlyCollection(); showToast('Member payment history cleared', 'info');
     }
 
-    function renderMonthlyCollection() {
-      const tbody = document.getElementById('monthly-collection-tbody');
-      const kpis = document.getElementById('monthly-kpi-cards');
-      if (!tbody || !kpis) return;
+    function switchMonthlySubTab(tab) {
+      document.querySelectorAll('.monthly-subtab').forEach(b => {
+        const active = b.dataset.mstab === tab;
+        b.classList.toggle('bg-navy-900', active);
+        b.classList.toggle('text-gold-400', active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('border', !active);
+        b.classList.toggle('border-slate-300', !active);
+        b.classList.toggle('text-slate-700', !active);
+      });
+      document.querySelectorAll('.monthly-subpanel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('mstab-' + tab)?.classList.remove('hidden');
+      if (tab === 'expenses') renderMonthlyExpenses();
+    }
 
-      const rate = Math.max(1, Number(appData.settings?.monthlyRate || 100));
-      const refMonth = appData.settings?.referenceMonth || '2027-04';
-      const refInput = document.getElementById('ref-month-input');
-      const refLabel = document.getElementById('ref-month-label');
-      if (refInput) refInput.value = refMonth;
-      if (refLabel) refLabel.textContent = refMonth;
-      document.getElementById('display-monthly-rate').textContent = formatINR(rate);
+    function renderMonthlyExpenses() {
+      const tbody = document.getElementById('monthly-expenses-tbody');
+      if (!tbody) return;
+      const list = Array.isArray(appData.monthlyExpenses) ? appData.monthlyExpenses : [];
+      tbody.innerHTML = list.length ? list.map((ex, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 text-slate-500">${i + 1}</td>
+          <td class="py-3 px-4 font-medium text-navy-900">${ex.item}</td>
+          <td class="py-3 px-4 text-slate-600">${ex.quantity || '1'}</td>
+          <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${ex.date || '—'}</td>
+          <td class="py-3 px-4 text-right font-bold text-rose-700">${formatINR(ex.amount)}</td>
+          ${isAdmin ? `
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+              <button onclick="openMonthlyExpenseModal('${ex.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 text-xs"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteMonthlyExpense('${ex.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+            </td>` : ''}
+        </tr>
+      `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400 text-xs">No monthly expenses recorded yet.</td></tr>`;
+    }
 
-      const dueMonths = monthsSinceStart(refMonth);
-      const q = (document.getElementById('collection-search')?.value || '').trim().toLowerCase();
+    function openMonthlyExpenseModal(id = null) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const today = new Date().toISOString().slice(0, 10);
+      const list = Array.isArray(appData.monthlyExpenses) ? appData.monthlyExpenses : [];
+      const item = id ? list.find(x => x.id === id) : {};
+      openModal(`
+        <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} Monthly Fund Expense</h3>
+        <form onsubmit="saveMonthlyExpense(event, '${id || ''}')" class="space-y-3">
+          <input type="text" id="me-item" required value="${item?.item || ''}" placeholder="Item Name / Purpose" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="text" id="me-qty" required value="${item?.quantity || '1'}" placeholder="Quantity" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="number" min="1" id="me-amount" required value="${item?.amount || ''}" placeholder="Amount (₹)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <input type="date" id="me-date" required value="${item?.date || today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm">Save Expense</button>
+        </form>
+      `);
+    }
 
-      let totalCollected = 0;
-      let totalPendingAmt = 0;
-      let advanceMembersCount = 0;
-      let pendingMembersCount = 0;
+    function saveMonthlyExpense(e, id) {
+      e.preventDefault();
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.monthlyExpenses = Array.isArray(appData.monthlyExpenses) ? appData.monthlyExpenses : [];
+      const obj = {
+        id: id || uid('me'),
+        item: document.getElementById('me-item').value.trim(),
+        quantity: document.getElementById('me-qty').value.trim(),
+        amount: Number(document.getElementById('me-amount').value),
+        date: document.getElementById('me-date').value,
+      };
+      if (id) {
+        const idx = appData.monthlyExpenses.findIndex(x => x.id === id);
+        if (idx > -1) appData.monthlyExpenses[idx] = obj;
+      } else {
+        appData.monthlyExpenses.unshift(obj);
+      }
+      saveData(); closeModal(); renderMonthlyExpenses(); showToast('Monthly expense saved');
+    }
 
-      const rows = (appData.classmates || [])
-        .filter(c => !q || (c.name || '').toLowerCase().includes(q))
-        .map(c => {
-          const memberPays = (appData.payments || []).filter(p => p.memberId === c.id);
-          const totalPaid = memberPays.reduce((s, p) => s + Number(p.amount || 0), 0);
-          totalCollected += totalPaid;
-
-          const latestDate = memberPays
-            .map(p => p.date)
-            .filter(Boolean)
-            .sort()
-            .pop() || '—';
-
-          const monthsPaid = Math.floor(totalPaid / rate);
-          const diffMonths = monthsPaid - dueMonths;
-          const pendingMonths = diffMonths < 0 ? Math.abs(diffMonths) : 0;
-          const advanceMonths = diffMonths > 0 ? diffMonths : 0;
-          const amountNotPaid = pendingMonths * rate;
-
-          totalPendingAmt += amountNotPaid;
-          if (advanceMonths > 0) advanceMembersCount++;
-          if (pendingMonths > 0) pendingMembersCount++;
-
-          const yrs = (pendingMonths / 12).toFixed(1);
-          const qtrs = (pendingMonths / 3).toFixed(1);
-
-          const statusBadge = advanceMonths > 0
-            ? `<span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold">Advance (${advanceMonths}m)</span>`
-            : pendingMonths === 0
-              ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Up to Date</span>`
-              : `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold">Pending</span>`;
-
-          return `
-            <tr class="hover:bg-slate-50">
-              <td class="py-3 px-4 font-semibold text-navy-900 whitespace-nowrap">${c.name}</td>
-              <td class="py-3 px-3 text-slate-600">${formatINR(rate)}</td>
-              <td class="py-3 px-3 text-slate-600 whitespace-nowrap">${latestDate}</td>
-              <td class="py-3 px-3 font-bold text-emerald-700">${formatINR(totalPaid)}</td>
-              <td class="py-3 px-3 text-navy-900 font-semibold">${monthsPaid} m</td>
-              <td class="py-3 px-3 whitespace-nowrap">${statusBadge}</td>
-              <td class="py-3 px-3 text-xs text-slate-600 whitespace-nowrap">${pendingMonths}m | ${qtrs}q | ${yrs}y</td>
-              <td class="py-3 px-3 font-semibold ${amountNotPaid>0?'text-rose-600':'text-slate-400'}">${formatINR(amountNotPaid)}</td>
-              <td class="py-3 px-3 font-semibold ${advanceMonths>0?'text-sky-700':'text-slate-400'}">${advanceMonths > 0 ? advanceMonths + ' month' + (advanceMonths>1?'s':'') : '—'}</td>
-              ${isAdmin ? `
-                <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-                  <button onclick="openPaymentModal('${c.id}')" class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">+ Pay</button>
-                  <button onclick="clearMemberPayments('${c.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs" title="Clear"><i class="fa-solid fa-trash"></i></button>
-                </td>` : ''}
-            </tr>`;
-        });
-
-      kpis.innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Collection</div>
-          <div class="text-xl font-extrabold text-emerald-600 mt-1">${formatINR(totalCollected)}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Due / Member</div>
-          <div class="text-xl font-extrabold text-navy-900 mt-1">${dueMonths} mo</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Pending Members</div>
-          <div class="text-xl font-extrabold text-rose-600 mt-1">${pendingMembersCount}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Pending Amt</div>
-          <div class="text-xl font-extrabold text-rose-600 mt-1">${formatINR(totalPendingAmt)}</div>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-[11px] font-semibold text-slate-500 uppercase">Advance Payers</div>
-          <div class="text-xl font-extrabold text-sky-600 mt-1">${advanceMembersCount}</div>
-        </div>
-      `;
-
-      tbody.innerHTML = rows.length
-        ? rows.join('')
-        : `<tr><td colspan="10" class="py-6 text-center text-slate-400 text-xs">No matching members.</td></tr>`;
+    function deleteMonthlyExpense(id) {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      appData.monthlyExpenses = (appData.monthlyExpenses || []).filter(x => x.id !== id);
+      saveData(); renderMonthlyExpenses(); showToast('Expense deleted', 'info');
     }
 
     function deleteReunionEntry(id) {
@@ -1671,10 +2000,8 @@
     // 8. SUGGESTIONS
     // =========================================================================
     function renderSuggestions() {
-      const list = document.getElementById('suggestions-list');
-      if (!list) return;
       appData.suggestions = Array.isArray(appData.suggestions) ? appData.suggestions : [];
-      list.innerHTML = appData.suggestions.map(s => `
+      const cardsHtml = appData.suggestions.map(s => `
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative">
           ${isAdmin ? `
             <button onclick="deleteSuggestion('${s.id}')" class="absolute top-3 right-3 w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
@@ -1682,30 +2009,52 @@
           <p class="text-sm text-slate-600 mt-2">${s.text}</p>
         </div>
       `).join('');
+      const list = document.getElementById('suggestions-list');
+      if (list) list.innerHTML = cardsHtml;
+      const pollList = document.getElementById('poll-suggestions-list');
+      if (pollList) pollList.innerHTML = cardsHtml;
     }
 
-    function openSuggestionModal() {
-      const today = new Date().toISOString().slice(0, 10);
-      openModal(`
-        <h3 class="text-lg font-bold text-navy-900 mb-4">Submit Suggestion</h3>
-        <form onsubmit="saveSuggestion(event, '${today}')" class="space-y-3">
-          <input type="text" id="sug-author" required placeholder="Your Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <textarea id="sug-text" rows="3" required placeholder="Your suggestion..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Submit</button>
-        </form>
-      `);
-    }
-
-    function saveSuggestion(e, date) {
+    function savePollInlineSuggestion(e) {
       e.preventDefault();
+      const authorEl = document.getElementById('poll-inline-sug-author');
+      const textEl = document.getElementById('poll-inline-sug-text');
+      const author = authorEl.value.trim();
+      const text = textEl.value.trim();
+      if (!author || !text) return;
       appData.suggestions = Array.isArray(appData.suggestions) ? appData.suggestions : [];
       appData.suggestions.unshift({
         id: uid('s'),
-        author: document.getElementById('sug-author').value.trim(),
-        date,
-        text: document.getElementById('sug-text').value.trim(),
+        author,
+        date: new Date().toISOString().slice(0, 10),
+        text,
       });
-      saveData(); closeModal(); renderSuggestions(); showToast('Suggestion submitted');
+      saveData();
+      authorEl.value = '';
+      textEl.value = '';
+      renderSuggestions();
+      showToast('Suggestion submitted');
+    }
+
+    function saveInlineSuggestion(e) {
+      e.preventDefault();
+      const authorEl = document.getElementById('inline-sug-author');
+      const textEl = document.getElementById('inline-sug-text');
+      const author = authorEl.value.trim();
+      const text = textEl.value.trim();
+      if (!author || !text) return;
+      appData.suggestions = Array.isArray(appData.suggestions) ? appData.suggestions : [];
+      appData.suggestions.unshift({
+        id: uid('s'),
+        author,
+        date: new Date().toISOString().slice(0, 10),
+        text,
+      });
+      saveData();
+      authorEl.value = '';
+      textEl.value = '';
+      renderSuggestions();
+      showToast('Suggestion submitted');
     }
 
     function deleteSuggestion(id) {
@@ -1862,20 +2211,25 @@
     }
 
     function renderReunionEntries() {
-      const incomes = appData.reunionEntries.filter(r => r.type === 'Income');
-      const expenses = appData.reunionEntries.filter(r => r.type === 'Expense');
-      const income = incomes.reduce((s, r) => s + Number(r.amount), 0);
-      const expense = expenses.reduce((s, r) => s + Number(r.amount), 0);
-      const balance = income - expense;
+      const filterVal = document.getElementById('reunion-col-filter')?.value || 'All';
+      const allIncomes = (appData.reunionEntries || []).filter(r => r.type === 'Income');
+      const incomes = filterVal === 'All'
+        ? allIncomes
+        : allIncomes.filter(r => (r.status || 'Paid') === filterVal);
+      const expenses = (appData.reunionEntries || []).filter(r => r.type === 'Expense');
+
+      const totalIncome = allIncomes.filter(r => (r.status || 'Paid') === 'Paid').reduce((s, r) => s + Number(r.amount), 0);
+      const totalExpense = expenses.reduce((s, r) => s + Number(r.amount), 0);
+      const balance = totalIncome - totalExpense;
 
       document.getElementById('reunion-summary-cards').innerHTML = `
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-          <div class="text-xs font-semibold text-slate-500 uppercase">Total Member Collection</div>
-          <div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatINR(income)}</div>
+          <div class="text-xs font-semibold text-slate-500 uppercase">Total Member Collection (Paid)</div>
+          <div class="text-2xl font-extrabold text-emerald-600 mt-1">${formatINR(totalIncome)}</div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <div class="text-xs font-semibold text-slate-500 uppercase">Total Expenses</div>
-          <div class="text-2xl font-extrabold text-rose-600 mt-1">${formatINR(expense)}</div>
+          <div class="text-2xl font-extrabold text-rose-600 mt-1">${formatINR(totalExpense)}</div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
           <div class="text-xs font-semibold text-slate-500 uppercase">Net Balance</div>
@@ -1883,67 +2237,163 @@
         </div>
       `;
 
-      const rowHtml = (r, isInc) => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${r.date}</td>
-          <td class="py-3 px-4 font-medium text-navy-900">${r.description}</td>
-          <td class="py-3 px-4 text-slate-500">${r.mode || '—'}</td>
-          <td class="py-3 px-4 text-right font-bold ${isInc?'text-emerald-700':'text-rose-700'}">${formatINR(r.amount)}</td>
-          ${isAdmin ? `
-            <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-              <button onclick="openReunionEntryModal('${r.type}', '${r.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-700 text-xs"><i class="fa-solid fa-pen"></i></button>
-              <button onclick="deleteReunionEntry('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>
-            </td>` : ''}
-        </tr>`;
-
       document.getElementById('reunion-collection-tbody').innerHTML = incomes.length
-        ? incomes.map(r => rowHtml(r, true)).join('')
-        : `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-xs">No collection entries yet.</td></tr>`;
+        ? incomes.map((r, i) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 text-slate-500">${i + 1}</td>
+            <td class="py-3 px-4 font-medium text-navy-900">${r.description}</td>
+            <td class="py-3 px-4 text-right font-bold text-emerald-700">${formatINR(r.amount)}</td>
+            <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${r.date || '—'}</td>
+            <td class="py-3 px-4 text-slate-600">${r.mode || 'UPI'}</td>
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${(r.status||'Paid')==='Paid'?'bg-emerald-100 text-emerald-800':'bg-rose-100 text-rose-800'}">${r.status || 'Paid'}</span>
+            </td>
+            ${isAdmin ? `
+              <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+                <button onclick="openReunionEntryModal('Income', '${r.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-700 text-xs"><i class="fa-solid fa-pen"></i></button>
+                <button onclick="deleteReunionEntry('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+              </td>` : ''}
+          </tr>
+        `).join('')
+        : `<tr><td colspan="7" class="py-6 text-center text-slate-400 text-xs">No matching collection entries.</td></tr>`;
 
       document.getElementById('reunion-expenses-tbody').innerHTML = expenses.length
-        ? expenses.map(r => rowHtml(r, false)).join('')
-        : `<tr><td colspan="5" class="py-6 text-center text-slate-400 text-xs">No expense entries yet.</td></tr>`;
+        ? expenses.map((r, i) => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 text-slate-500">${i + 1}</td>
+            <td class="py-3 px-4 font-medium text-navy-900">${r.description}</td>
+            <td class="py-3 px-4 text-slate-600">${r.quantity || '1'}</td>
+            <td class="py-3 px-4 text-right font-bold text-rose-700">${formatINR(r.amount)}</td>
+            <td class="py-3 px-4 text-slate-600 whitespace-nowrap">${r.date || '—'}</td>
+            ${isAdmin ? `
+              <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+                <button onclick="openReunionEntryModal('Expense', '${r.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-700 text-xs"><i class="fa-solid fa-pen"></i></button>
+                <button onclick="deleteReunionEntry('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs"><i class="fa-solid fa-trash"></i></button>
+              </td>` : ''}
+          </tr>
+        `).join('')
+        : `<tr><td colspan="6" class="py-6 text-center text-slate-400 text-xs">No expense entries yet.</td></tr>`;
+
+      const absBox = document.getElementById('reunion-abstract-container');
+      if (absBox) {
+        const paidCount = allIncomes.filter(r => (r.status || 'Paid') === 'Paid').length;
+        const notPaidCount = allIncomes.filter(r => r.status === 'Not Paid').length;
+        absBox.innerHTML = `
+          <h4 class="font-bold text-navy-900 text-base mb-4">Reunion Financial Abstract</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between"><span>Paid Entries</span><span class="font-bold text-emerald-700">${paidCount}</span></div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between"><span>Not Paid Entries</span><span class="font-bold text-rose-700">${notPaidCount}</span></div>
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex justify-between"><span>Total Collection (Paid)</span><span class="font-extrabold text-emerald-700">${formatINR(totalIncome)}</span></div>
+            <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200 flex justify-between"><span>Total Expenses</span><span class="font-extrabold text-rose-700">${formatINR(totalExpense)}</span></div>
+          </div>
+          <div class="mt-4 p-4 rounded-xl bg-navy-900 text-white flex items-center justify-between">
+            <span class="font-semibold">Closing Net Balance</span>
+            <span class="text-xl font-extrabold text-gold-400">${formatINR(balance)}</span>
+          </div>
+        `;
+      }
+    }
+
+    function switchReunionSubTab(tab) {
+      document.querySelectorAll('.reunion-subtab').forEach(b => {
+        const active = b.dataset.rstab === tab;
+        b.classList.toggle('bg-navy-900', active);
+        b.classList.toggle('text-gold-400', active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('border', !active);
+        b.classList.toggle('border-slate-300', !active);
+        b.classList.toggle('text-slate-700', !active);
+      });
+      document.querySelectorAll('.reunion-subpanel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('rstab-' + tab)?.classList.remove('hidden');
+    }
+
+    function printReunionReport() {
+      if (!isAdmin) return showToast('Admin login required.', 'error');
+      const incomes = (appData.reunionEntries || []).filter(r => r.type === 'Income');
+      const expenses = (appData.reunionEntries || []).filter(r => r.type === 'Expense');
+      const totalInc = incomes.filter(r => (r.status || 'Paid') === 'Paid').reduce((s, r) => s + Number(r.amount), 0);
+      const totalExp = expenses.reduce((s, r) => s + Number(r.amount), 0);
+      const w = window.open('', '_blank');
+      if (!w) return showToast('Popup blocked. Please allow popups to export PDF.', 'error');
+      w.document.write(`
+        <html><head><title>JHSR 04-07 Reunion Report</title>
+        <style>body{font-family:Arial,sans-serif;padding:24px;color:#0f172a}table{width:100%;border-collapse:collapse;margin:12px 0 24px}th,td{border:1px solid #cbd5e1;padding:8px;font-size:12px;text-align:left}th{background:#f1f5f9}</style>
+        </head><body>
+        <h2>JHSR 04–07 Reunion Financial Report</h2>
+        <h3>1. Member Collection</h3>
+        <table><thead><tr><th>Sl No</th><th>Member Name</th><th>Amount</th><th>Date</th><th>Mode</th><th>Status</th></tr></thead><tbody>
+        ${incomes.map((r,i)=>`<tr><td>${i+1}</td><td>${r.description}</td><td>${formatINR(r.amount)}</td><td>${r.date||''}</td><td>${r.mode||'UPI'}</td><td>${r.status||'Paid'}</td></tr>`).join('')}
+        </tbody></table>
+        <h3>2. Expense Details</h3>
+        <table><thead><tr><th>Sl No</th><th>Item Name</th><th>Quantity</th><th>Amount</th><th>Payment Date</th></tr></thead><tbody>
+        ${expenses.map((r,i)=>`<tr><td>${i+1}</td><td>${r.description}</td><td>${r.quantity||'1'}</td><td>${formatINR(r.amount)}</td><td>${r.date||''}</td></tr>`).join('')}
+        </tbody></table>
+        <h3>3. Abstract</h3>
+        <p><strong>Total Collection (Paid):</strong> ${formatINR(totalInc)}<br/><strong>Total Expenses:</strong> ${formatINR(totalExp)}<br/><strong>Net Balance:</strong> ${formatINR(totalInc - totalExp)}</p>
+        <script>window.print();<\/script></body></html>
+      `);
+      w.document.close();
     }
 
     function openReunionEntryModal(defaultType = 'Income', id = null) {
       const today = new Date().toISOString().slice(0, 10);
       const item = id ? appData.reunionEntries.find(x => x.id === id) : {};
       const typeVal = item.type || defaultType;
-      const memberOpts = (appData.classmates || []).map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+      const memberOpts = (appData.classmates || []).map(c => `<option value="${c.name}" ${c.name===item.description?'selected':''}>${c.name}</option>`).join('');
       openModal(`
         <h3 class="text-lg font-bold text-navy-900 mb-4">${id ? 'Edit' : 'Add'} ${typeVal === 'Income' ? 'Member Collection' : 'Expense'}</h3>
-        <form onsubmit="saveReunionEntry(event, '${id || ''}')" class="space-y-3">
-          <input type="date" id="re-date" required value="${item.date || today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+        <form onsubmit="saveReunionEntry(event, '${id || ''}', '${typeVal}')" class="space-y-3">
           ${typeVal === 'Income' ? `
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Select Member (Dropdown)</label>
-              <select onchange="if(this.value) document.getElementById('re-desc').value=this.value" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white mb-2">
-                <option value="">-- Choose classmate --</option>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Member Name</label>
+              <select id="re-desc" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="">-- Select Member --</option>
                 ${memberOpts}
               </select>
-              <input type="text" id="re-desc" required value="${item.description || ''}" placeholder="Member Name / Source" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (₹)</label>
+              <input type="number" min="0" id="re-amount" required value="${item.amount ?? ''}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Payment Date</label>
+              <input type="date" id="re-date" value="${item.date || today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Mode of Payment</label>
+              <select id="re-mode" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="UPI" ${item.mode==='UPI'?'selected':''}>UPI</option>
+                <option value="Cash" ${item.mode==='Cash'?'selected':''}>Cash</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Status</label>
+              <select id="re-status" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+                <option value="Paid" ${(item.status||'Paid')==='Paid'?'selected':''}>Paid</option>
+                <option value="Not Paid" ${item.status==='Not Paid'?'selected':''}>Not Paid</option>
+              </select>
             </div>` : `
-            <input type="text" id="re-desc" required value="${item.description || ''}" placeholder="Expense Item / Category" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />`}
-          <input type="text" id="re-mode" value="${item.mode || ''}" placeholder="${typeVal==='Income'?'Mode / Notes (e.g., UPI, Cash)':'Paid To / Notes'}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
-          <select id="re-type" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
-            <option value="Income" ${typeVal==='Income'?'selected':''}>Member Collection (Income)</option>
-            <option value="Expense" ${typeVal==='Expense'?'selected':''}>Expense</option>
-          </select>
-          <input type="number" min="1" id="re-amount" required value="${item.amount || ''}" placeholder="Amount (₹)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input type="text" id="re-desc" required value="${item.description || ''}" placeholder="Item Name" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input type="text" id="re-qty" required value="${item.quantity || '1'}" placeholder="Quantity" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input type="number" min="1" id="re-amount" required value="${item.amount || ''}" placeholder="Amount (₹)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />
+            <input type="date" id="re-date" required value="${item.date || today}" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm" />`}
           <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 text-gold-400 font-semibold text-sm">Save Entry</button>
         </form>
       `);
     }
 
-    function saveReunionEntry(e, id = '') {
+    function saveReunionEntry(e, id = '', typeVal = 'Income') {
       e.preventDefault();
       const obj = {
         id: id || uid('re'),
+        type: typeVal,
         date: document.getElementById('re-date').value,
         description: document.getElementById('re-desc').value.trim(),
-        mode: document.getElementById('re-mode').value.trim(),
-        type: document.getElementById('re-type').value,
         amount: Number(document.getElementById('re-amount').value),
+        mode: typeVal === 'Income' ? document.getElementById('re-mode').value : '',
+        status: typeVal === 'Income' ? document.getElementById('re-status').value : 'Paid',
+        quantity: typeVal === 'Expense' ? document.getElementById('re-qty').value.trim() : '1',
       };
       if (id) {
         const idx = appData.reunionEntries.findIndex(x => x.id === id);
@@ -1963,6 +2413,18 @@
       if (!overlay || !content) return;
       content.innerHTML = html;
       overlay.classList.remove('hidden');
+    }
+
+    function toggleMobileMenu(force) {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      if (!menu) return;
+      const shouldShow = typeof force === 'boolean' ? force : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !shouldShow);
+      if (icon) {
+        icon.classList.toggle('fa-bars', !shouldShow);
+        icon.classList.toggle('fa-xmark', shouldShow);
+      }
     }
 
     function navigate(section) {
@@ -2124,9 +2586,189 @@
     // =========================================================================
     // INIT
     // =========================================================================
+    // =========================================================================
+    // 11. OUR GAMES (SNAKE & TIC-TAC-TOE)
+    // =========================================================================
+    function switchGameTab(tab) {
+      document.querySelectorAll('.game-tab').forEach(b => {
+        const active = b.dataset.gtab === tab;
+        b.classList.toggle('bg-navy-900', active);
+        b.classList.toggle('text-gold-400', active);
+        b.classList.toggle('bg-white', !active);
+        b.classList.toggle('border', !active);
+        b.classList.toggle('border-slate-300', !active);
+        b.classList.toggle('text-slate-700', !active);
+      });
+      document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('gtab-' + tab)?.classList.remove('hidden');
+      if (tab === 'ttt') renderTicTacToe();
+      if (tab === 'snake') drawSnake();
+    }
+
+    // --- Snake Game ---
+    const SNAKE_GRID = 16;
+    const SNAKE_CELL = 20;
+    let snakeBody = [{ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }];
+    let snakeDir = { x: 1, y: 0 };
+    let snakeNextDir = { x: 1, y: 0 };
+    let snakeFood = { x: 12, y: 8 };
+    let snakeScore = 0;
+    let snakeBest = Number(localStorage.getItem('jhsr_snake_best') || 0);
+    let snakeTimer = null;
+    let snakePaused = false;
+
+    function placeSnakeFood() {
+      let fx, fy;
+      do {
+        fx = Math.floor(Math.random() * SNAKE_GRID);
+        fy = Math.floor(Math.random() * SNAKE_GRID);
+      } while (snakeBody.some(s => s.x === fx && s.y === fy));
+      snakeFood = { x: fx, y: fy };
+    }
+
+    function drawSnake() {
+      const canvas = document.getElementById('snake-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#020617';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      for (let i = 0; i <= SNAKE_GRID; i++) {
+        ctx.beginPath(); ctx.moveTo(i * SNAKE_CELL, 0); ctx.lineTo(i * SNAKE_CELL, canvas.height); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i * SNAKE_CELL); ctx.lineTo(canvas.width, i * SNAKE_CELL); ctx.stroke();
+      }
+
+      // Food
+      ctx.fillStyle = '#f59e0b';
+      ctx.beginPath();
+      ctx.arc(snakeFood.x * SNAKE_CELL + SNAKE_CELL / 2, snakeFood.y * SNAKE_CELL + SNAKE_CELL / 2, SNAKE_CELL / 2.6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Snake
+      snakeBody.forEach((seg, idx) => {
+        ctx.fillStyle = idx === 0 ? '#34d399' : '#10b981';
+        ctx.fillRect(seg.x * SNAKE_CELL + 2, seg.y * SNAKE_CELL + 2, SNAKE_CELL - 4, SNAKE_CELL - 4);
+      });
+
+      const bestEl = document.getElementById('snake-best');
+      if (bestEl) bestEl.textContent = snakeBest;
+      const scoreEl = document.getElementById('snake-score');
+      if (scoreEl) scoreEl.textContent = snakeScore;
+    }
+
+    function setSnakeDir(dx, dy) {
+      if (snakeDir.x === -dx && snakeDir.y === -dy) return;
+      snakeNextDir = { x: dx, y: dy };
+    }
+
+    function stepSnake() {
+      if (snakePaused) return;
+      snakeDir = { ...snakeNextDir };
+      const head = { x: snakeBody[0].x + snakeDir.x, y: snakeBody[0].y + snakeDir.y };
+      if (head.x < 0 || head.y < 0 || head.x >= SNAKE_GRID || head.y >= SNAKE_GRID || snakeBody.some(s => s.x === head.x && s.y === head.y)) {
+        clearInterval(snakeTimer);
+        snakeTimer = null;
+        document.getElementById('snake-status').textContent = 'Game Over! Press Start / Restart to play again.';
+        return;
+      }
+      snakeBody.unshift(head);
+      if (head.x === snakeFood.x && head.y === snakeFood.y) {
+        snakeScore++;
+        if (snakeScore > snakeBest) {
+          snakeBest = snakeScore;
+          localStorage.setItem('jhsr_snake_best', String(snakeBest));
+        }
+        placeSnakeFood();
+      } else {
+        snakeBody.pop();
+      }
+      drawSnake();
+    }
+
+    function startSnakeGame() {
+      if (snakeTimer) clearInterval(snakeTimer);
+      snakeBody = [{ x: 8, y: 8 }, { x: 7, y: 8 }, { x: 6, y: 8 }];
+      snakeDir = { x: 1, y: 0 };
+      snakeNextDir = { x: 1, y: 0 };
+      snakeScore = 0;
+      snakePaused = false;
+      placeSnakeFood();
+      drawSnake();
+      document.getElementById('snake-status').textContent = 'Playing... Good luck!';
+      document.getElementById('snake-pause-btn').innerHTML = '<i class="fa-solid fa-pause mr-1"></i> Pause';
+      snakeTimer = setInterval(stepSnake, 150);
+    }
+
+    function togglePauseSnake() {
+      if (!snakeTimer) return;
+      snakePaused = !snakePaused;
+      document.getElementById('snake-status').textContent = snakePaused ? 'Paused' : 'Playing... Good luck!';
+      document.getElementById('snake-pause-btn').innerHTML = snakePaused
+        ? '<i class="fa-solid fa-play mr-1"></i> Resume'
+        : '<i class="fa-solid fa-pause mr-1"></i> Pause';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (currentSection !== 'games' || !snakeTimer) return;
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+      if (e.key === 'ArrowUp') setSnakeDir(0, -1);
+      if (e.key === 'ArrowDown') setSnakeDir(0, 1);
+      if (e.key === 'ArrowLeft') setSnakeDir(-1, 0);
+      if (e.key === 'ArrowRight') setSnakeDir(1, 0);
+    });
+
+    // --- Tic-Tac-Toe ---
+    let tttBoard = Array(9).fill('');
+    let tttTurn = 'X';
+    let tttOver = false;
+    let tttScores = { X: 0, O: 0, D: 0 };
+
+    function renderTicTacToe() {
+      const wrap = document.getElementById('ttt-board');
+      if (!wrap) return;
+      wrap.innerHTML = tttBoard.map((val, idx) => `
+        <button onclick="playTicTacToe(${idx})" class="aspect-square rounded-2xl border-2 ${val==='X'?'bg-indigo-50 border-indigo-200 text-indigo-700':val==='O'?'bg-amber-50 border-amber-200 text-amber-700':'bg-slate-50 border-slate-200 hover:bg-slate-100 text-navy-900'} text-3xl font-extrabold flex items-center justify-center transition">
+          ${val}
+        </button>
+      `).join('');
+      document.getElementById('ttt-score-x').textContent = tttScores.X;
+      document.getElementById('ttt-score-o').textContent = tttScores.O;
+      document.getElementById('ttt-score-d').textContent = tttScores.D;
+    }
+
+    function playTicTacToe(idx) {
+      if (tttOver || tttBoard[idx]) return;
+      tttBoard[idx] = tttTurn;
+      const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      const winner = wins.find(([a,b,c]) => tttBoard[a] && tttBoard[a] === tttBoard[b] && tttBoard[a] === tttBoard[c]);
+      if (winner) {
+        tttOver = true;
+        tttScores[tttTurn]++;
+        document.getElementById('ttt-status').textContent = `Player ${tttTurn} Wins! 🎉`;
+      } else if (tttBoard.every(Boolean)) {
+        tttOver = true;
+        tttScores.D++;
+        document.getElementById('ttt-status').textContent = "It's a Draw!";
+      } else {
+        tttTurn = tttTurn === 'X' ? 'O' : 'X';
+        document.getElementById('ttt-status').textContent = `Turn: Player ${tttTurn}`;
+      }
+      renderTicTacToe();
+    }
+
+    function resetTicTacToe() {
+      tttBoard = Array(9).fill('');
+      tttTurn = 'X';
+      tttOver = false;
+      document.getElementById('ttt-status').textContent = 'Turn: Player X';
+      renderTicTacToe();
+    }
+
     function renderAll() {
       renderAdminControls();
-      if (typeof renderHomeStats === 'function') renderHomeStats();
+      renderAboutSchool();
       if (typeof renderClassmates === 'function') renderClassmates();
       if (typeof renderTeachers === 'function') renderTeachers();
       renderEvents();
@@ -2136,6 +2778,8 @@
       if (typeof renderPolls === 'function') renderPolls();
       if (typeof renderPaymentCard === 'function') renderPaymentCard();
       renderSocialLinks();
+      drawSnake();
+      renderTicTacToe();
       if (currentSection === 'finance') updateFinanceGateUI();
     }
 
